@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>صوتك يصنع الفرق</title>
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef6fb;--bg2:#fff4e5;--card:#fff;--ink:#14293d;--dim:#5b6f82;--line:#d6e3ee;--a:#0e7c86;--b:#f08a24;--ok:#1f9d55;--no:#d64545;--c0:#8e5bd4;--c1:#d64f6b;--c2:#f08a24;--c3:#1f9d8a;
+padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1c27;--bg2:#241a10;--card:#172b3a;--ink:#eaf3f9;--dim:#9db3c4;--line:#27425a}}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:Tajawal,Tahoma,sans-serif;font-size:17px;line-height:1.7;color:var(--ink)}
+body{background:linear-gradient(160deg,var(--bg) 0,var(--bg2) 100%) fixed;min-height:100vh}
+h1,h2,h3{font-family:'Reem Kufi',Tahoma,sans-serif;margin:.2em 0}
+#app{max-width:820px;margin:0 auto;padding:16px}
+.scr{display:none;animation:in .45s ease}.scr.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.hero{text-align:center;padding:26px 0 8px}
+.hero h1{font-size:clamp(2.3rem,9vw,3.8rem);color:var(--a);margin:0}
+.hero p{margin:4px 0;color:var(--dim)}
+.hero .by{display:inline-block;max-width:100%;margin-top:10px;padding:4px 16px;border-radius:20px;background:var(--card);border:2px solid var(--a);color:var(--a);font-weight:700;font-size:clamp(13px,3.6vw,16px);overflow-wrap:anywhere}
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:18px 0}
+.cat{border:0;border-radius:18px;padding:20px 12px;color:#fff;font:inherit;cursor:pointer;text-align:center;transition:.2s;box-shadow:0 6px 18px #0002}
+.cat:hover{transform:translateY(-3px)}.cat.sel{outline:4px solid var(--ink)}
+.cat span{font-size:2.6rem;display:block}.cat b{font:700 1.15rem 'Reem Kufi'}.cat small{display:block;opacity:.92;line-height:1.4}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:14px 0}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.seg button{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 16px;border-radius:20px;font:inherit;cursor:pointer}
+.seg button.on{background:var(--a);color:#fff;border-color:var(--a)}
+input{font:inherit;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);width:150px}
+.btn{background:var(--b);color:#fff;border:0;border-radius:12px;padding:12px 28px;font:700 1.05rem Tajawal;cursor:pointer;box-shadow:0 4px 14px #f08a2455}
+.btn.alt{background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:none}
+button:focus-visible,input:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+.center{text-align:center}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.chip{border-radius:20px;padding:2px 12px;font-size:.9rem;background:var(--card);border:1px solid var(--line)}
+.lvl{color:#fff;font-weight:700}
+.tbar{height:10px;background:var(--line);border-radius:6px;overflow:hidden;margin:10px 0}
+.tbar i{display:block;height:100%;background:var(--ok);width:100%;transition:width 1s linear,background .3s}
+.qtxt{font:700 1.35rem/1.6 'Reem Kufi';margin:8px 0 14px}
+.opts{display:grid;gap:10px}
+.opt{text-align:right;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:12px;padding:12px 16px;font:inherit;cursor:pointer;transition:.15s}
+.opt:hover:not(:disabled){border-color:var(--a)}
+.opt.right{background:#dff5e8;border-color:var(--ok);color:#0b4a28;animation:pop .5s}
+.opt.wrong{background:#fde5e5;border-color:var(--no);color:#6a1717;animation:shk .4s}
+@keyframes pop{50%{transform:scale(1.04)}}@keyframes shk{25%{transform:translateX(7px)}75%{transform:translateX(-7px)}}
+.info{border-right:5px solid var(--a);background:var(--card);border-radius:10px;padding:12px 16px;margin-top:14px;animation:in .4s}
+.fb{font:700 1.2rem 'Reem Kufi'}
+.sb{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:10px 0}
+.pl{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:6px 10px;text-align:center}
+.pl.turn{border-color:var(--b);box-shadow:0 0 0 3px #f08a2433}
+.pl b{display:block}.pl span{color:var(--a);font-weight:700}
+.dbl{background:#fff1d6;color:#7a4300;border:1px solid var(--b);border-radius:20px;padding:4px 14px;font:inherit;cursor:pointer}
+.dbl.on{background:var(--b);color:#fff}.dbl:disabled{opacity:.4;cursor:default}
+table{width:100%;border-collapse:collapse}td,th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right}
+.bd{display:inline-block;background:#fff1d6;color:#7a4300;border-radius:14px;padding:0 10px;margin:2px;font-size:.85rem}
+.medal{font-size:1.5rem}
+.conf{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:9}
+.conf i{position:absolute;top:-20px;width:9px;height:14px;animation:fall 2.4s linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(540deg)}}
+.snd{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:10px;background:var(--card);border:1px solid var(--line);border-radius:50%;width:42px;height:42px;cursor:pointer;font-size:1.1rem}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<button class="snd" id="snd" aria-label="الصوت">🔊</button>
+<div id="app">
+
+<section class="scr on" id="s-home">
+<div class="hero"><div style="font-size:3rem">📣🤝</div><h1>صوتك يصنع الفرق</h1><p>مسابقة جماعية: تنافس، وتعلّم، وكن صوتاً لمن يحتاج إلى دعمنا</p><p class="by">من عمل الطالب محمد موسى أبو غرفة · السابع ب</p></div>
+<h3>١. اختر الفئة</h3>
+<div class="cats" id="cats"></div>
+<h3>٢. طريقة اللعب</h3>
+<div class="box">
+<div class="row seg" id="mode"><button class="on" data-m="solo">فردي</button><button data-m="team">فرق</button></div>
+<div class="row seg" style="margin-top:10px" id="cnt"></div>
+<div class="row" id="names" style="margin-top:10px"></div>
+</div>
+<div class="center"><button class="btn" id="go">ابدأ المسابقة</button> <button class="btn alt" id="lbBtn">🏆 لوحة المتصدرين</button></div>
+<p class="center" style="color:var(--dim);font-size:.9rem">٨ أسئلة تتدرج: سهل (10) ثم متوسط (20) ثم صعب (30) ثم تحدي الخبراء (50)</p>
+</section>
+
+<section class="scr" id="s-play">
+<div class="sb" id="sb"></div>
+<div class="box">
+<div class="top"><div><span class="chip lvl" id="lv"></span> <span class="chip" id="ty"></span> <span class="chip" id="qn"></span></div><div class="row"><button class="dbl" id="dbl">×٢ مضاعفة</button><b id="tl" style="font:700 1.3rem 'Reem Kufi'">20</b></div></div>
+<div class="tbar"><i id="tb"></i></div>
+<div class="qtxt" id="qt"></div>
+<div class="opts" id="op"></div>
+<div id="fbk"></div>
+<div class="center" style="margin-top:14px"><button class="btn" id="nx" style="display:none">التالي</button></div>
+</div>
+</section>
+
+<section class="scr" id="s-end">
+<h2 class="center">🎉 النتيجة النهائية</h2>
+<div class="box"><table id="rank"></table></div>
+<div class="box center"><b>رسالتنا:</b> كلمة طيبة، وموقف عادل، وفرصة متكافئة… كلها تصنع فرقاً حقيقياً في حياة إنسان.</div>
+<div class="center"><button class="btn" id="again">إعادة اللعب</button> <button class="btn alt" id="home">الرئيسية</button> <button class="btn alt" id="lb2">🏆 المتصدرون</button></div>
+</section>
+
+<section class="scr" id="s-lb">
+<h2 class="center">🏆 لوحة المتصدرين</h2>
+<p class="center" style="color:var(--dim);font-size:.9rem">أفضل النتائج المسجّلة على هذا الجهاز</p>
+<div class="box"><table id="lbT"></table></div>
+<div class="center"><button class="btn alt" id="lbBack">رجوع</button> <button class="btn alt" id="lbClr">مسح اللوحة</button></div>
+</section>
+</div>
+
+<script>
+const $=s=>document.querySelector(s),sh=a=>[...a].sort(()=>Math.random()-.5);
+let mute=false,ac;
+function tone(f,d=.15,t='sine',v=.07,w=0){if(mute)return;setTimeout(()=>{try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.type=t;o.frequency.value=f;g.gain.value=v;o.connect(g);g.connect(ac.destination);o.start();g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+d);o.stop(ac.currentTime+d)}catch(e){}},w)}
+const S={ok:()=>{tone(523,.15);tone(659,.15,'sine',.07,120);tone(784,.3,'sine',.07,240)},no:()=>{tone(220,.3,'sawtooth',.05);tone(165,.4,'sawtooth',.05,180)},tk:()=>tone(880,.05,'square',.03),go:()=>tone(440,.12)};
+$('#snd').onclick=e=>{mute=!mute;e.target.textContent=mute?'🔇':'🔊'};
+const show=id=>{document.querySelectorAll('.scr').forEach(s=>s.classList.remove('on'));$('#s-'+id).classList.add('on');window.scrollTo(0,0)};
+const CATS=[{n:'المتضررون من المخدرات',e:'💙',d:'الوعي والعلاج والدعم'},{n:'المظلومون والمهمّشون',e:'⚖️',d:'العدالة والمساواة'},{n:'مواهب تنتظر التشجيع',e:'🌟',d:'اكتشاف المواهب ودعمها'},{n:'الأطفال ذوو الاحتياجات الخاصة',e:'🧩',d:'الحقوق والدمج والاحترام'}];
+const LV=[['سهل',10,'#1f9d55'],['متوسط',20,'#2b7bd6'],['صعب',30,'#d97a14'],['تحدي الخبراء',50,'#c0305a']],TY=['اختيار من متعدد','صح أو خطأ','موقف واقعي'];
+const TF=['صح','خطأ'];
+// [مستوى, نوع, سؤال, خيارات, الصحيح, المعلومة]
+const Q=[[
+[0,1,'الإدمان حالة صحية يمكن علاجها بالدعم الطبي والنفسي.',TF,0,'الإدمان اضطراب صحي مزمن يمكن علاجه، والتعافي ممكن مع المتابعة والدعم.'],
+[0,0,'ما أنسب أسلوب للحديث مع شخص يعاني من التعاطي؟',['الاستماع بهدوء دون إهانة','التشهير به أمام الآخرين','تهديده بالعقاب','تجاهله تماماً'],0,'الاحترام والإنصات يفتحان باب الثقة، أما الإهانة فتدفع الشخص إلى الإخفاء.'],
+[1,0,'أي من التالي أثر شائع للتعاطي على الدراسة؟',['ضعف التركيز وتراجع التحصيل','تحسّن الذاكرة','زيادة الرغبة في المذاكرة','لا أثر إطلاقاً'],0,'المخدرات تؤثر على الانتباه والذاكرة والمواظبة، وهذا ينعكس على الدرجات.'],
+[1,1,'وجود تغيّر في النوم يثبت تلقائياً أن الشخص يتعاطى.',TF,1,'تغيّر النوم قد يكون بسبب الضغط أو القلق أو المرض. العلامة تستدعي السؤال بلطف لا الاتهام.'],
+[2,2,'لاحظت أن صديقك انسحب من الجميع وتراجع مستواه. ما التصرف الأنسب؟',['إخبار الجميع بشكوكك','محادثته على انفراد بلطف وعرض المساعدة','مقاطعته','اتهامه أمام الأصدقاء'],1,'الحديث الخاص الهادئ يحفظ كرامته ويشجعه على طلب المساعدة.'],
+[2,0,'لماذا يجب تجنّب وصم المتضرر؟',['لأن الوصم يؤخر طلب المساعدة والعلاج','لأن الوصم يعالج الإدمان','لأنه يقوّي الثقة','لا فرق بينهما'],0,'الخوف من الوصمة من أكثر أسباب تأخر طلب العلاج.'],
+[3,2,'اعترف أخوك بأنه يتعاطى. ما أفضل رد أولي؟',['الصراخ وطرده','شكره على صراحته وطمأنته ومرافقته إلى مختص','إخفاء الأمر دون متابعة','إنذار أخير بالعقاب'],1,'الاحتواء والتوجيه إلى العلاج الطبي والنفسي أكثر فعالية من العقاب.'],
+[3,0,'لماذا لا تكفي العلامات الظاهرة وحدها للحكم على شخص؟',['لأنها تتشابه مع القلق والحزن والأمراض ويلزم تقييم مختص','لأنها دائماً دليل قاطع','لأن الأمر لا يهم','لأنها لا تظهر أبداً'],0,'التشخيص يحتاج مختصاً. لذلك نسأل ونساعد بدل أن نتهم.']
+],[
+[0,1,'التنمر سلوك مؤذٍ يجب عدم تجاهله.',TF,0,'التنمر يسبب ألماً نفسياً حقيقياً، والتدخل المبكر يخفف أثره.'],
+[0,0,'رأيت زميلاً يتعرض للتنمر. ما التصرف الأفضل؟',['الضحك مع المتنمرين','الوقوف معه والإبلاغ عن الموقف لجهة مسؤولة','تصويره ونشره','الصمت'],1,'وقوف شخص واحد بجانب الضحية قد يغيّر الموقف كله.'],
+[1,0,'ما معنى مبدأ المساواة؟',['معاملة الناس بكرامة وفرص عادلة دون تمييز','أن يحصل فئة واحدة على كل شيء','تجاهل احتياجات الأفراد','أن يتشابه الجميع'],0,'المساواة تعني عدم التمييز بسبب الدين أو الجنس أو الأصل أو الإعاقة.'],
+[1,1,'حقوق الإنسان تخص فئة معينة فقط.',TF,1,'حقوق الإنسان لكل البشر دون استثناء.'],
+[2,0,'في أي عام اعتمدت الأمم المتحدة الإعلان العالمي لحقوق الإنسان؟',['١٩١٩','١٩٤٨','١٩٧٥','٢٠٠٠'],1,'اعتُمد في ١٠ ديسمبر ١٩٤٨ ويُحتفل به يوم حقوق الإنسان.'],
+[2,2,'سمعت نكتة تسخر من لهجة أو أصل شخص. ماذا تفعل؟',['تضحك مجاملة','تعبّر بهدوء أن هذا مؤذٍ','تنشرها','تتجاهل دائماً'],1,'الاعتراض الهادئ يغيّر الثقافة تدريجياً دون تصعيد.'],
+[3,0,'ما التمييز غير المباشر؟',['قاعدة تبدو محايدة لكنها تضر فئة معينة بشكل غير متناسب','عقاب علني لفئة','حماية للجميع','لا وجود له'],0,'قد تظلم قواعد تبدو عادلة فئات معينة، ولذلك نراجع أثرها.'],
+[3,2,'زميل مهمّش في فريق العمل لا يُمنح فرصة للكلام. ما الخطوة الأنسب؟',['إعطاؤه مساحة للكلام وطلب رأيه','تجاهله','التحدث بدلاً عنه دائماً','استبعاده'],0,'الإدماج الفعلي يعني منح الناس مساحة للتعبير.']
+],[
+[0,1,'الكلمة الإيجابية قد تغيّر ثقة الإنسان بنفسه.',TF,0,'التشجيع يعزز الثقة ويدفع الموهوب للاستمرار.'],
+[0,0,'طفل يعرض عليك رسمة. ما أفضل رد؟',['تشجيعه وذكر ما أعجبك بصدق','السخرية منها','قول إنه لا فائدة','تجاهله'],0,'الملاحظة الصادقة المشجعة تنمّي الموهبة.'],
+[1,0,'ما دور المدرسة في دعم الموهوبين؟',['توفير أنشطة ومسابقات وتوجيه','منع الأنشطة','المقارنة بين الطلاب','تجاهل اهتماماتهم'],0,'الأنشطة والمسابقات تمنح الموهبة مساحة للظهور.'],
+[1,1,'الموهبة تظهر في الدراسة فقط.',TF,1,'قد تكون في الفن أو الرياضة أو الكتابة أو القيادة أو الاختراع.'],
+[2,2,'صديقتك تخجل من عرض أشعارها. ما تصرفك؟',['السخرية','تشجيعها واقتراح عرضها في أمسية','الضغط عليها','نشرها دون إذنها'],1,'التشجيع مع احترام رغبتها يبني الثقة تدريجياً.'],
+[2,0,'ما الذي يدعم الموهوب فعلاً؟',['تشجيع وتدريب وملاحظات بنّاءة','نقد قاسٍ','المقارنة المستمرة','الانتظار'],0,'الموهبة تحتاج صقلاً وفرصاً، لا مجرد إعجاب.'],
+[3,0,'لماذا يُفضَّل مدح الجهد أحياناً على مدح الموهبة فقط؟',['لأنه يعزز عقلية النمو والاستمرار','لأنه يلغي التدريب','لأنه يقلل الثقة','لا فرق'],0,'مدح الجهد يعلّم أن القدرات تنمو بالمثابرة.'],
+[3,2,'والد يريد ابنه طبيباً، لكن الابن موهوب في الموسيقى. ما الأنسب؟',['إلغاء موهبته','حوار هادئ يوازن بين الدراسة والموهبة','إجباره بالقوة','تجاهل رأيه'],1,'الاستماع للأبناء يبني الثقة ويكشف الإمكانات.']
+],[
+[0,1,'الطفل ذو الاحتياج الخاص له حق في التعليم.',TF,0,'التعليم حق للجميع، ومنهم الأطفال ذوو الإعاقة.'],
+[0,0,'عند التحدث مع طفل ذي إعاقة، الأفضل أن:',['تتحدث إليه مباشرة باحترام','تتحدث عنه كأنه غير موجود','تشفق عليه فقط','تتجنبه'],0,'مخاطبة الطفل مباشرة تحترم كرامته.'],
+[1,0,'ما المقصود بالدمج؟',['مشاركة الطفل مع أقرانه في المدرسة والمجتمع مع توفير الدعم','عزله في مكان منفصل','إبعاده عن الأنشطة','تقليل توقعاتنا منه'],0,'الدمج يعني المشاركة الفعلية مع توفير الدعم المناسب.'],
+[1,1,'ذوو الإعاقة يحتاجون إلى الشفقة لا الفرص.',TF,1,'يحتاجون إلى فرص ودعم يناسب قدراتهم.'],
+[2,2,'ترى طفلاً على كرسي متحرك أمام درج. ما الأنسب؟',['تسأله إن كان يريد مساعدة وتصغي لجوابه','تدفعه دون سؤال','تتجاهله','تتحدث عنه مع الآخرين'],0,'السؤال أولاً يحترم استقلاليته.'],
+[2,0,'في أي عام اعتمدت الأمم المتحدة اتفاقية حقوق الأشخاص ذوي الإعاقة؟',['١٩٨٩','٢٠٠٦','٢٠١٥','١٩٤٨'],1,'اعتُمدت الاتفاقية في ديسمبر ٢٠٠٦.'],
+[3,0,'ما المقصود بالتيسيرات المعقولة؟',['تعديلات مناسبة تتيح المشاركة المتساوية، كوقت إضافي أو وسائل مساندة','إلغاء المنهج','منح الدرجات دون تعلّم','إعفاء من الحضور'],0,'التيسيرات تزيل العوائق دون خفض التوقعات.'],
+[3,2,'طفل مصاب بالتوحد ينزعج من الضوضاء في الصف. ما الأنسب؟',['توبيخه','توفير مكان هادئ وتنبيهه قبل الأنشطة الصاخبة','إخراجه نهائياً','تجاهل الأمر'],1,'التهيئة الحسية تساعده على المشاركة براحة.']
+]];
+const BADGES=[];
+let st={cat:0,mode:'solo',n:1,P:[],qs:[],i:0,t:20,tm:null,done:false};
+const catSel=[];
+CATS.forEach((c,i)=>{const b=document.createElement('button');b.className='cat'+(i?'':' sel');b.style.background=`var(--c${i})`;b.innerHTML=`<span>${c.e}</span><b>${c.n}</b><small>${c.d}</small>`;b.onclick=()=>{st.cat=i;catSel.forEach((x,k)=>x.classList.toggle('sel',k==i));S.go()};catSel.push(b);$('#cats').appendChild(b)});
+const mix=document.createElement('button');mix.className='cat';mix.style.background='#14293d';mix.innerHTML='<span>🌍</span><b>مزيج من الفئات</b><small>أسئلة من كل المحاور</small>';mix.onclick=()=>{st.cat=4;catSel.forEach(x=>x.classList.remove('sel'));mix.classList.add('sel');S.go()};catSel.push(mix);$('#cats').appendChild(mix);
+function names(){const m=st.mode=='team'?'فريق':'لاعب';$('#names').innerHTML='';for(let i=0;i<st.n;i++){const e=document.createElement('input');e.placeholder=m+' '+(i+1);e.maxLength=14;$('#names').appendChild(e)}}
+function cnt(){const r=st.mode=='solo'?[1,2,3,4]:[2,3,4];if(!r.includes(st.n))st.n=r[0];$('#cnt').innerHTML='';r.forEach(n=>{const b=document.createElement('button');b.textContent=n+(st.mode=='team'?' فرق':n==1?' لاعب':' لاعبين');b.className=n==st.n?'on':'';b.onclick=()=>{st.n=n;cnt();names()};$('#cnt').appendChild(b)});}
+$('#mode').onclick=e=>{const m=e.target.dataset.m;if(!m)return;st.mode=m;[...$('#mode').children].forEach(b=>b.classList.toggle('on',b.dataset.m==m));cnt();names()};
+cnt();names();
+const L=()=>{try{return JSON.parse(localStorage.getItem('sfd')||'[]')}catch(e){return[]}};
+function saveL(a){try{localStorage.setItem('sfd',JSON.stringify(a))}catch(e){}}
+function buildQs(){let qs=[];const cats=st.cat==4?[0,1,2,3]:[st.cat];
+ for(let l=0;l<4;l++){let pool=[];cats.forEach(c=>Q[c].filter(q=>q[0]==l).forEach(q=>pool.push(q)));qs.push(...sh(pool).slice(0,2))}
+ return qs}
+function start(){const inputs=[...$('#names').children];st.P=inputs.map((e,i)=>({name:e.value.trim()||((st.mode=='team'?'فريق ':'لاعب ')+(i+1)),score:0,ok:0,tot:0,x2:true,speed:0,exp:false}));st.qs=buildQs();st.i=0;show('play');next()}
+function sb(){const cur=st.i%st.P.length;$('#sb').innerHTML=st.P.map((p,i)=>`<div class="pl ${i==cur?'turn':''}"><b>${p.name}</b><span>${p.score} نقطة</span></div>`).join('')}
+function next(){st.done=false;const q=st.qs[st.i];if(!q){return finish()}
+ const p=st.P[st.i%st.P.length];sb();
+ const lv=LV[q[0]];$('#lv').textContent=`${lv[0]} · ${lv[1]} نقطة`;$('#lv').style.background=lv[2];$('#ty').textContent=TY[q[1]];$('#qn').textContent=`السؤال ${st.i+1} من ${st.qs.length}`;
+ $('#qt').textContent=`دور ${p.name}: ${q[2]}`;
+ const idx=q[1]==1?[0,1]:sh([0,1,2,3]);st.ord=idx;
+ $('#op').innerHTML='';idx.forEach(k=>{const b=document.createElement('button');b.className='opt';b.textContent=q[3][k];b.onclick=()=>answer(k,b);b.dataset.k=k;$('#op').appendChild(b)});
+ $('#fbk').innerHTML='';$('#nx').style.display='none';st.dbl=false;$('#dbl').className='dbl';$('#dbl').disabled=!p.x2;
+ st.t=20;clearInterval(st.tm);tick();st.tm=setInterval(()=>{st.t--;tick();if(st.t<=5&&st.t>0)S.tk();if(st.t<=0){clearInterval(st.tm);answer(-1)}},1000)}
+function tick(){$('#tl').textContent=st.t;const b=$('#tb');b.style.width=(st.t/20*100)+'%';b.style.background=st.t>10?'var(--ok)':st.t>5?'var(--b)':'var(--no)'}
+$('#dbl').onclick=()=>{if(st.done)return;st.dbl=!st.dbl;$('#dbl').classList.toggle('on',st.dbl);S.go()};
+function answer(k,btn){if(st.done)return;st.done=true;clearInterval(st.tm);
+ const q=st.qs[st.i],p=st.P[st.i%st.P.length],ok=k==q[4],base=LV[q[0]][1];let g=0;p.tot++;
+ if(ok){const bonus=Math.round(base*.5*st.t/20);g=base+bonus;if(st.dbl){g*=2;p.x2=false}p.score+=g;p.ok++;p.speed+=st.t;if(q[0]==3)p.exp=true;S.ok();conf()}else{if(st.dbl)p.x2=false;S.no()}
+ document.querySelectorAll('.opt').forEach(b=>{b.disabled=true;if(+b.dataset.k==q[4])b.classList.add('right');else if(b==btn)b.classList.add('wrong')});
+ $('#fbk').innerHTML=`<div class="info"><div class="fb" style="color:${ok?'var(--ok)':'var(--no)'}">${k<0?'⏰ انتهى الوقت':ok?'✅ إجابة صحيحة! +'+g+' نقطة'+(st.dbl?' (مضاعفة ×٢)':''):'❌ إجابة غير صحيحة'}</div><div>${ok||k<0?'':'الصحيح: '+q[3][q[4]]+'. '}<b>💡 هل تعلم؟</b> ${q[5]}</div></div>`;
+ sb();const nx=$('#nx');nx.style.display='';nx.textContent=st.i+1<st.qs.length?'السؤال التالي':'عرض النتيجة'}
+$('#nx').onclick=()=>{st.i++;S.go();next()};
+function conf(){const c=document.createElement('div');c.className='conf';for(let i=0;i<30;i++){const e=document.createElement('i');e.style.left=Math.random()*100+'%';e.style.background=['#f08a24','#0e7c86','#d64f6b','#8e5bd4','#1f9d55'][i%5];e.style.animationDelay=Math.random()*.5+'s';c.appendChild(e)}document.body.appendChild(c);setTimeout(()=>c.remove(),3200)}
+function finish(){show('end');const mx=Math.max(...st.P.map(p=>p.score)),fast=Math.max(...st.P.map(p=>p.speed));
+ const r=[...st.P].sort((a,b)=>b.score-a.score);
+ $('#rank').innerHTML='<tr><th>#</th><th>المشارك</th><th>النقاط</th><th>الصحيحة</th><th>الشارات</th></tr>'+r.map((p,i)=>{const bd=[];if(p.score==mx&&mx>0)bd.push('🏅 المتصدر');if(p.tot&&p.ok==p.tot)bd.push('🎯 صوت لا يخطئ');if(p.exp)bd.push('🧠 خبير');if(p.speed==fast&&fast>0&&st.P.length>1)bd.push('⚡ الأسرع');if(p.ok>=6)bd.push('💙 سفير الوعي');
+  return `<tr><td class="medal">${['🥇','🥈','🥉'][i]||i+1}</td><td>${p.name}</td><td><b>${p.score}</b></td><td>${p.ok}/${p.tot}</td><td>${bd.map(x=>`<span class="bd">${x}</span>`).join('')}</td></tr>`}).join('');
+ const l=L();r.forEach(p=>l.push({n:p.name,s:p.score,c:st.cat==4?'مزيج':CATS[st.cat].n}));l.sort((a,b)=>b.s-a.s);saveL(l.slice(0,10));if(mx>0)conf()}
+function lb(from){show('lb');st.from=from;const l=L();$('#lbT').innerHTML=l.length?'<tr><th>#</th><th>الاسم</th><th>الفئة</th><th>النقاط</th></tr>'+l.map((x,i)=>`<tr><td>${i+1}</td><td>${x.n}</td><td>${x.c}</td><td><b>${x.s}</b></td></tr>`).join(''):'<tr><td class="center">لا توجد نتائج بعد. ابدأ أول مسابقة!</td></tr>'}
+$('#go').onclick=()=>{S.go();start()};$('#again').onclick=start;$('#home').onclick=()=>show('home');
+$('#lbBtn').onclick=()=>lb('home');$('#lb2').onclick=()=>lb('end');$('#lbBack').onclick=()=>show(st.from||'home');$('#lbClr').onclick=()=>{saveL([]);lb(st.from)};
+</script>
+</body>
+</html>
