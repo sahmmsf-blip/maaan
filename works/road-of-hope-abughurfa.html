@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>طريق الأمل – The Road of Hope</title>
+<style>
+:root{--sky:#5ec8f2;--sky2:#d9f3ff;--green:#4cc38a;--purple:#7c5cd6;--yellow:#ffd23f;--ink:#23284a;--card:#ffffff;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;color:var(--ink);background:linear-gradient(180deg,var(--sky) 0%,var(--sky2) 55%,#c9f2d9 100%);min-height:100vh;font-size:19px;line-height:1.7}
+#app{max-width:760px;margin:0 auto;padding:18px 16px 40px}
+.card{background:var(--card);border-radius:28px;padding:24px;box-shadow:0 10px 0 rgba(124,92,214,.18),0 18px 30px rgba(35,40,74,.15);animation:pop .4s ease}
+@keyframes pop{from{transform:translateY(14px) scale(.97);opacity:0}to{transform:none;opacity:1}}
+h1{font-size:2.6rem;margin:.2em 0;color:var(--purple);text-shadow:3px 3px 0 var(--yellow)}
+h2{margin:.2em 0;color:var(--purple)}
+.sub{font-size:1rem;color:#5a6090;letter-spacing:1px}
+.hero{font-size:5rem;filter:drop-shadow(0 8px 6px rgba(0,0,0,.2));animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.center{text-align:center}
+button{font:inherit;cursor:pointer;border:0;border-radius:20px;padding:14px 22px;margin:6px;color:#fff;font-weight:700;box-shadow:0 6px 0 rgba(0,0,0,.2);transition:transform .1s}
+button:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.2)}
+button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
+.go{background:var(--green)}.alt{background:var(--purple)}
+.opt{display:block;width:100%;text-align:right;background:#f3efff;color:var(--ink);border:3px solid #d8ccff;box-shadow:0 4px 0 #d8ccff;margin:10px 0;font-weight:600}
+.opt.best{background:#d8f7e6;border-color:var(--green)}.opt.try{background:#fff3cf;border-color:var(--yellow)}
+.opt[disabled]{cursor:default}
+.road{display:flex;align-items:center;justify-content:space-between;background:#fff9;border-radius:99px;padding:10px 16px;margin-bottom:14px;gap:4px}
+.st{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#e4e8f5;font-size:1.3rem;border:3px solid #fff}
+.st.done{background:var(--yellow)}.st.cur{background:var(--green);transform:scale(1.15)}
+.bar{flex:1;height:8px;background:#cfd6ee;border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--green)}
+.scene{font-size:4rem;text-align:center;margin:0}
+.fb{background:#eefaff;border-right:8px solid var(--sky);border-radius:16px;padding:12px 16px;margin-top:10px}
+.stars{font-size:2.6rem;letter-spacing:6px}
+.badge{display:inline-block;background:var(--yellow);padding:8px 22px;border-radius:99px;font-weight:800;font-size:1.4rem;box-shadow:0 5px 0 #d9a900}
+.tag{font-size:.9rem;background:var(--purple);color:#fff;border-radius:99px;padding:2px 14px;display:inline-block}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:500px){h1{font-size:2.1rem}body{font-size:17px}}
+.by{display:block;width:fit-content;max-width:100%;margin:8px auto;padding:3px 14px;border-radius:99px;border:2px solid var(--purple);color:var(--purple);font-weight:700;font-size:clamp(12px,3.4vw,15px);overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<main id="app" aria-live="polite"></main>
+<script>
+const S=[
+{n:"جسر الأيتام",ic:"🌉",sc:"🧒🏽🌉",
+ st:"على جسر الطريق يجلس «سامي» وحده يراقب الأطفال وهم يلعبون. يتمنى لو يُدعى للمشاركة لكنه يخجل من الاقتراب.",
+ q:"ماذا تفعل؟",
+ o:[["أقترب منه وأدعوه بلطف إلى اللعب معنا",2,"ابتسم سامي وانضم إلى اللعب. الدعوة الصادقة تجعل الطفل يشعر أنه مرئي ومرحَّب به."],
+    ["أعطيه لعبة وأمضي في طريقي",0,"الهدية لطيفة، لكن الطفل يحتاج صحبة واهتماماً أكثر من الأشياء. جرّب خياراً آخر."],
+    ["أنتظر حتى يطلب هو المساعدة",0,"كثير من الأطفال يخجلون من الطلب. المبادرة اللطيفة تصنع الفرق. جرّب خياراً آخر."]],
+ p:{q:"لغز: ما أكثر ما يحتاجه من يشعر بالوحدة؟",o:["الانتماء والصحبة","الهدايا الكثيرة","أن نتركه وحده"],a:0,e:"الشعور بالانتماء هو ما يمنح الأمان والفرح."}},
+{n:"عالم الاختلاف",ic:"🌈",sc:"🧑🏻‍🦽🌈",
+ st:"تعرّفت على «ليلى» التي تستخدم كرسياً متحركاً. أرادت دخول ساحة اللعب لكن مدخلها درجات عالية فقط.",
+ q:"كيف نجعل الساحة مناسبة للجميع؟",
+ o:[["نضيف منحدراً ونفتح الألعاب ليشارك الجميع معاً",2,"التصميم الشامل يزيل العوائق من البيئة، فيستطيع الجميع المشاركة بكرامة واستقلال."],
+    ["نحملها كل مرة ونكمل اللعب",0,"المساعدة لطيفة، لكن الأفضل أن نغيّر المكان بدل أن نعتمد على الآخرين. جرّب خياراً آخر."],
+    ["نخصص لها ركناً بعيداً وحدها",0,"الدمج يعني المشاركة مع الجميع لا العزل. جرّب خياراً آخر."]],
+ p:{q:"لغز: ما الذي يزيل العائق فعلاً؟",o:["منحدر ومداخل واسعة","الشفقة","تجاهل المشكلة"],a:0,e:"العائق غالباً في المكان لا في الشخص."}},
+{n:"بداية جديدة",ic:"🌱",sc:"🧔🏽🌅",
+ st:"«أبو خالد» يتعافى من الإدمان ويحاول بناء حياته من جديد، لكنه يخشى نظرة الناس ولا يعرف من أين يبدأ.",
+ q:"كيف نساعده؟",
+ o:[["نشجعه على التواصل مع مختص أو جهة دعم، ونعامله باحترام",2,"التعافي رحلة تحتاج دعماً متخصصاً، والاحترام يخفف الوصمة ويمنح الأمل."],
+    ["نذكّره دائماً بأخطائه السابقة",0,"اللوم يزيد الشعور بالخجل ويبعد الناس عن طلب العون. جرّب خياراً آخر."],
+    ["نطلب منه أن يتدبّر الأمر بإرادته وحده",0,"الإرادة مهمة، لكن الدعم المتخصص والأسرة يرفعان فرص النجاح. جرّب خياراً آخر."]],
+ p:{q:"لغز: أي عبارة أكثر احتراماً؟",o:["«شخص يتعافى ويستحق فرصة»","«إنسان فاشل»","«لا أمل منه»"],a:0,e:"اللغة المحترمة تفتح باب الأمل وتقلل الوصمة."}},
+{n:"حلم بلا حدود",ic:"🎨",sc:"🧑🏾‍🎤✨",
+ st:"«يوسف» شاب يرسم بإبداع، لكنه توقف لأنه يظن أن أحداً لا يهتم. وجدتَ رسوماته في دفتر قديم.",
+ q:"ما أفضل خطوة؟",
+ o:[["أشجعه وأقترح هدفاً صغيراً: لوحة واحدة هذا الأسبوع",2,"الأهداف الصغيرة الواضحة تعيد الحافز، والتشجيع الصادق يزرع الثقة."],
+    ["أقول له: الرسم لن يفيدك، ابحث عن شيء آخر",0,"إطفاء الحلم يزيد الإحباط. جرّب خياراً آخر."],
+    ["أمدحه بكلام عام ثم أرحل",0,"المديح العام يُنسى؛ المطلوب دعم محدد وخطوة قابلة للتنفيذ. جرّب خياراً آخر."]],
+ p:{q:"لغز: كيف نصل إلى حلم كبير؟",o:["خطوات صغيرة ثابتة","بالانتظار فقط","بمقارنة أنفسنا بالجميع"],a:0,e:"الخطوة الصغيرة اليوم تقرّبنا من الحلم غداً."}},
+{n:"وطن في القلب",ic:"🏡",sc:"👧🏽🧳",
+ st:"وصلت «مريم» وعائلتها إلى حيّ جديد. تشعر بالغربة ولا تعرف أحداً، وتخاف من اللغة والعادات.",
+ q:"كيف نساعدها على الانتماء؟",
+ o:[["نرحّب بها، ونعرّفها بالأصدقاء، ونتعلم منها عن ثقافتها",2,"الترحيب والتبادل الثقافي يبنيان الصداقة والأمان والانتماء."],
+    ["نطلب منها أن تتخلى عن عاداتها لتشبهنا",0,"التنوع قوة. الانتماء لا يعني محو الهوية. جرّب خياراً آخر."],
+    ["نتجنبها حتى تتأقلم وحدها",0,"العزلة تزيد الغربة. جرّب خياراً آخر."]],
+ p:{q:"لغز: ما أول ما يشعر الوافد الجديد بالأمان؟",o:["ابتسامة وترحيب","نظرات الشك","التجاهل"],a:0,e:"الكلمة الطيبة تبني الجسور بين الناس."}}
+];
+const A=document.getElementById('app');
+let i=0,stars=0,first=true;
+function bar(){let h='<div class="road" role="img" aria-label="شريط التقدم: '+i+' من 5">';
+ S.forEach((s,k)=>{h+='<div class="st '+(k<i?'done':k==i?'cur':'')+'">'+(k<i?'⭐':s.ic)+'</div>'+(k<4?'<div class="bar"><i style="width:'+(k<i?100:0)+'%"></i></div>':'')});
+ return h+'</div>'}
+function home(){i=0;stars=0;A.innerHTML='<div class="card center"><div class="hero" aria-hidden="true">🛤️🏙️</div><h1>طريق الأمل</h1><div class="sub">THE ROAD OF HOPE</div><p class="by">من عمل الطالب محمد موسى أبو غرفة · السابع ب</p><p>«كل إنسان يستحق فرصة جديدة، وكل خطوة صغيرة تصنع فرقاً كبيراً»</p><button class="go" id="b1">ابدأ المغامرة ▶</button><button class="alt" id="b2">تعرف على اللعبة ℹ️</button></div>';
+ b1.onclick=stage;b2.onclick=about;b1.focus()}
+function about(){A.innerHTML='<div class="card"><h2>عن اللعبة</h2><p>رحلة من خمس محطات نلتقي فيها بأشخاص مختلفين، منهم أطفال أيتام، وأطفال من ذوي الإعاقة، وشخص يتعافى، وشاب فقد حافزه، وطفلة لاجئة.</p><p>في كل محطة: قصة قصيرة، ثلاثة خيارات، ثم لغز صغير. اختر التصرف الأكثر تعاطفاً لتكسب <b>نجمة أمل</b> ⭐، وإن أخطأت فلا بأس، تعلّم وجرّب مرة أخرى.</p><p>اللعبة تُحترم فيها كرامة الجميع، ويمكن استخدام لوحة المفاتيح (Tab ثم Enter) للتنقل.</p><div class="center"><button class="go" id="b1">ابدأ المغامرة ▶</button><button class="alt" id="b2">رجوع</button></div></div>';
+ b1.onclick=stage;b2.onclick=home}
+function stage(){first=true;const s=S[i];
+ A.innerHTML=bar()+'<div class="card"><span class="tag">المحطة '+(i+1)+' من 5</span><p class="scene" aria-hidden="true">'+s.sc+'</p><h2>'+s.n+'</h2><p>'+s.st+'</p><p><b>'+s.q+'</b></p><div id="o"></div><div id="fb" role="status"></div></div>';
+ s.o.forEach((o,k)=>{const b=document.createElement('button');b.className='opt';b.textContent=o[0];b.onclick=()=>pick(k,b);o_.appendChild(b)});
+}
+const o_=new Proxy({},{get:(t,p)=>{const e=document.getElementById('o');const v=e[p];return typeof v=='function'?v.bind(e):v}});
+function pick(k,b){const s=S[i],o=s.o[k],fb=document.getElementById('fb');
+ if(o[1]==2){stars+=first?1:0;document.querySelectorAll('.opt').forEach(x=>x.disabled=true);b.classList.add('best');
+  fb.innerHTML='<div class="fb">✅ '+o[2]+(first?' <b>حصلت على نجمة أمل ⭐</b>':'')+'</div><div class="center"><button class="go" id="nx">لغز صغير 🧩</button></div>';
+  nx.onclick=puzzle;nx.focus()}
+ else{first=false;b.classList.add('try');b.disabled=true;fb.innerHTML='<div class="fb">💛 '+o[2]+'</div>'}}
+function puzzle(){const s=S[i],p=s.p;
+ A.innerHTML=bar()+'<div class="card"><span class="tag">لغز المحطة</span><p class="scene" aria-hidden="true">🧩</p><h2>'+p.q+'</h2><div id="o"></div><div id="fb" role="status"></div></div>';
+ p.o.forEach((t,k)=>{const b=document.createElement('button');b.className='opt';b.textContent=t;b.onclick=()=>{
+  if(k==p.a){document.querySelectorAll('.opt').forEach(x=>x.disabled=true);b.classList.add('best');
+   fb.innerHTML='<div class="fb">🎉 '+p.e+'</div><div class="center"><button class="go" id="nx">'+(i<4?'المحطة التالية ➜':'إلى مدينة الأمل 🏙️')+'</button></div>';
+   nx.onclick=()=>{i++;i<5?stage():end()};nx.focus()}
+  else{b.classList.add('try');b.disabled=true;fb.innerHTML='<div class="fb">💛 قريب! فكّر مرة أخرى.</div>'}};
+  document.getElementById('o').appendChild(b)})}
+function end(){A.innerHTML=bar()+'<div class="card center"><div class="hero" aria-hidden="true">🏙️🎉</div><h1>لقد صنعت فرقاً!</h1><p>«قد لا تستطيع تغيير العالم كله، لكنك تستطيع أن تجعل عالم إنسان واحد أفضل»</p><div class="stars" role="img" aria-label="'+stars+' من 5 نجوم">'+'⭐'.repeat(stars)+'☆'.repeat(5-stars)+'</div><p>جمعت <b>'+stars+'</b> من 5 نجوم أمل</p>'+'<span class="badge">🏅 صانع الأمل</span>'+'<p><button class="go" id="b1">العب مرة أخرى 🔄</button></p></div>';
+ b1.onclick=home;b1.focus()}
+home();
+</script>
+</body>
+</html>
