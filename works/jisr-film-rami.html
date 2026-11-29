@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{margin:0}[hidden]{display:none!important}</style>
+<title>جسر إلى الصف</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@700;800&family=Tajawal:wght@500;700&display=swap">
+<style>
+/* a dark cinema: screen, bridge meter, then subtitle / choices */
+:root{--bg:#111a2e;--panel:#1d2a47;--ink:#f4f1ff;--gold:#ffcc4d;--good:#6fe0a0;--bad:#ff9d8a;color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font:500 19px/1.8 Tajawal,sans-serif;direction:rtl}
+main{max-width:900px;margin:auto;padding-block:10px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:10px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+h1,h2{font-family:'Baloo Bhaijaan 2',Tajawal,sans-serif;margin:0;line-height:1.5}h1{font-size:24px;color:var(--gold)}h2{font-size:24px}
+canvas{width:100%;height:auto;border-radius:16px;display:block;background:#000;cursor:pointer}
+#planks{display:flex;gap:5px;direction:rtl}#planks i{flex:1;height:12px;border-radius:4px;background:var(--panel)}#planks i.on{background:var(--gold)}
+#box{background:var(--panel);border-radius:16px;padding:14px 18px;display:flex;flex-direction:column;gap:10px;min-height:150px}
+p{margin:0}.who{font-weight:700;color:var(--gold)}
+button,input{font:700 18px/1.6 Tajawal,sans-serif;border-radius:12px;padding:9px 16px;border:2px solid var(--gold);background:none;color:var(--ink)}
+button{cursor:pointer}button:hover{background:#ffcc4d22}button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2px}
+button.go{background:var(--gold);color:#1a1633}.choice{text-align:right}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1;min-width:130px}.small{font-size:15px;padding:3px 12px}
+.good{color:var(--good)}.bad{color:var(--bad)}
+.cert{border:4px double var(--gold);border-radius:16px;padding:18px;text-align:center;display:flex;flex-direction:column;gap:6px}
+.by{display:block;width:fit-content;max-width:100%;box-sizing:border-box;margin:6px auto;padding:3px 14px;border-radius:99px;font:700 clamp(12px,3.4vw,15px)/1.6 Tajawal,Tahoma,sans-serif;overflow-wrap:anywhere;text-align:center;margin:0 auto;border:2px solid #ffcc4d;color:#ffcc4d}
+</style>
+<main>
+<div class="top"><h1>جسر إلى الصف</h1><div><button class="small" id="snd">الصوت: مغلق</button> <button class="small" id="menu">الفصول</button></div></div>
+<p class="by">من عمل الطالب رامي أمجد ناصر الشلالدة · السابع ب</p>
+<canvas id="c" width="960" height="540" aria-label="شاشة الفيلم"></canvas>
+<div id="planks" aria-label="ألواح الجسر"></div>
+<section id="box" aria-live="polite"></section>
+</main>
+<script>
+/* ---------- story ---------- */
+const P={noor:{n:'نور',shirt:'#8e5bd0',girl:1,scarf:'#e9a23b'},karim:{n:'كريم',shirt:'#1f9e8a'},yazan:{n:'يزن',shirt:'#c9772e'},lana:{n:'لانا',shirt:'#d9486b',girl:1},fadi:{n:'فادي',shirt:'#3867c9',hair:'#15100d'},teacher:{n:'المعلمة هدى',shirt:'#39507a',girl:1,scarf:'#d8d2c4',tall:1},dad:{n:'والد يزن',shirt:'#6d6a5b',tall:1,beard:1}};
+// line: [speaker, text, moods]   moods: s=sad h=happy a=angry
+const CH=[
+{t:'المقدمة: النهر',steps:[
+ {bg:'river',cast:['lana'],lines:[['','في صباح من الصباحات، وقفت لانا أمام نهر يفصل بعض الأطفال عن مدرستهم.'],['','هذا النهر لا يُرى على الخريطة. ماؤه كلمات جارحة، ونظرات ساخرة، وصمت.',{lana:'s'}],['lana','أريد أن أبني جسراً. لكن كل لوح فيه يحتاج إلى موقف شجاع.'],['','أنت من يقرر ماذا تفعل لانا. كل موقف تحله يضع لوحاً في الجسر.',{lana:'h'}]]}]},
+{t:'الفصل الأول: نور اللاجئة',steps:[
+ {bg:'class',cast:['noor','fadi','lana'],lines:[['','نور طالبة جديدة. اضطرت أسرتها إلى اللجوء وترك بيتها.',{noor:'s'}],['noor','صباح الخير… اسمي نور.'],['fadi','لهجتك غريبة! قولي الكلمة مرة ثانية لنضحك.',{fadi:'a',noor:'s',lana:'s'}]],
+  q:'بعض الطلبة بدأوا يضحكون. ماذا تفعل لانا؟',opts:[
+  {t:'تقول بهدوء: «كفى يا فادي، لهجتها جميلة» وتجلس بجانب نور',ok:1,then:[['lana','كفى يا فادي. لكل واحد منا لهجة، ولهجتها جميلة.',{fadi:'s'}],['noor','شكراً… كنت أظن أنني سأجلس وحدي.',{noor:'h',lana:'h'}]]},
+  {t:'تضحك معهم حتى لا يسخروا منها',then:[['','ضحكت لانا، فسكتت نور ولم ترفع يدها طوال اليوم.',{fadi:'h',noor:'s',lana:'s'}],['noor','ربما من الأفضل ألا أتكلم أبداً.']]},
+  {t:'تتظاهر بأنها لم تسمع',then:[['','ظنّ فادي أن الجميع موافق، فكرر السخرية.',{fadi:'h',noor:'s',lana:'s'}]]}]},
+ {bg:'yard',cast:['noor','fadi','lana'],lines:[['','في الاستراحة، وقفت نور بعيداً عن الجميع.',{noor:'s'}],['fadi','أنتم تأخذون أماكننا. هذه ليست مدرستكم.',{fadi:'a',noor:'s'}]],
+  q:'كيف ترد لانا؟',opts:[
+  {t:'تصرخ في وجه فادي وتشتمه',then:[['lana','أنت أسوأ طالب هنا!',{lana:'a',fadi:'a'}],['','كبر الشجار، ونسي الجميع نور التي تحتاج إلى من يطمئنها.',{noor:'s'}]]},
+  {t:'تقول إن التعليم حق لكل طفل، وتخبر المعلمة بما حدث',ok:1,then:[['lana','المدرسة لا تضيق بطالبة تريد أن تتعلم.'],['teacher','أحسنتِ بإخباري. التعليم حق لكل طفل، والاحترام قانون صفّنا.',{noor:'h',fadi:'s'}]],add:'teacher'},
+  {t:'تطلب من نور أن تبقى في الصف حتى لا يراها أحد',then:[['noor','هل المشكلة فيّ أنا؟',{noor:'s',lana:'s'}],['','إخفاء الضحية لا يوقف التنمر.']]}]}],
+ fact:'اتفاقية حقوق الطفل: لكل طفل حق في التعليم (المادة 28)، دون تمييز (المادة 2).'},
+{t:'الفصل الثاني: كريم العائد',steps:[
+ {bg:'class',cast:['karim','fadi','lana'],lines:[['','عاد كريم إلى بلده بعد سنوات في الخارج، وفاته كثير من الدروس.'],['teacher','من يقرأ الفقرة الأولى؟ تفضل يا كريم.'],['karim','الـ… المَـ… آسف، لم أتعود على هذا المنهاج.',{karim:'s'}],['fadi','كل هذا العمر ولا تعرف القراءة!',{fadi:'h',karim:'s',lana:'s'}]],add:'teacher',
+  q:'ما الذي تفعله لانا؟',opts:[
+  {t:'تقرأ بدلاً منه بصوت عالٍ دون أن تسأله',then:[['karim','حتى أنتِ تظنين أنني لا أستطيع.',{karim:'s',lana:'s'}]]},
+  {t:'تقول: «كلنا نتعلم»، وتطلب أن يأخذ وقته',ok:1,then:[['lana','خذ وقتك يا كريم. كلنا تلعثمنا يوماً.'],['karim','المـ… المدرسة! قرأتها!',{karim:'h',lana:'h',fadi:'s'}]]},
+  {t:'تهمس لصديقتها: «مسكين، لن ينجح»',then:[['','سمع كريم الهمسة، فأغلق كتابه.',{karim:'s',lana:'s'}]]}]},
+ {bg:'library',cast:['karim','lana','noor'],lines:[['karim','أفكر في ترك المدرسة. أنا متأخر كثيراً.',{karim:'s',noor:'s'}]],
+  q:'بماذا تساعده لانا؟',opts:[
+  {t:'تقترح مجموعة دراسة، وتسأله عمّا يتقنه ليعلّمهم إياه',ok:1,then:[['lana','ندرس معاً كل اثنين. وأنت، ماذا تعلّمنا؟'],['karim','أتقن الإنجليزية… سأعلّمكم!',{karim:'h',lana:'h',noor:'h'}]]},
+  {t:'تقول: «ربما الأفضل أن تتركها»',then:[['','شعر كريم أن لا أحد ينتظره.',{karim:'s'}]]},
+  {t:'تحلّ واجباته بدلاً منه',then:[['karim','نجح الواجب… لكني ما زلت لا أفهم.',{karim:'s'}]]}]}],
+ fact:'الدعم الحقيقي يشرك الزميل ولا يلغي قدرته. لكل طالب شيء يعلّمه لغيره.'},
+{t:'الفصل الثالث: يزن خارج المدرسة',steps:[
+ {bg:'market',cast:['yazan','fadi','lana'],lines:[['','يزن في سن الدراسة، لكنه غير مسجل في أي مدرسة. يبيع الماء في السوق.',{yazan:'s'}],['fadi','انظروا! هذا الذي لا يعرف شكل الصف.',{fadi:'h',yazan:'s',lana:'s'}]],
+  q:'ماذا تفعل لانا؟',opts:[
+  {t:'تصوّر يزن وتنشر الصورة «ليساعده الناس»',then:[['yazan','لا تصوريني! سيسخر مني الجميع.',{yazan:'a',lana:'s'}],['','نشر صورة طفل دون إذن يؤذيه حتى لو كانت النية طيبة.']]},
+  {t:'توقف السخرية، وتحيي يزن باسمه باحترام',ok:1,then:[['lana','مرحباً يا يزن. أنا لانا. يسعدني أن أعرفك.',{fadi:'s'}],['yazan','لم يسألني أحد عن اسمي منذ زمن… كنت أحلم أن أصير مهندساً.',{yazan:'h',lana:'h'}]]},
+  {t:'ترمي له قطعة نقود وتمشي',then:[['yazan','أنا لا أتسوّل.',{yazan:'s',lana:'s'}]]}]},
+ {bg:'home',cast:['yazan','dad','lana'],lines:[['yazan','أريد المدرسة، لكن أبي يقول إن الوقت فات.',{yazan:'s'}],['dad','نحتاج إلى دخله، ولا أعرف أين أذهب لأسجله.',{dad:'s',yazan:'s'}]],
+  q:'ما الخطوة الأنسب؟',opts:[
+  {t:'تلوم لانا الأب أمام الجيران',then:[['dad','اخرجي من بيتنا!',{dad:'a',lana:'s'}]]},
+  {t:'تعد يزن بأنها ستدرّسه وحدها وتبقي الأمر سراً',then:[['','لانا لا تستطيع أن تحل مكان المدرسة، ويزن يحتاج إلى الكبار.',{yazan:'s',lana:'s'}]]},
+  {t:'تخبر المعلمة والمرشد ليتواصلوا مع الأسرة ويدلّوها على طريق التسجيل',ok:1,then:[['teacher','سنزوركم مع المرشد، ونبحث معكم عن طريق للتسجيل ودعم الأسرة.'],['dad','إن كان هناك طريق، فابني يستحقه.',{dad:'h',yazan:'h',lana:'h'}]],add:'teacher'}]}],
+ fact:'إذا كان طفل في خطر فأخبر شخصاً بالغاً تثق به. خط مساعدة الأطفال: 110، والطوارئ: 911.'},
+{t:'الخاتمة: العبور',steps:[
+ {bg:'bridge',cast:['noor','karim','yazan','lana','fadi'],lines:[['','اكتمل الجسر. لم يُبنَ من خشب، وإنما من مواقف.',{noor:'h',karim:'h',yazan:'h',lana:'h',fadi:'s'}],['fadi','كنت أسخر لأني ظننت أن هذا يجعلني قوياً. أنا آسف.'],['noor','تعال واعبر معنا. الاعتذار لوح جديد في الجسر.',{noor:'h',fadi:'h'}],['karim','في صفّنا لا يُسأل أحد: من أين أتيت؟ ليُستبعد.'],['yazan','ولا يُقال لأحد: فات الوقت.',{yazan:'h'}],['lana','الجسر يبقى ما دمنا نحرسه. دورك الآن.',{lana:'h'}]]}]}];
+
+/* ---------- player ---------- */
+const $=id=>document.getElementById(id),box=$('box'),c=$('c'),x=c.getContext('2d');
+let ci=0,si=0,queue=[],qi=0,after=null,cast=[],bg='river',mood={},speaker='',talkEnd=0,planks=0,first=0,tried=false,clock=0,rewind=0,card=null,name='';
+const solved=new Set();let sound=false,ac=null,timer=null,beat=0;
+function el(tag,text,cls){const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e}
+function btn(t,fn,cls){const b=el('button',t,cls);b.onclick=fn;return b}
+function meter(){$('planks').replaceChildren(...Array.from({length:6},(_,i)=>el('i','',i<planks?'on':'')))}
+function say(t){if(!sound||!window.speechSynthesis)return;speechSynthesis.cancel();const v=speechSynthesis.getVoices().find(v=>v.lang.startsWith('ar'));if(!v)return;const u=new SpeechSynthesisUtterance(t);u.voice=v;u.lang=v.lang;speechSynthesis.speak(u)}
+function tone(f,d,v){if(!sound||!ac)return;const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.setValueAtTime(v,ac.currentTime);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+d);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}
+$('snd').onclick=()=>{sound=!sound;$('snd').textContent='الصوت: '+(sound?'يعمل':'مغلق');clearInterval(timer);if(sound){ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();const m=[262,330,392,330,220,262,330,262,175,220,262,220,196,247,294,247];timer=setInterval(()=>tone(m[beat++%16],1.1,.035),600)}else window.speechSynthesis&&speechSynthesis.cancel()};
+function chapter(i){ci=i;si=0;rewind=0;speaker='';const s=CH[i].steps[0];bg=s.bg;cast=[...s.cast];mood={};card={t:CH[i].t,at:clock};box.replaceChildren(el('h2',CH[i].t),btn('شغّل المشهد',()=>scene(),'go'))}
+function scene(){card=null;const s=CH[ci].steps[si];bg=s.bg;cast=[...s.cast];if(s.add&&s.lines.some(l=>l[0]===s.add))cast.push(s.add);mood={};play(s.lines,()=>s.q?ask(s):nextStep())}
+function play(lines,done){queue=lines;qi=0;after=done;line()}
+function line(){const [w,t,m]=queue[qi];if(m)Object.assign(mood,m);speaker=w;if(w&&!cast.includes(w))cast.push(w);talkEnd=clock+Math.min(5,t.length*.07);say((w?P[w].n+': ':'')+t);
+ const row=el('div','','row'),n=btn('التالي',()=>{++qi<queue.length?line():(speaker='',after())},'go');row.append(n);box.replaceChildren(el('p',w?P[w].n:'الراوي','who'),el('p',t),row);n.focus({preventScroll:true})}
+function ask(s){speaker='';say(s.q);const order=s.opts.map((o,i)=>[(i*2+ci+si)%3,o]).sort((a,b)=>a[0]-b[0]);
+ box.replaceChildren(el('h2',s.q),...order.map(([,o])=>{const b=btn(o.t,()=>choose(s,o),'choice');if(o.ok)b.dataset.ok=1;return b}))}
+function choose(s,o){const before={...mood},oldCast=[...cast];if(o.add&&!cast.includes(o.add))cast.push(o.add);
+ if(o.ok){play(o.then,()=>{const k=ci+'-'+si;if(!solved.has(k)){solved.add(k);planks=solved.size;if(!tried)first++}tried=false;meter();[523,659,784].forEach((f,i)=>setTimeout(()=>tone(f,.5,.12),i*130));box.replaceChildren(el('h2','لوح جديد في الجسر!','good'),el('p',`اكتمل ${planks} من 6 ألواح.`),btn('أكمل الفيلم',nextStep,'go'))})}
+ else{tried=true;play(o.then,()=>{tone(130,.8,.15);box.replaceChildren(el('h2','تصدّع اللوح','bad'),el('p','في الأفلام العادية لا يرجع الزمن. هنا يمكنك أن ترجع المشهد وتختار من جديد.'),btn('⟲ أرجِع المشهد',()=>{rewind=clock+1.6;box.replaceChildren(el('p','يعود الزمن إلى الوراء…'));setTimeout(()=>{mood=before;cast=oldCast;ask(s)},1600)},'go'))})}}
+function nextStep(){const ch=CH[ci];if(++si<ch.steps.length)return scene();
+ if(ci===CH.length-1)return pledge();
+ const go=btn(ci?'الفصل التالي':'ابدأ الفصل الأول',()=>chapter(ci+1),'go');box.replaceChildren(el('h2',ch.fact?'قبل أن نكمل':'هيا نبني الجسر'),el('p',ch.fact||'ثلاثة أطفال ينتظرون على الضفة الأخرى.'),go)}
+function pledge(){const ps=['لن أسخر من لهجة أحد أو أصله أو ظروفه.','لن أصوّر زميلاً أو أنشر قصته دون إذن.','سأدعو من يقف وحده.','سأخبر معلمي أو المرشد عندما أرى تنمراً.'];
+ const go=btn('اطبع اسمي على شهادة الجسر',()=>{name=input.value.trim()||'حارس الجسر';cert()},'go');go.disabled=true;
+ const ticks=ps.map(t=>{const b=btn('☐ '+t,()=>{b.dataset.on=b.dataset.on?'':'1';b.textContent=(b.dataset.on?'☑ ':'☐ ')+t;go.disabled=!ticks.every(k=>k.dataset.on);go.style.opacity=go.disabled?.5:1},'choice');return b});
+ const input=el('input');input.id='nm';input.placeholder='اكتب اسمك';input.maxLength=30;input.setAttribute('aria-label','اسمك');go.style.opacity=.5;box.replaceChildren(el('h2','ميثاق حارس الجسر'),el('p','اضغط على كل تعهد توافق عليه.'),...ticks,input,go)}
+function cert(){const d=el('div','','cert');d.append(el('p','شهادة حارس الجسر'),el('h2',name),el('p',`بنيتَ ${planks} من 6 ألواح، منها ${first} من المحاولة الأولى.`),el('p','أتعهد أن يكون صفّي مكاناً آمناً للجميع.'));
+ box.replaceChildren(d,el('p','التقط صورة للشاشة لتحتفظ بشهادتك.'),btn('شاهد الفيلم من جديد',()=>{solved.clear();planks=first=0;tried=false;meter();chapter(0)},'go'))}
+$('menu').onclick=()=>{rewind=0;tried=false;speaker='';window.speechSynthesis&&speechSynthesis.cancel();box.replaceChildren(el('h2','اختر فصلاً'),...CH.map((h,i)=>btn(h.t,()=>chapter(i),'choice')))};
+c.onclick=()=>{const n=box.querySelector('.row .go');if(n)n.click()};
+
+/* ---------- drawing ---------- */
+const R=(a,b,w,h,f,r=0)=>{x.beginPath();x.roundRect(a,b,w,h,r);x.fillStyle=f;x.fill()};
+const O=(a,b,r,f)=>{x.beginPath();x.arc(a,b,r,0,7);x.fillStyle=f;x.fill()};
+const L=(p,col,w)=>{x.beginPath();p.forEach((q,i)=>i?x.lineTo(...q):x.moveTo(...q));x.strokeStyle=col;x.lineWidth=w;x.lineCap=x.lineJoin='round';x.stroke()};
+const Y=(p,f)=>{x.beginPath();p.forEach((q,i)=>i?x.lineTo(...q):x.moveTo(...q));x.fillStyle=f;x.fill()};
+function T(s,a,b,size,col){x.direction='rtl';x.textAlign='center';x.textBaseline='middle';x.font=`800 ${size}px 'Baloo Bhaijaan 2',Tahoma`;x.fillStyle=col;x.fillText(s,a,b,900)}
+function sky(a,b){const g=x.createLinearGradient(0,0,0,540);g.addColorStop(0,a);g.addColorStop(1,b);R(0,0,960,540,g)}
+function clouds(){for(let i=0;i<4;i++){const a=(i*290+clock*(8+i*2))%1140-90,b=50+i%2*45;O(a,b,26,'#fff');O(a+32,b-12,34,'#fff');O(a+66,b,26,'#fff')}}
+function hills(){O(180,640,300,'#d9bd8b');O(760,690,360,'#cfae78');for(let i=0;i<11;i++){const h=60+i*47%80;R(i*90+8,390-h,66,h,i%2?'#f3e6cd':'#e5d0a8',4);R(i*90+24,405-h,14,18,'#6d8ba3');R(i*90+46,405-h,14,18,'#6d8ba3')}}
+const B={
+class(){sky('#f7e6c8','#ecd2a6');R(0,400,960,140,'#a9774e');R(250,55,460,200,'#7b5233',8);R(262,67,436,176,'#2f5d4b');T('أهلاً بالجميع',480,155,46,'#eef5ee');for(const a of [60,780]){R(a,80,120,150,'#fff',6);R(a+8,88,104,134,'#9fd8f2');L([[a+60,88],[a+60,222]],'#fff',6)}O(480,30,18,'#fff');L([[480,30],[480+Math.cos(clock)*13,30+Math.sin(clock)*13]],'#333',3)},
+yard(){sky('#9fd8f2','#fdf1d6');O(100,90,45,'#ffd45c');clouds();hills();R(0,390,960,150,'#c9b08a');R(660,180,260,210,'#f6d9a8');Y([[640,182],[790,100],[940,182]],'#b5533c');R(760,290,60,100,'#7b4a2d',24);T('مدرسة',790,225,30,'#173b57');L([[620,390],[620,150]],'#555',6);const w=Math.sin(clock*3)*5;['#111','#fff','#007a3d'].forEach((k,i)=>Y([[623,150+i*20],[713,150+w+i*20],[713,170+w+i*20],[623,170+i*20]],k));Y([[623,150],[670,180],[623,210]],'#ce1126');O(638,180,5,'#fff')},
+library(){sky('#5b4636','#7a5c44');for(let r=0;r<3;r++){R(40,60+r*105,880,12,'#3d2c20');for(let i=0;i<38;i++){const h=55+(i*29+r*13)%30;R(50+i*23,60+r*105-h,18,h,['#c0392b','#2e86c1','#d4a017','#1e8449','#8e44ad'][(i+r)%5],2)}}R(0,400,960,140,'#8d6a4a');O(820,330,60+Math.sin(clock*2)*4,'#ffd45c22')},
+market(){sky('#ffd9a0','#fdf1d6');clouds();hills();R(0,390,960,150,'#a99a86');for(let s=0;s<3;s++){const a=60+s*320;L([[a,390],[a,250]],'#6b4a30',8);L([[a+200,390],[a+200,250]],'#6b4a30',8);for(let i=0;i<8;i++)R(a-10+i*27.5,215,27.5,48,i%2?'#fff':['#c0392b','#2e86c1','#1e8449'][s],8);R(a,325,200,25,'#8d5d30',5);for(let i=0;i<7;i++)O(a+20+i*27,315,13,['#e74c3c','#f39c12','#7dab3c'][(i+s)%3])}},
+home(){sky('#d9c3a5','#c7a983');R(0,400,960,140,'#8b5e45');R(90,90,170,150,'#fff',8);R(100,100,150,130,'#34507a');O(220,135,18,'#fff3b0');R(660,260,240,140,'#7d3f3f',30);R(680,225,200,70,'#9a5050',25);R(440,70,90,70,'#6b4a30',6);R(450,80,70,50,'#bcd6c0');R(200,470,560,40,'#a8472f',20)},
+river(){sky('#8fc9ee','#fbe8c6');O(100,90,45,'#ffd45c');clouds();hills();R(680,230,220,160,'#f6d9a8');Y([[665,232],[790,160],[915,232]],'#b5533c');T('مدرسة',790,280,30,'#173b57');R(0,390,960,150,'#2f7fb5');for(let r=0;r<4;r++)for(let i=0;i<9;i++){const a=(i*130+r*45+clock*30*(r%2?1:-1))%1100;L([[(a+1100)%1100-70,410+r*36],[(a+1100)%1100-40,402+r*36],[(a+1100)%1100-10,410+r*36]],'#bfe6f7',4)}R(0,380,210,160,'#8ab35c',12)},
+bridge(){B.river();for(let i=0;i<6;i++){const a=60+i*145,on=i<planks;R(a,445,130,34,on?'#d99a4e':'#ffffff33',6);if(on){L([[a+10,445],[a+10,400]],'#8d5d30',6);T('★',a+65,463,22,'#fff3b0')}}L([[70,405],[920,405]],'#8d5d30',planks?6:0.1)}};
+function person(id,a,b,s){const p=P[id],m=mood[id],talk=speaker===id,mouth=talk&&clock<talkEnd;x.save();x.translate(a,b+Math.sin(clock*2.4+a)*2-(talk?Math.abs(Math.sin(clock*5))*5:0));x.scale(s,s);
+ const skin='#e6b08a',hair=p.hair||'#3b261b';x.fillStyle='#0003';x.beginPath();x.ellipse(0,2,55,10,0,0,7);x.fill();
+ L([[-15,-70],[-17,-6]],'#2f3e57',18);L([[15,-70],[17,-6]],'#2f3e57',18);R(-32,-12,30,14,'#222',6);R(2,-12,30,14,'#222',6);R(-34,-152,68,90,p.shirt,24);
+ const wave=talk?Math.sin(clock*6)*10:0;L([[-27,-132],[-45,-82]],skin,13);L([[27,-132],talk?[56,-130+wave]:[45,-82]],skin,13);
+ if(p.scarf)R(-50,-238,100,100,p.scarf,46);else if(p.girl)R(-48,-228,96,82,hair,36);
+ O(0,-190,40,skin);if(p.beard){x.beginPath();x.arc(0,-182,32,0,Math.PI);x.fillStyle=hair;x.fill()}
+ x.beginPath();x.arc(0,-199,41,Math.PI*1.02,Math.PI*1.98);x.fillStyle=p.scarf||hair;x.fill();
+ const blink=(clock+a*.013)%3.6<.13;for(const e of [-14,14]){blink?L([[e-5,-189],[e+5,-189]],'#222',3):O(e,-189,5,'#222');if(m==='a')L([[e-9,-206+(e<0?0:7)],[e+9,-206+(e<0?7:0)]],'#222',4);if(m==='s')L([[e-9,-200+(e<0?0:-6)],[e+9,-200+(e<0?-6:0)]],'#222',3)}
+ if(mouth&&Math.sin(clock*18)>0)O(0,-166,8,'#7d2f2a');else{x.beginPath();if(m==='s'||m==='a')x.arc(0,-157,12,Math.PI*1.2,Math.PI*1.8);else x.arc(0,-176,m==='h'?15:11,.25*Math.PI,.75*Math.PI);x.strokeStyle='#7d2f2a';x.lineWidth=4;x.stroke()}
+ if(m==='s'){O(-22,-172+(clock*14%10),3.5,'#62b8ee')}
+ if(id==='yazan'&&bg==='market'){R(36,-92,34,46,'#bfe6f7',6);R(46,-102,14,12,'#2e86c1',3)}
+ x.restore();R(a-p.n.length*6-12,b+10,p.n.length*12+24,30,talk?'#ffcc4d':'#111a2ecc',15);T(p.n,a,b+26,19,talk?'#1a1633':'#fff')}
+function frame(t){clock=t/1000;x.clearRect(0,0,960,540);B[bg]();
+ const n=cast.length,sc=n>4?.95:1.15;cast.forEach((id,i)=>{const a=bg==='river'&&n===1?105:960-(i+.5)*960/n;person(id,a,bg==='bridge'?420:485,sc*(P[id].tall?1.15:1))});
+ if(rewind>clock){x.fillStyle='#1a1633aa';x.fillRect(0,0,960,540);for(let i=0;i<14;i++)R(0,(i*47-clock*700%540+540)%540,960,6,'#ffffff44');T('⟲ إرجاع',480,270,80,'#fff')}
+ if(card){const p=Math.min(1,(clock-card.at)/.8);x.globalAlpha=.88*p;R(0,170,960,200,'#111a2e');x.globalAlpha=p;T(card.t,480,270,54,'#ffcc4d');x.globalAlpha=1}
+ R(0,0,960,14,'#000');R(0,526,960,14,'#000');requestAnimationFrame(frame)}
+meter();chapter(0);requestAnimationFrame(frame);
+</script>

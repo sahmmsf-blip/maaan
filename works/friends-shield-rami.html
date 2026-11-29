@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{margin:0}[hidden]{display:none!important}</style>
+<title>درع الأصدقاء</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;800&display=swap">
+<style>
+/* single night-sky-to-playground arcade look; canvas fills the card */
+:root{--bg:#16294a;--ink:#fff;--sun:#ffd45c;color-scheme:dark}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:'Baloo Bhaijaan 2',Tahoma,sans-serif;direction:rtl}
+main{box-sizing:border-box;height:100%;max-width:560px;margin:auto;padding-block:8px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:8px}
+.hud{display:flex;justify-content:space-between;font-size:20px;font-weight:800;font-variant-numeric:tabular-nums}
+.stage{position:relative;flex:1;min-height:460px}
+canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:20px;touch-action:none;cursor:pointer}
+#panel{position:absolute;inset:0;border-radius:20px;background:#16294aee;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px;text-align:center;overflow:auto}
+h1{margin:0;font-size:34px;color:var(--sun)}p{margin:0;font-size:18px;line-height:1.7}
+button{font:800 22px 'Baloo Bhaijaan 2',Tahoma,sans-serif;background:var(--sun);color:#16294a;border:0;border-radius:99px;padding:8px 34px;cursor:pointer}
+button:focus-visible{outline:4px solid #fff;outline-offset:3px}
+.by{display:block;width:fit-content;max-width:100%;box-sizing:border-box;margin:6px auto;padding:3px 14px;border-radius:99px;font:700 clamp(12px,3.4vw,15px)/1.6 Tajawal,Tahoma,sans-serif;overflow-wrap:anywhere;text-align:center;margin:0 auto;background:#ffd45c;color:#16294a}
+</style>
+<main>
+<p class="by">من عمل الطالب رامي أمجد ناصر الشلالدة · السابع ب</p>
+<div class="hud"><span id="lv">المرحلة 1</span><span id="sc">النقاط 0</span><span id="hp" aria-label="القلوب">♥♥♥♥♥</span></div>
+<div class="stage"><canvas id="c" aria-label="ساحة اللعب"></canvas><div id="panel"></div></div>
+</main>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d'),panel=document.getElementById('panel'),$=id=>document.getElementById(id);
+const BAD=['ما بتقدر','لا تلعب معنا','ابعد عنا','ضحك وسخرية','إنت بطيء','مش منّا','تقليد مؤذٍ','تجاهُل'];
+const GOOD=['تعال العب معنا','إنت مبدع','صديقي','بنستناك','فكرتك حلوة','أحسنت','نحن فريق'];
+const LV=[
+{every:1.25,speed:62,tip:'رامي يستخدم كرسياً متحركاً وهو رسّام الفريق. اسأله قبل أن تدفع كرسيه.'},
+{every:1.0,speed:78,tip:'ليان كفيفة وتعزف الموسيقى. عرّف بنفسك عندما تتحدث معها.'},
+{every:.82,speed:94,tip:'سلمى ضعيفة السمع وبطلة شطرنج. انظر إليها وأنت تتكلم وتحدّث بوضوح.'}];
+let W,H,run=false,level=0,score=0,hp=5,time=0,spawn=0,combo=0,bubbles=[],fx=[],last=0,clock=0;
+function size(){const r=c.getBoundingClientRect(),d=devicePixelRatio||1;W=r.width;H=r.height;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0)}
+new ResizeObserver(size).observe(c);size();
+const dot=(a,b,r,f)=>{x.beginPath();x.arc(a,b,r,0,7);x.fillStyle=f;x.fill()};
+const ln=(p,col,w)=>{x.beginPath();p.forEach((q,i)=>i?x.lineTo(...q):x.moveTo(...q));x.strokeStyle=col;x.lineWidth=w;x.lineCap=x.lineJoin='round';x.stroke()};
+function txt(s,a,b,sz,col){x.direction='rtl';x.textAlign='center';x.textBaseline='middle';x.font=`800 ${sz}px 'Baloo Bhaijaan 2',Tahoma`;x.fillStyle=col;x.fillText(s,a,b)}
+function friend(i,a,b,s){x.save();x.translate(a,b+Math.sin(clock*3+i*2)*3);x.scale(s,s);const shirt=['#e8604c','#8e5bd0','#23a37a'][i];
+ if(i===0){x.beginPath();x.arc(0,-18,27,0,7);x.strokeStyle='#222';x.lineWidth=7;x.stroke();ln([[-27,-62],[-24,-34],[20,-34],[27,-12]],'#444',6)}
+ else{ln([[-9,-34],[-11,-2]],'#34495e',10);ln([[9,-34],[11,-2]],'#34495e',10)}
+ ln([[0,-68],[0,-40]],shirt,32);ln([[-14,-65],[-28,-46]],'#e8b48c',8);ln([[14,-65],[28,-46]],'#e8b48c',8);
+ if(i){dot(0,-94,25,'#3b261b')}dot(0,-90,21,'#e8b48c');x.beginPath();x.arc(0,-96,22,Math.PI,0);x.fillStyle='#3b261b';x.fill();
+ if(i===1){ln([[-15,-92],[15,-92]],'#222',3);dot(-8,-91,6,'#222');dot(8,-91,6,'#222');ln([[28,-46],[40,0]],'#fff',4);ln([[38,-7],[40,0]],'#e33',5)}else{dot(-7,-91,3,'#222');dot(7,-91,3,'#222')}
+ if(i===2){dot(22,-88,5,'#35c4f0');ln([[22,-94],[19,-100]],'#35c4f0',3)}
+ x.beginPath();x.arc(0,-84,8,.3,2.8);x.strokeStyle='#7d3b2c';x.lineWidth=2.5;x.stroke();x.restore();txt(['رامي','ليان','سلمى'][i],a,b+16,17,'#16294a')}
+function draw(){const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#8fd3f4');g.addColorStop(1,'#fdeec9');x.fillStyle=g;x.fillRect(0,0,W,H);
+ x.fillStyle='#a9d174';x.fillRect(0,H-75,W,75);const s=Math.min(1,W/380);
+ [.18,.5,.82].forEach((p,i)=>friend(i,W*p,H-30,s));
+ // the shield line is where bubbles arrive
+ x.setLineDash([8,8]);ln([[10,H-160],[W-10,H-160]],'#16294a55',3);x.setLineDash([]);
+ for(const b of bubbles){x.beginPath();x.roundRect(b.x-b.w/2,b.y-24,b.w,48,24);x.fillStyle=b.good?'#fff3b8':'#5b3a72';x.fill();x.lineWidth=3;x.strokeStyle=b.good?'#e6a700':'#2d1b3d';x.stroke();txt((b.good?'★ ':'✖ ')+b.t,b.x,b.y+2,17,b.good?'#16294a':'#fff')}
+ for(const f of fx){x.globalAlpha=Math.max(0,f.life);txt(f.t,f.x,f.y,24,f.col);x.globalAlpha=1}}
+const say=(t,a,b,col)=>fx.push({t,x:a,y:b,col,life:1});
+function hud(){$('lv').textContent='المرحلة '+(level+1);$('sc').textContent='النقاط '+score;$('hp').textContent='♥'.repeat(hp)+'♡'.repeat(5-hp)}
+function step(dt){const L=LV[level];time+=dt;spawn-=dt;
+ if(spawn<=0&&time<27){spawn=L.every;const good=Math.random()<.35,list=good?GOOD:BAD,t=list[Math.random()*list.length|0];x.font="800 17px 'Baloo Bhaijaan 2',Tahoma";const w=x.measureText('★ '+t).width+36;bubbles.push({t,good,w,x:w/2+6+Math.random()*Math.max(0,W-w-12),y:-30,v:L.speed*(.85+Math.random()*.3)})}
+ for(const b of [...bubbles]){b.y+=b.v*dt*Math.max(1,H/560);if(b.y>H-160){bubbles.splice(bubbles.indexOf(b),1);if(b.good){score+=15;say('وصلت الكلمة الطيبة +15',W/2,H-180,'#0f6b3c')}else{hp--;combo=0;say('وصل التنمر! −♥',W/2,H-180,'#a3201a')}hud()}}
+ if(hp<=0)return finish(false);if(time>=27&&!bubbles.length)return finish(true)}
+c.addEventListener('pointerdown',e=>{if(!run)return;const r=c.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top;
+ for(let i=bubbles.length-1;i>=0;i--){const b=bubbles[i];if(Math.abs(px-b.x)<b.w/2+8&&Math.abs(py-b.y)<34){bubbles.splice(i,1);
+  if(b.good){hp--;combo=0;say('دع الكلمة الطيبة تصل',b.x,b.y,'#a3201a')}else{combo++;const p=10+(combo>=5?10:0);score+=p;say((combo>=5?'حماس! ':'أوقفته ')+'+'+p,b.x,b.y,'#0f6b3c')}
+  hud();if(hp<=0)finish(false);return}}});
+function show(title,lines,label,fn){panel.replaceChildren();const h=document.createElement('h1');h.textContent=title;panel.append(h);for(const l of lines){const p=document.createElement('p');p.textContent=l;panel.append(p)}const b=document.createElement('button');b.textContent=label;b.onclick=fn;panel.append(b);panel.hidden=false}
+function play(){panel.hidden=true;bubbles=[];fx=[];time=0;spawn=.3;combo=0;run=true;hud()}
+function finish(won){run=false;bubbles=[];
+ if(!won)return show('حاول من جديد',['أصدقاؤك بحاجة إلى درعك.',`نقاطك: ${score}`],'أعد المرحلة',()=>{hp=5;score=start;play()});
+ if(level<2)return show('أحسنت!',[LV[level].tip,`نقاطك: ${score}`],'المرحلة التالية',()=>{level++;hp=5;start=score;play()});
+ show('أنتم فريق واحد!',[LV[2].tip,`مجموع نقاطك: ${score}`,'إذا رأيت تنمراً فادعم زميلك وأخبر معلمك أو المرشد.'],'العب مرة أخرى',()=>{level=0;score=0;start=0;hp=5;play()})}
+let start=0;
+show('درع الأصدقاء',['احمِ رامي وليان وسلمى من التنمر.','اضغط على الفقاعات البنفسجية ✖ لتوقفها.','اترك الفقاعات الصفراء ★ تصل إليهم.'],'ابدأ اللعب',play);
+function loop(t){const dt=Math.min(.05,(t-last)/1000||0);last=t;clock+=dt;if(run)step(dt);for(const f of fx){f.y-=30*dt;f.life-=dt*.8}fx=fx.filter(f=>f.life>0);draw();requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+</script>

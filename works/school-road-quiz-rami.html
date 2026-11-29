@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{margin:0}</style>
+<title>طريق محمد إلى المدرسة</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;800&family=Tajawal:wght@500;700&display=swap">
+<style>
+/* road scene on top, question card below; single bright look */
+:root{--sky:#c4e8f7;--ink:#173b57;--card:#fff;--sand:#fbefd4;--road:#7d878f;--good:#1b7a46;--goodbg:#dff3e6;--bad:#b3362a;--badbg:#fbe3df;--sun:#ffd45c;--roof:#b5533c;color-scheme:light}
+body{background:var(--sand);color:var(--ink);font:500 18px/1.6 Tajawal,sans-serif;direction:rtl}
+main{max-width:720px;margin:auto;padding-block:16px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:14px}
+h1,h2{font-family:'Baloo Bhaijaan 2',Tajawal,sans-serif;margin:0;line-height:1.45;text-wrap:balance}
+h1{font-size:30px;text-align:center}h2{font-size:22px}
+svg{width:100%;height:auto;border-radius:20px;display:block}
+#kid{transition:transform .9s ease}
+@media(prefers-reduced-motion:reduce){#kid{transition:none}}
+.card{background:var(--card);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.bar{display:flex;justify-content:space-between;font-weight:700;font-variant-numeric:tabular-nums}
+button{font:700 18px/1.5 Tajawal,sans-serif;color:var(--ink);background:var(--card);border:2px solid var(--ink);border-radius:14px;padding:12px 16px;text-align:right;cursor:pointer}
+button:hover:enabled{background:var(--sky)}button:focus-visible{outline:4px solid var(--sun);outline-offset:2px}button:disabled{cursor:default}
+button.ok{background:var(--goodbg);border-color:var(--good);color:var(--good)}button.no{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+button.go{background:var(--ink);color:var(--card);text-align:center}button.go:hover:enabled{background:var(--roof)}
+p{margin:0}.score{font:800 48px 'Baloo Bhaijaan 2',sans-serif;text-align:center}
+.by{display:block;width:fit-content;max-width:100%;box-sizing:border-box;margin:6px auto;padding:3px 14px;border-radius:99px;font:700 clamp(12px,3.4vw,15px)/1.6 Tajawal,Tahoma,sans-serif;overflow-wrap:anywhere;text-align:center;background:#fff;border:2px solid #173b57;color:#173b57}
+</style>
+<main>
+<h1>طريق محمد إلى المدرسة</h1><p class="by">من عمل الطالب رامي أمجد ناصر الشلالدة · السابع ب</p>
+<svg viewBox="0 0 700 220" role="img" aria-label="محمد في طريقه إلى المدرسة">
+<rect width="700" height="220" fill="#c4e8f7"/><circle cx="630" cy="45" r="25" fill="#ffd45c"/>
+<rect y="165" width="700" height="55" fill="#7d878f"/><path d="M0 195H700" stroke="#fff" stroke-width="5" stroke-dasharray="30 22"/>
+<g><rect x="25" y="80" width="150" height="90" fill="#f6d9a8"/><path d="M12 82L100 32L188 82Z" fill="#b5533c"/><rect x="84" y="122" width="32" height="48" rx="14" fill="#7b4a2d"/><path d="M40 100h28v25H40zM132 100h28v25h-28z" fill="#6fb4d6"/><text x="100" y="105" text-anchor="middle" font-size="17" font-weight="700" fill="#173b57">مدرسة</text></g>
+<g id="kid" style="transform:translate(630px,185px)"><ellipse rx="26" ry="5" fill="#0002"/><path d="M-8-35V-4M8-35V-4" stroke="#34495e" stroke-width="10" stroke-linecap="round"/><rect x="8" y="-70" width="20" height="34" rx="8" fill="#c0392b"/><rect x="-17" y="-74" width="34" height="45" rx="12" fill="#2e86c1"/><circle cy="-95" r="23" fill="#e8b48c"/><path d="M-23-97Q-25-123 2-120Q26-118 23-96Q10-110-23-97Z" fill="#3b261b"/><circle cx="-8" cy="-93" r="3" fill="#222"/><circle cx="8" cy="-93" r="3" fill="#222"/><path d="M-9-84Q0-76 9-84" stroke="#7d3b2c" stroke-width="2.5" fill="none"/></g>
+</svg>
+<section class="card" id="box" aria-live="polite"></section>
+</main>
+<script>
+// first option is the correct one; options are shuffled on screen
+const Q=[
+["من هو «الطفل خارج المدرسة»؟",["طفل في سن الدراسة غير ملتحق بالتعليم","طفل يلعب في ساحة المدرسة","طفل في العطلة الصيفية"],"هو طفل عمره مناسب للدراسة لكنه غير ملتحق بالتعليم."],
+["ماذا يقول الدستور الأردني عن التعليم الأساسي؟",["إلزامي للأردنيين ومجاني في مدارس الحكومة","اختياري لمن يرغب","للكبار فقط"],"المادة 20 من الدستور تنص على ذلك."],
+["ما الحد الأدنى لعمر التشغيل في قانون العمل الأردني؟",["16 سنة","12 سنة","14 سنة"],"يمنع القانون تشغيل من لم يُكمل السادسة عشرة."],
+["الأعمال الخطرة ممنوعة على من لم يُكمل:",["18 سنة","15 سنة","13 سنة"],"لا يجوز تشغيل من هم دون 18 سنة في الأعمال الخطرة."],
+["كم بلغ عدد الأطفال العاملين في مسح 2016 تقريباً؟",["76 ألف طفل","5 آلاف طفل","900 طفل"],"سجّل المسح الوطني 75,982 طفلاً عاملاً بعمر 5 إلى 17 سنة."],
+["أيّ مما يأتي قد يدفع طفلاً إلى ترك المدرسة؟",["الفقر أو التنمّر","وجود مكتبة في المدرسة","تشجيع المعلم"],"الفقر والتنمّر وصعوبات التعلّم من الأسباب المحتملة."],
+["انقطع زميل محمد عن المدرسة. ماذا يفعل محمد؟",["يخبر المرشد التربوي أو المعلم","يتجاهل الأمر","ينشر الخبر بين الطلبة للسخرية"],"المرشد والمعلم يستطيعان التواصل مع الأسرة والمساعدة."],
+["عاد طالب إلى المدرسة بعد انقطاع. ما التصرف الصحيح؟",["نرحّب به ونساعده في دروسه","نسأله بسخرية أين كان","نبتعد عنه"],"الترحيب والمساعدة يشجعانه على الاستمرار."],
+["ماذا قد يخسر الطفل بسبب العمل المبكر؟",["صحته وتعليمه","لا يخسر شيئاً","واجباته المنزلية فقط"],"عمل الأطفال يضر بالصحة والنمو ويحرم من التعليم."],
+["ما رقم خط مساعدة الأطفال في مؤسسة نهر الأردن؟",["110","123","555"],"الرقم 110، وفي الخطر العاجل نتصل بـ911."]];
+const box=document.getElementById('box'),kid=document.getElementById('kid');
+let i=0,score=0,order;
+const mix=a=>{for(let k=a.length-1;k>0;k--){const j=Math.random()*(k+1)|0;[a[k],a[j]]=[a[j],a[k]]}return a};
+const el=(t,txt,c)=>{const e=document.createElement(t);e.textContent=txt;if(c)e.className=c;return e};
+const move=n=>kid.style.transform=`translate(${630-n/Q.length*530}px,185px)`;
+function button(txt,fn,c){const b=el('button',txt,c);b.onclick=fn;box.append(b);return b}
+function start(){i=score=0;order=mix([...Q]);move(0);box.replaceChildren(el('h2','ساعد محمد على الوصول إلى مدرسته'),el('p','أجب عن 10 أسئلة. كل سؤال يقرّب محمد خطوة، وكل إجابة صحيحة تمنحك نجمة.'));button('ابدأ المسابقة',ask,'go')}
+function ask(){const [q,o,why]=order[i];const bar=el('div','','bar');const st=el('span','★ '+score);bar.append(el('span',`السؤال ${i+1} من ${Q.length}`),st);box.replaceChildren(bar,el('h2',q));
+ const bs=mix([...o]).map(t=>button(t,e=>{const right=t===o[0];if(right)score++;st.textContent='★ '+score;bs.forEach(b=>{b.disabled=true;if(b.textContent===o[0]){b.classList.add('ok');b.textContent+=' ✓'}});if(!right){e.target.classList.add('no');e.target.textContent+=' ✗'}
+ move(i+1);box.append(el('p',(right?'أحسنت! ':'ليست هذه. ')+why));const n=button(i+1<Q.length?'السؤال التالي':'اعرض النتيجة',()=>{i++;i<Q.length?ask():end()},'go');n.focus()}))}
+function end(){box.replaceChildren(el('h2','وصل محمد إلى مدرسته!'),el('p',`${score} / ${Q.length} ★`,'score'),el('p',score>=8?'ممتاز! أنت سند لزملائك.':score>=5?'جيد جداً. حاول مرة أخرى لتجمع نجوماً أكثر.':'بداية طيبة. اقرأ الشرح وحاول من جديد.'));button('العب مرة أخرى',start,'go')}
+start();
+</script>
