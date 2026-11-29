@@ -235,6 +235,7 @@ textarea{min-height:96px;resize:vertical}
 .tcard .tt{font-size:14px;opacity:.95}.tcard ul{padding-inline-start:18px;font-size:13px;opacity:.95}
 .tcard.on{outline:4px solid var(--peach);outline-offset:2px}
 .chips-row{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 22px}
+.wsearch{position:relative;max-width:420px;margin:0 0 12px}.wsearch input{width:100%;box-sizing:border-box;font:600 15px/1.4 inherit;font-family:inherit;padding:11px 42px 11px 38px;border:2px solid #E3DACA;border-radius:999px;background:#fff;color:var(--navy);outline:none;transition:border-color .2s}.wsearch input:focus{border-color:var(--orange)}.wsearch input::-webkit-search-cancel-button{display:none}.wsearch svg{position:absolute;right:14px;top:50%;transform:translateY(-50%);width:19px;height:19px;fill:none;stroke:#8A93A6;stroke-width:2.4;stroke-linecap:round;pointer-events:none}.wsearch button{position:absolute;left:8px;top:50%;transform:translateY(-50%);width:28px;height:28px;border:0;border-radius:50%;background:#F1ECE2;color:var(--navy);font-size:18px;line-height:1;cursor:pointer}.wsearch mark{background:#FDE3CF;color:inherit;border-radius:3px}
 .chip-btn{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 16px;font:inherit;font-weight:700;cursor:pointer;color:var(--navy);min-height:40px}
 .chip-btn.on{background:var(--navy);color:#fff;border-color:var(--navy)}
 .people{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
@@ -579,7 +580,7 @@ footer .dev{text-align:center;font-size:11.5px;color:#6F7F96;margin-top:18px;pad
  <section class="page-hero"><div class="wrap"><p class="eyebrow" style="color:var(--peach)">مساحة أعمال الطلبة</p><h1>ما صنعته أيدي طلبتنا</h1><p>مشاريع وكتابات وتصاميم وفيديوهات أنتجها فريق المبادرة وطلبة المدرسة.</p></div></section>
  <section class="cats"><div class="wrap">
   <div class="works-layout">
-   <div><div class="chips-row" id="worksFilter"></div>
+   <div><div class="wsearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="workSearch" type="search" placeholder="ابحث باسم الطالب…" aria-label="ابحث عن العمل باسم الطالب" autocomplete="off"><button type="button" id="workSearchX" aria-label="مسح البحث" hidden>×</button></div><div class="chips-row" id="worksFilter"></div>
    <div class="works-grid" id="worksGrid"><div class="empty">جارٍ التحميل…</div></div></div>
    <aside class="honor" id="honor" hidden></aside>
   </div>
@@ -765,7 +766,8 @@ $("#surveyForm").addEventListener("submit",async e=>{
 const teamColor=()=>"#24406E";
 function avatar(p,cls){ const src=driveImg(p.photo); if(src){ const i=el("img",{class:"ph-av"+(cls?" "+cls:""),src,alt:p.name,loading:"lazy"}); i.style.setProperty("--c",teamColor(p.team)); return i; }
  const d=el("div",{class:"ph-av"},(p.name||"").replace(/^الأستاذ\s+/,"").trim().charAt(0)); d.style.setProperty("--c",teamColor(p.team)); return d; }
-let MEMBERS=null, WORKS=null, WORK_FILTER="الكل";
+let MEMBERS=null, WORKS=null, WORK_FILTER="الكل", WORK_Q="";
+function arNorm(t){ return String(t||"").replace(/[\u064B-\u0652\u0670\u0640]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/ؤ/g,"و").replace(/ئ/g,"ي").replace(/\s+/g," ").trim().toLowerCase(); }
 async function loadTeam(){ if(MEMBERS) return renderTeam(); try{ MEMBERS=await rpc("maaan_team",{}); }catch(e){ MEMBERS=[]; $("#studentsGrid").textContent=""; $("#studentsGrid").appendChild(el("div",{class:"empty"},"تعذّر تحميل الفريق الآن.")); return; } renderTeam(); }
 function fitOne(e){ if(!e.offsetParent) return; e.style.fontSize=""; let f=parseFloat(getComputedStyle(e).fontSize), g=0; while(e.scrollWidth>e.clientWidth+1 && f>8.5 && g++<60){ f-=0.5; e.style.fontSize=f+"px"; } }
 const _fitRO=("ResizeObserver" in window)?new ResizeObserver(es=>es.forEach(x=>{ const t=x.target; if(t._fw!==t.clientWidth){ t._fw=t.clientWidth; fitOne(t); } })):null;
@@ -837,8 +839,8 @@ async function loadWorks(){ if(!WORKS){ try{ WORKS=await rpc("maaan_works_list",
 function renderWorks(){
  renderHonor(); setTimeout(()=>fitAll(),0);
  const f=$("#worksFilter"); f.textContent=""; const types=["الكل",...WTYPES.filter(t=>WORKS.some(w=>w.type===t))]; types.forEach(n=>{ const b=el("button",{class:"chip-btn"+(n===WORK_FILTER?" on":""),type:"button"},n==="الكل"?"كل الأعمال":n); b.onclick=()=>{WORK_FILTER=n;renderWorks();}; f.appendChild(b); });
- const g=$("#worksGrid"); g.textContent=""; const list=WORKS.filter(w=>WORK_FILTER==="الكل"||w.type===WORK_FILTER);
- if(!list.length){ g.appendChild(el("div",{class:"empty"},"تظهر هنا أعمال الطلبة فور نشرها.")); return; }
+ const g=$("#worksGrid"); g.textContent=""; const q=arNorm(WORK_Q), qq=q.replace(/ /g,""); const list=WORKS.filter(w=>(WORK_FILTER==="الكل"||w.type===WORK_FILTER)&&(!q||arNorm(String(w.student||"").split("·")[0]).includes(q)||arNorm(String(w.student||"").split("·")[0]).replace(/ /g,"").includes(qq)));
+ if(!list.length){ g.appendChild(el("div",{class:"empty"},q?"لا توجد أعمال لطالب يطابق «"+WORK_Q.trim()+"».":"تظهر هنا أعمال الطلبة فور نشرها.")); return; }
  list.forEach(w=>{ const card=el("div",{class:"work",role:"button",tabindex:"0"}); card.style.setProperty("--c",teamColor(w.team)); const src=driveImg(w.image)||(ytId(w.link)?"https://i.ytimg.com/vi/"+ytId(w.link)+"/hqdefault.jpg":"");
   card.appendChild(src?el("img",{class:"cv",src,alt:w.title,loading:"lazy"}):el("div",{class:"cv"},w.type));
   const b=el("div",{class:"b"}); b.append(el("span",{class:"type-tag"},w.type),el("h3",{},w.title)); if(w.body) b.appendChild(el("p",{style:"color:var(--muted);font-size:13.5px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden"},w.body));
@@ -870,6 +872,7 @@ function route(){ let h=location.hash; const wm=h.match(/^#work-(\d+)$/); if(wm)
  document.querySelectorAll('.mainnav .links a').forEach(a=>{ const hr=a.getAttribute("href"); if(PAGES[hr]) a.classList.toggle("active",hr===h); else if(pg) a.classList.remove("active"); });
  if(pg){ if(!wm && !document.querySelector("#workModal.open")) window.scrollTo(0,0); if(h==="#team-page") loadTeam(); else loadWorks().then(()=>{ if(wm){ const w=(WORKS||[]).find(x=>String(x.id)===wm[1]); if(w) openWork(w); } }); }
  else if(h && h.length>1){ const t=document.querySelector(h); if(t) setTimeout(()=>t.scrollIntoView(),0); } }
+(function(){ const i=$("#workSearch"), x=$("#workSearchX"); if(!i) return; let t; i.addEventListener("input",()=>{ x.hidden=!i.value; clearTimeout(t); t=setTimeout(()=>{ WORK_Q=i.value; if(WORKS) renderWorks(); },120); }); x.onclick=()=>{ i.value=""; x.hidden=true; WORK_Q=""; if(WORKS) renderWorks(); i.focus(); }; })();
 window.addEventListener("hashchange",route);
 renderTicker(); renderCats(); renderSurvey(); loadAll(); route();
 </script>
