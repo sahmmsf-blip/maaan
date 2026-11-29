@@ -767,9 +767,11 @@ function avatar(p,cls){ const src=driveImg(p.photo); if(src){ const i=el("img",{
  const d=el("div",{class:"ph-av"},(p.name||"").replace(/^الأستاذ\s+/,"").trim().charAt(0)); d.style.setProperty("--c",teamColor(p.team)); return d; }
 let MEMBERS=null, WORKS=null, WORK_FILTER="الكل";
 async function loadTeam(){ if(MEMBERS) return renderTeam(); try{ MEMBERS=await rpc("maaan_team",{}); }catch(e){ MEMBERS=[]; $("#studentsGrid").textContent=""; $("#studentsGrid").appendChild(el("div",{class:"empty"},"تعذّر تحميل الفريق الآن.")); return; } renderTeam(); }
-function fitAll(root){ (root||document).querySelectorAll(".fit").forEach(e=>{ if(!e.offsetParent) return; e.style.fontSize=""; let f=parseFloat(getComputedStyle(e).fontSize), g=0; while(e.scrollWidth>e.clientWidth+1 && f>11 && g++<40){ f-=0.5; e.style.fontSize=f+"px"; } }); }
+function fitOne(e){ if(!e.offsetParent) return; e.style.fontSize=""; let f=parseFloat(getComputedStyle(e).fontSize), g=0; while(e.scrollWidth>e.clientWidth+1 && f>8.5 && g++<60){ f-=0.5; e.style.fontSize=f+"px"; } }
+const _fitRO=("ResizeObserver" in window)?new ResizeObserver(es=>es.forEach(x=>{ const t=x.target; if(t._fw!==t.clientWidth){ t._fw=t.clientWidth; fitOne(t); } })):null;
+function fitAll(root){ (root||document).querySelectorAll(".fit").forEach(e=>{ fitOne(e); if(_fitRO&&!e._fobs){ e._fobs=1; _fitRO.observe(e); } }); }
 let _fitT; window.addEventListener("resize",()=>{ clearTimeout(_fitT); _fitT=setTimeout(()=>fitAll(),150); });
-try{ document.fonts.ready.then(()=>fitAll()); }catch(e){}
+try{ document.fonts.ready.then(()=>fitAll()); document.fonts.addEventListener("loadingdone",()=>fitAll()); }catch(e){}
 function shortName(n){ const p=String(n||"").replace(/^الأستاذ\s+/,"").trim().split(/\s+/); return p.length>2?p[0]+" "+p[p.length-1]:p.join(" "); }
 function avInner(p){ const src=driveImg(p.photo); if(src) return el("img",{src,alt:p.name,loading:"lazy"}); return el("div",{},(p.name||"").replace(/^الأستاذ\s+/,"").trim().charAt(0)); }
 function spotlight(box,list,info,DUR){ DUR=DUR||3000; if(box._t) clearInterval(box._t); box.textContent=""; if(!list.length){ box.appendChild(el("div",{class:"empty"},"لا أعضاء هنا بعد.")); return; }
