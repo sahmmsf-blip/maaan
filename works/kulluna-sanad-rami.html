@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{margin:0}</style>
+<title>كلنا سند: بطاقات تفاعلية</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@700;800&family=Tajawal:wght@500;700&display=swap">
+<style>
+/* a wall of coloured cards; one opens at a time in a dialog */
+:root{--bg:#f1f6f4;--ink:#16323a;--card:#fff;--c1:#1f6f78;--c2:#a8472f;--c3:#6a4c93;--c4:#2f6b35;--on:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1e22;--ink:#e8f2ef;--card:#1a3036;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1e22;--ink:#e8f2ef;--card:#1a3036;color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font:500 18px/1.8 Tajawal,sans-serif;direction:rtl}
+main{max-width:880px;margin:auto;padding-block:24px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2{font-family:'Baloo Bhaijaan 2',Tajawal,sans-serif;line-height:1.5;margin:0}
+header{text-align:center;margin-bottom:20px}h1{font-size:36px}p{margin:0}
+.by{display:inline-block;max-width:100%;box-sizing:border-box;margin:12px auto 0;padding:6px 16px;border-radius:99px;background:var(--card);border:2px solid var(--c1);color:var(--c1);font:700 clamp(13px,3.6vw,16px)/1.6 Tajawal,sans-serif;white-space:normal;overflow-wrap:anywhere;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.grid button{min-height:150px;border:0;border-radius:22px;color:var(--on);font:800 22px/1.5 'Baloo Bhaijaan 2',Tajawal,sans-serif;padding:16px;cursor:pointer;transition:transform .2s}
+.grid button:hover{transform:translateY(-5px)}button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
+dialog{box-sizing:border-box;width:min(560px,calc(100% - 32px));max-height:85%;border:0;border-top:14px solid var(--tone);border-radius:22px;background:var(--card);color:var(--ink);padding:22px}
+dialog::backdrop{background:#000a}ul{padding-inline-start:22px;margin:12px 0 18px}li{margin-bottom:6px}
+.nav{display:flex;gap:8px;flex-wrap:wrap}.nav button{flex:1;font:700 17px Tajawal,sans-serif;border:2px solid var(--ink);background:none;color:var(--ink);border-radius:99px;padding:8px;cursor:pointer}
+@media(prefers-reduced-motion:reduce){.grid button{transition:none}}
+</style>
+<main>
+<header><h1>كلنا سند</h1><p>مشروع عن الأيتام وفاقدي السند الأسري. اضغط على أي بطاقة.</p><p class="by">من عمل الطالب رامي أمجد ناصر الشلالدة · السابع ب</p></header>
+<div class="grid" id="g"></div>
+</main>
+<dialog id="d" aria-labelledby="t"><h2 id="t"></h2><ul id="l"></ul><div class="nav"><button id="prev">السابق</button><button id="close">إغلاق</button><button id="next">التالي</button></div></dialog>
+<script>
+const C=[
+["من هو اليتيم؟",["من فقد أحد والديه أو كليهما وهو طفل.","اليتيم طفل له أحلام ومواهب وحقوق مثل غيره."]],
+["فاقد السند الأسري",["من حُرم من رعاية أسرته الدائمة.","قد يحدث ذلك بسبب الوفاة أو التفكك الأسري أو مجهولية الأبوين أو ظروف أخرى.","ليس للطفل ذنب في ظروفه."]],
+["حقوقهم",["الرعاية والأمان.","التعليم والصحة.","الاسم والهوية.","الاحترام وعدم التمييز."]],
+["من يرعاهم؟",["الأقارب أو أسرة بديلة وفق الإجراءات الرسمية.","دور الرعاية الاجتماعية.","وزارة التنمية الاجتماعية جهة رسمية معنية برعايتهم."]],
+["التحديات",["الشعور بالوحدة أو فقدان الأمان.","التنمّر ونظرة الشفقة.","صعوبات دراسية أو مادية.","الاعتماد على النفس بعد الخروج من دار الرعاية."]],
+["صندوق الأمان",["صندوق الأمان لمستقبل الأيتام يدعم الشباب الأيتام بعد خروجهم من دور الرعاية عند سن 18.","يساعدهم في التعليم الجامعي أو التدريب المهني والمعيشة والدعم النفسي.","استفاد من برامجه أكثر من 5,070 شاباً وشابة، بحسب وكالة بترا في تموز 2026."]],
+["كيف أكون سنداً؟",["أعامل زميلي باحترام دون شفقة.","أدعوه للعب والعمل ضمن الفريق.","لا أسأله أسئلة محرجة عن أسرته.","أدافع عنه إذا تعرض للتنمّر وأخبر المعلم."]],
+["الخصوصية والكرامة",["لا نكشف قصة أي طفل.","لا نصوّر المحتاجين.","نقدّم المساعدة بعيداً عن أنظار الآخرين."]],
+["مبادرتنا «سند»",["إذاعة صباحية ولوحة «كلنا سند».","حصة حوارية مع المرشد التربوي.","مجموعات دراسة تطوعية لجميع الطلبة.","حملة قرطاسية وكتب تُسلَّم عبر جهة رسمية."]],
+["طلب المساعدة",["أخبر شخصاً بالغاً تثق به، مثل المعلم أو المرشد.","خط مساعدة الأطفال في مؤسسة نهر الأردن: 110.","في الخطر العاجل: 911."]]];
+const $=id=>document.getElementById(id),d=$('d');let n=0;
+const tone=i=>`var(--c${i%4+1})`;
+function show(i){n=(i+C.length)%C.length;$('t').textContent=C[n][0];$('l').replaceChildren(...C[n][1].map(s=>{const e=document.createElement('li');e.textContent=s;return e}));d.style.setProperty('--tone',tone(n));if(!d.open)d.showModal()}
+C.forEach((c,i)=>{const b=document.createElement('button');b.textContent=c[0];b.style.background=tone(i);b.onclick=()=>show(i);$('g').append(b)});
+$('prev').onclick=()=>show(n-1);$('next').onclick=()=>show(n+1);$('close').onclick=()=>d.close();
+d.onclick=e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}};
+</script>
