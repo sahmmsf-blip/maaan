@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>نجمي</title>
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=Noto+Naskh+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f4fb;--ink:#181b3a;--muted:#555a82;--card:#fff;--line:#d5d8ee;--star:#a8740a;--accent:#2b5fd9;--on:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--fs:19px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#11142b;--ink:#eceefb;--muted:#a9aed6;--card:#1b1f40;--line:#343a6e;--star:#f2c75c;--accent:#8fb0ff;--on:#11142b}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#11142b;--ink:#eceefb;--muted:#a9aed6;--card:#1b1f40;--line:#343a6e;--star:#f2c75c;--accent:#8fb0ff;--on:#11142b}
+*,*:before,*:after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 var(--fs)/1.9 "Noto Naskh Arabic",Tahoma,serif}
+h1,h2,.k{font-family:"Reem Kufi","Noto Naskh Arabic",Tahoma,sans-serif;font-weight:700;line-height:1.4;margin:0}
+main{max-width:640px;margin:0 auto;padding:16px 18px 40px}
+.bar{display:flex;gap:8px;justify-content:flex-start;flex-wrap:wrap;margin-bottom:8px}
+button{font:inherit;color:inherit;cursor:pointer}
+.bar button{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:2px 12px;font-size:15px;min-height:40px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+h1{font-size:3.2rem;color:var(--star);margin-top:12px}
+.lead{color:var(--muted);margin:4px 0 0}
+.sky{position:relative;height:230px;margin:22px 0 6px;overflow:hidden}
+.sky svg{position:absolute;inset:0;width:100%;height:100%}
+.sky polyline{fill:none;stroke:var(--line);stroke-width:2;stroke-dasharray:5 6;vector-effect:non-scaling-stroke}
+.st{position:absolute;transform:translate(50%,-30%);background:none;border:0;display:flex;flex-direction:column;align-items:center;width:84px;padding:0;font-size:14px;line-height:1.5;text-align:center}
+.st i{font-style:normal;font-size:2.3rem;line-height:1;color:var(--muted);transition:color .3s,text-shadow .3s}
+.st.on i{color:var(--star);text-shadow:0 0 18px var(--star)}
+.prog{color:var(--muted);font-size:.9rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:18px 0}
+h2{font-size:1.7rem}
+.tag{color:var(--muted);font-size:.9rem;margin:2px 0 14px}
+.story p{margin:0 0 12px}
+.q{font-weight:600;margin:20px 0 10px}
+.opt{display:block;width:100%;text-align:right;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:0 0 8px}
+.opt[aria-pressed="true"]{border-color:var(--star);border-width:2px}
+.res{border-right:4px solid var(--star);padding:4px 14px;margin:14px 0;color:var(--ink)}
+.step{background:var(--bg);border-radius:12px;padding:10px 14px;margin-top:16px}
+.go{background:var(--accent);color:var(--on);border:0;border-radius:12px;padding:8px 22px;margin-top:16px;font-weight:600;min-height:44px}
+.link{background:none;border:0;color:var(--accent);padding:6px 0;text-decoration:underline;min-height:40px}
+footer{color:var(--muted);font-size:.85rem;text-align:center;margin-top:30px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<div class="bar" role="group" aria-label="أدوات الوصول">
+<button id="fp" aria-label="تكبير الخط">أ+</button>
+<button id="fm" aria-label="تصغير الخط">أ−</button>
+<button id="th" aria-label="تبديل الفاتح والداكن">فاتح / داكن</button>
+</div>
+
+<section id="home">
+<h1>نجمي</h1>
+<p class="lead">خمسة وجوه نمرّ بها كل يوم دون أن ننتبه. اختر نجمة، واقرأ قصتها، ثم أجب عن سؤال واحد.</p>
+<div class="sky" id="sky"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points="12,62 30,24 50,58 70,22 88,60"/></svg></div>
+<div class="prog" id="prog" aria-live="polite"></div>
+<div class="card" id="fin" hidden>
+<h2>أضأتَ النجوم الخمس</h2>
+<p>لا أحد منا يغيّر كل شيء، لكن كل واحد يستطيع أن يكون الشخص الذي لا يغلق الباب. اختر من الخطوات الصغيرة التي قرأتها واحدة، وابدأ بها هذا الأسبوع.</p>
+</div>
+<p class="prog">القصص متخيَّلة، لكنها مبنية على مواقف شائعة جدًا في حياة الناس.</p>
+</section>
+
+<section id="view" hidden>
+<button class="link" id="back">← العودة إلى النجوم</button>
+<article class="card">
+<h2 id="vt"></h2>
+<div class="tag" id="vg"></div>
+<div class="story" id="vs"></div>
+<div class="q" id="vq"></div>
+<div id="vo"></div>
+<div class="res" id="vr" hidden aria-live="polite"></div>
+<div class="step" id="vp" hidden></div>
+<button class="go" id="nx" hidden></button>
+</article>
+</section>
+
+<footer>إعداد: محمد موسى أبو غرفة</footer>
+</main>
+
+<script>
+var S=[
+{n:"طريق العودة",g:"من تعرّض للمخدرات وتعافى",
+s:["بدأ سامر مع أصدقائه، «مرة واحدة فقط»، كما قالوا. لم يكن يبحث عن الإدمان، كان يبحث عن مكان يشعر فيه أنه منهم. بعد سنتين فقد عمله وثقة أهله.","في العلاج لم يتغير شيء بكلمة قاسية. تغيّر حين وجد من يجلس معه دون حكم، ومن يعطيه فرصة ثانية، وثالثة حين تعثّر.","التعافي ليس لحظة واحدة، إنه طريق فيه سقطات، ومن يسير فيه يحتاج يدًا لا إصبعًا."],
+q:"صديق قريب منك بدأ يتغير ويُخفي أمرًا. ماذا تفعل؟",
+o:[["أبتعد عنه حتى لا أتورط","الابتعاد يزيده وحدة. الوحدة هي أول ما يدفع الناس إلى المخدرات، وآخر ما يُخرجهم منها هو وجود شخص يبقى."],["أجلس معه وأسأله بهدوء كيف حاله","هذا هو الأقرب. السؤال الصادق دون اتهام يفتح باب الكلام. وإن احتاج مساعدة، ساعده في الوصول إلى مختص."],["أخبر الجميع ليحذروا منه","الفضيحة تدفعه للاختباء أكثر. الكتمان مع طلب المساعدة المهنية أنفع له من التشهير."]],
+p:"إن عرفت أحدًا يريد التوقف، ساعده في الوصول إلى مركز علاج أو طبيب مختص بدل أن تواجهه وحدك."},
+{n:"بيت لا سرير",g:"الأطفال في الرعاية والأيتام",
+s:["ليلى في الثامنة، في دار رعاية نظيفة وفيها طعام ولعب. لكنها تسأل المشرفة كل مساء: «هل ستكونين هنا غدًا؟»","ليس ينقصها السرير. ينقصها شخص تتوقع وجوده. الأطفال بلا أهل لا يحتاجون الشفقة، يحتاجون الثبات: وجه يتكرر، وعد يُوفى، اسم يُنادى به.","وأحيانًا يكفي أن يتذكر أحدنا عيد ميلادها."],
+q:"كيف تفيد طفلًا في دار رعاية فعلًا؟",
+o:[["أعطيه هدية كبيرة مرة واحدة","الهدية جميلة، لكن الأثر الأكبر للاستمرار: زيارة منتظمة صغيرة أبقى من حدث كبير يُنسى."],["أتطوع بوقتي بانتظام، حتى ساعة في الأسبوع","هذا ما يصنع الفرق. الطفل يتعلم أن هناك من يعود، وهذا أساس الثقة بالعالم."],["أتجنب الاقتراب حتى لا أجرحه","الاهتمام الصادق لا يجرح. ما يجرح هو أن يشعر أنه غير مرئي."]],
+p:"ابحث عن دار رعاية معتمدة قريبة منك واسأل كيف يمكن التطوع بطريقة منتظمة وآمنة."},
+{n:"القدرة أولًا",g:"الأطفال والناس ذوو الإعاقة",
+s:["يزن يحب الرسم ويرسم بقدمه، لأن يديه لا تطاوعانه. في المدرسة سألوه: «ماذا نفعل بك؟» ولم يسأله أحد: «ماذا تحب أن تفعل؟»","الإعاقة غالبًا ليست في الجسد وحده، بل في سلالم بلا منحدر، وفي نظرة شفقة، وفي صفٍّ لا يتسع لطريقة مختلفة في التعلم.","حين نغيّر المكان والنظرة معًا، يظهر ما كان مخفيًا: قدرة كاملة تنتظر من يفسح لها الطريق."],
+q:"تقابل شخصًا من ذوي الإعاقة. ما أول ما تفعله؟",
+o:[["أساعده فورًا دون أن أسأل","المساعدة بلا إذن قد تُشعره أنه عاجز. اسأل أولًا: «هل تحب أن أساعدك؟»"],["أتحدث إليه مباشرة كأي شخص آخر","هذا هو الأصل. خاطبه هو لا مرافقه، واحترم أنه أدرى بما يحتاجه."],["أتحاشى النظر حتى لا أحرجه","التجاهل يؤلم أكثر من السؤال الطبيعي. التحية والابتسامة أبسط شكل من الاحترام."]],
+p:"إن كنت في مكان عام، لاحظ ما يعيق الوصول (مدخل، درج، لافتة) وانقل الملاحظة لمن يستطيع إصلاحها."},
+{n:"من يرى الموهبة",g:"الموهوبون الذين لا أحد يحفّزهم",
+s:["رنا تكتب قصصًا في دفتر مخبّأ تحت السرير. لم يقرأها أحد، لأن أهلها مشغولون، ومعلمتها تقيس النجاح بالعلامات فقط.","الموهبة لا تموت دفعة واحدة، تذبل ببطء حين لا يقول لها أحد: «أنا أراكِ». وكثيرًا ما يكون الفرق بين موهوب ظهر وموهوب اختفى هو شخص واحد صدّق به.","ولا تحتاج الموهبة إلى مال كبير، تحتاج أولًا إلى انتباه."],
+q:"تعرف شخصًا موهوبًا لا يُظهر موهبته. ما الأنفع؟",
+o:[["أقول له: «أنت رائع» وأكتفي","المديح العام يُنسى. أنفع منه أن تذكر ما أعجبك تحديدًا."],["أذكر له ما أعجبني في عمله بالتحديد وأسأله عن خطوته القادمة","هذا يعطيه إحساسًا بأن عمله مقروء وله مستقبل. الاهتمام المحدد يصنع دافعًا حقيقيًا."],["أنتظر حتى يطلب هو المساعدة","كثيرون لا يطلبون لأنهم لا يظنون أن أحدًا مهتم. المبادرة منك قد تكون الشرارة."]],
+p:"اختر شخصًا حولك يمارس شيئًا جميلًا بصمت، وأخبره هذا الأسبوع بما أعجبك فيه بالتحديد."},
+{n:"جيران لا غرباء",g:"اللاجئون",
+s:["خرج أبو خالد من بيته بحقيبة صغيرة وصورة العائلة. ترك وراءه ما بناه عمرًا كاملًا، وحمل معه ما لا يُرى: مهنته، ولغته، وأولاده الذين يريدون مستقبلًا.","اللاجئ ليس رقمًا في خبر، هو نجار أو معلمة أو طبيب فقد مكانه لا قدراته. وأصعب ما يواجهه أحيانًا ليس البرد، بل أن يشعر أنه ضيف دائم لا يُسأل عن رأيه.","حين نسأله عن اسمه وقصته وما يحب، يتحول من غريب إلى جار."],
+q:"لاجئ جديد انتقل إلى حيّك. ما الذي يصنع الفرق؟",
+o:[["أنتظر حتى يتأقلم وحده","الانتظار يطيل غربته. أول أسابيع في مكان جديد هي الأصعب، وكلمة ترحيب فيها تقصّر الطريق."],["أدعوه لفنجان قهوة وأسأله عن اسمه وعمله","هذا هو الأجمل. أنت لا تقدم صدقة، بل تفتح مكانًا في الحي، وهذا ما يحتاجه أكثر من أي شيء."],["أتحدث عنه بحذر أمام الآخرين","الأحكام المسبقة تُغلق الأبواب قبل أن تُفتح. الاحتكاك المباشر يكسرها."]],
+p:"إن كان هناك لاجئ في محيطك، قدّم له معلومة مفيدة: أين يجد المدرسة أو الطبيب أو السوق."}];
+var done={},cur=-1,$=function(i){return document.getElementById(i)};
+try{done=JSON.parse(localStorage.getItem("najmi")||"{}")}catch(e){}
+function save(){try{localStorage.setItem("najmi",JSON.stringify(done))}catch(e){}}
+var P=[[12,62],[30,24],[50,58],[70,22],[88,60]];
+function home(){
+ $("view").hidden=true;$("home").hidden=false;
+ var sky=$("sky");[].slice.call(sky.querySelectorAll("button")).forEach(function(b){b.remove()});
+ var c=0;
+ S.forEach(function(s,i){
+  var b=document.createElement("button");b.className="st"+(done[i]?" on":"");
+  b.style.right=P[i][0]+"%";b.style.top=P[i][1]+"%";
+  b.innerHTML="<i aria-hidden='true'>★</i><span>"+s.n+"</span>";
+  b.setAttribute("aria-label",s.n+(done[i]?"، مضاءة":""));
+  b.onclick=function(){open_(i)};sky.appendChild(b);if(done[i])c++;
+ });
+ $("prog").textContent="أضأتَ "+c+" من 5";
+ $("fin").hidden=c<5;
+}
+function open_(i){
+ cur=i;var s=S[i];
+ $("home").hidden=true;$("view").hidden=false;
+ $("vt").textContent=s.n;$("vg").textContent=s.g;
+ $("vs").innerHTML=s.s.map(function(p){return "<p>"+p+"</p>"}).join("");
+ $("vq").textContent=s.q;$("vo").innerHTML="";
+ $("vr").hidden=true;$("vp").hidden=true;$("nx").hidden=true;
+ s.o.forEach(function(o,k){
+  var b=document.createElement("button");b.className="opt";b.textContent=o[0];b.setAttribute("aria-pressed","false");
+  b.onclick=function(){
+   [].slice.call($("vo").children).forEach(function(x){x.setAttribute("aria-pressed","false")});
+   b.setAttribute("aria-pressed","true");
+   $("vr").textContent=o[1];$("vr").hidden=false;
+   $("vp").textContent="خطوتك الصغيرة: "+s.p;$("vp").hidden=false;
+   done[i]=1;save();
+   $("nx").hidden=false;$("nx").textContent=i<4?"النجمة التالية":"العودة إلى النجوم";
+  };
+  $("vo").appendChild(b);
+ });
+ window.scrollTo(0,0);
+}
+$("back").onclick=home;
+$("nx").onclick=function(){cur<4?open_(cur+1):home()};
+var fs=19;
+$("fp").onclick=function(){fs=Math.min(26,fs+2);document.documentElement.style.setProperty("--fs",fs+"px")};
+$("fm").onclick=function(){fs=Math.max(15,fs-2);document.documentElement.style.setProperty("--fs",fs+"px")};
+$("th").onclick=function(){
+ var d=document.documentElement,dark=d.getAttribute("data-theme")?d.getAttribute("data-theme")==="dark":matchMedia("(prefers-color-scheme:dark)").matches;
+ d.setAttribute("data-theme",dark?"light":"dark");
+};
+home();
+</script>
+</body>
+</html>

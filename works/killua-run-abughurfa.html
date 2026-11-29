@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>كيلوا يركض – لعبة توعوية</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html,body{height:100%;margin:0;background:#0b1f14;color:#fff;font-family:Tahoma,Arial,sans-serif;overflow:hidden}
+#wrap{display:flex;flex-direction:column;height:100%;max-width:520px;margin:0 auto}
+header{background:#14532d;text-align:center;padding:10px 8px;font-weight:bold;font-size:17px;border-bottom:3px solid #facc15}
+#hud{display:flex;justify-content:space-between;padding:6px 12px;background:#0f2e1c;font-size:15px}
+#stage{position:relative;flex:1;min-height:0}
+canvas{width:100%;height:100%;display:block;touch-action:none}
+.panel{position:absolute;inset:0;display:none;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:18px;background:rgba(5,20,12,.92);line-height:1.8}
+.panel.show{display:flex}
+.panel h2{margin:0 0 8px;color:#facc15}
+.panel p{margin:4px 0;font-size:15px}
+button{font:inherit;cursor:pointer}
+.go{background:#facc15;color:#1a1a1a;border:0;border-radius:12px;padding:12px 28px;font-size:18px;font-weight:bold;margin-top:12px}
+#quiz{position:absolute;left:0;right:0;bottom:0;display:none;flex-direction:column;gap:8px;padding:10px;background:rgba(5,20,12,.95);border-top:3px solid #facc15}
+#quiz.show{display:flex}
+#bubble{background:#fff;color:#111;border-radius:14px;padding:10px 12px;font-size:15px;line-height:1.7}
+#bubble b{color:#14532d}
+.ans{background:#1e3a8a;color:#fff;border:2px solid #60a5fa;border-radius:10px;padding:10px;font-size:15px;text-align:right}
+.ans.ok{background:#15803d;border-color:#86efac}.ans.bad{background:#b91c1c;border-color:#fca5a5}
+#note{font-size:14px;color:#fde68a;min-height:20px}
+#ctl{display:flex;gap:8px;padding:6px 10px}
+#ctl button{flex:1;padding:10px;font-size:20px;background:#166534;color:#fff;border:0;border-radius:10px}
+</style>
+</head>
+<body>
+<div id="wrap">
+<header>عمل الطالب محمد موسى أبو غرفة</header>
+<div id="hud"><span>المسافة: <b id="m">0</b> م</span><span>الأسئلة الصحيحة: <b id="s">0</b></span></div>
+<div id="stage">
+<canvas id="c"></canvas>
+<div id="quiz"><div id="bubble"></div><div id="opts"></div><div id="note"></div></div>
+<div class="panel show" id="intro">
+<h2>كيلوا يركض في الغابة</h2>
+<p>أنت تتحكم بشخصية <b>كيلوا</b> وهو يرقص ويركض في عالم افتراضي مليء بالأشجار.</p>
+<p>تتحرك بين ثلاثة مسارات. إذا لمست أي <b style="color:#f87171">مربع أحمر</b> تخسر اللعبة.</p>
+<p>كل <b>300 متر</b> يتوقف كيلوا ويسألك سؤالاً عن المتضررين من المخدرات والفئات التي تحتاج دعماً: الأطفال ذوو الرعاية، الأيتام، ذوو الإعاقة، المهاجرون واللاجئون، والموهوبون.</p>
+<p>اختر الإجابة من الأسفل.</p>
+<p style="font-size:13px;color:#bbb">التحكم: الأسهم ← → أو السحب على الشاشة أو الأزرار.</p>
+<button class="go" id="start">ابدأ اللعب</button>
+</div>
+<div class="panel" id="over">
+<h2>خسرت! لمست مربعاً</h2>
+<p>المسافة: <b id="fm">0</b> متر</p>
+<p>الإجابات الصحيحة: <b id="fs">0</b></p>
+<button class="go" id="again">العب مرة أخرى</button>
+</div>
+</div>
+<div id="ctl"><button id="bl">◀</button><button id="br">▶</button></div>
+</div>
+<script>
+const Q=[
+{t:"المتضررون من المخدرات",q:"من هم المتضررون من المخدرات؟",a:["المتعاطي وحده فقط","المتعاطي وأسرته والمجتمع كله","لا أحد يتضرر غيره"],c:1,e:"الضرر يمتد إلى الأسرة والأطفال والمجتمع."},
+{t:"الأطفال ذوو الرعاية",q:"طفل في دار رعاية، ما أكثر ما يحتاجه؟",a:["الأمان والاهتمام والدعم النفسي","أن نتجاهله","العقاب المستمر"],c:0,e:"الرعاية والأمان والمحبة تساعده على النمو بصحة."},
+{t:"الأيتام",q:"كيف نساعد الأيتام؟",a:["بالإهمال","بالكفالة والتعليم والمعاملة الكريمة","بالسخرية منهم"],c:1,e:"الكفالة والتعليم والاحترام تحميهم من الضياع."},
+{t:"الأطفال ذوو الإعاقة",q:"ما الموقف الصحيح تجاه طفل من ذوي الإعاقة؟",a:["دمجه ودعمه وتمكينه","عزله عن الناس","إخفاؤه في البيت"],c:0,e:"الدمج والدعم يمنحانه فرصة متساوية."},
+{t:"المهاجرون واللاجئون",q:"لماذا قد يكون اللاجئون أكثر عرضة للمخاطر ومنها المخدرات؟",a:["لأنهم يفقدون الاستقرار والدعم والفرص","لأنهم سيئون بطبعهم","لا توجد أسباب"],c:0,e:"الفقد وعدم الاستقرار يزيدان الضغوط، والدعم النفسي والاجتماعي يحمي."},
+{t:"الموهوبون",q:"موهوب لا يجد من يحفزه، ماذا نفعل؟",a:["نسخر من موهبته","نشجعه ونوفر له بيئة تنمّيها","نتركه وحده"],c:1,e:"التشجيع يحمي الموهبة من الإحباط والانجراف لطرق خاطئة."},
+{t:"المتضررون من المخدرات",q:"ما أفضل خطوة لمن يرى صديقه يتجه إلى المخدرات؟",a:["مجاراته حتى لا يغضب","نصحه وإشراك أهل ثقة ومختص","السخرية منه"],c:1,e:"الدعم المبكر وطلب المساعدة المتخصصة ينقذان حياة."},
+{t:"الأطفال ذوو الرعاية",q:"ما الذي يحمي الطفل من الانحراف؟",a:["الاحتواء والتعليم وصحبة صالحة","الوحدة والإهمال","التنمّر"],c:0,e:"الاحتواء والبيئة الآمنة أقوى وقاية."}
+];
+const cv=document.getElementById('c'),x=cv.getContext('2d');
+let W,H,dpr;function rs(){dpr=devicePixelRatio||1;W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0)}
+addEventListener('resize',rs);rs();
+const $=id=>document.getElementById(id);
+let st='intro',dist=0,sp=14,lane=1,lx=1,obs=[],trees=[],score=0,qi=0,nextQ=300,tm=0,last=0,spawnAt=0;
+const F=12,DM=70;
+function proj(d,lat){const s=F/(d+F);const hz=H*.36,gy=H*.8;return{s,y:hz+(gy-hz)*s,x:W/2+lat*W*.26*s}}
+function reset(){dist=0;sp=14;lane=1;lx=1;obs=[];trees=[];score=0;qi=0;nextQ=300;spawnAt=20;
+for(let d=2;d<DM;d+=3.5){addTree(d)}upd()}
+function addTree(d){for(const sd of[-1,1])trees.push({d:d+Math.random()*2,lat:sd*(1.7+Math.random()*1.6),h:.8+Math.random()*.5})}
+function upd(){$('m').textContent=Math.floor(dist);$('s').textContent=score}
+function spawn(){const n=Math.random()<.3?2:1,ls=[0,1,2].sort(()=>Math.random()-.5).slice(0,n);ls.forEach(l=>obs.push({d:DM,l}))}
+function move(dx){if(st!=='play')return;lane=Math.max(0,Math.min(2,lane+dx))}
+addEventListener('keydown',e=>{if(e.key==='ArrowLeft')move(-1);if(e.key==='ArrowRight')move(1)});
+$('bl').onclick=()=>move(-1);$('br').onclick=()=>move(1);
+let tx=null;cv.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+cv.addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>25)move(d>0?1:-1);tx=null});
+function drawTree(d,lat,h){const p=proj(d,lat),u=H*.2*p.s*h;x.fillStyle='#5b3a1e';x.fillRect(p.x-u*.08,p.y-u*.5,u*.16,u*.5);
+for(let i=0;i<3;i++){x.fillStyle=['#166534','#15803d','#22c55e'][i];x.beginPath();const b=p.y-u*(.35+i*.4),w=u*(.55-i*.1);x.moveTo(p.x-w,b);x.lineTo(p.x+w,b);x.lineTo(p.x,b-u*.55);x.fill()}}
+function drawObs(o){const p=proj(o.d,o.l-1),u=H*.11*p.s;x.fillStyle='#dc2626';x.fillRect(p.x-u/2,p.y-u,u,u);x.strokeStyle='#fecaca';x.lineWidth=Math.max(1,3*p.s);x.strokeRect(p.x-u/2,p.y-u,u,u);
+x.fillStyle='#fff';x.font='bold '+u*.7+'px Arial';x.textAlign='center';x.fillText('!',p.x,p.y-u*.2)}
+function drawKillua(t){const p=proj(0,lx-1),u=H*.17,sw=Math.sin(t*9),bo=Math.abs(Math.sin(t*9))*u*.12,X=p.x,Y=p.y-bo;
+x.fillStyle='rgba(0,0,0,.3)';x.beginPath();x.ellipse(X,p.y+2,u*.28,u*.07,0,0,7);x.fill();
+x.strokeStyle='#1f2937';x.lineWidth=u*.09;x.lineCap='round';
+x.beginPath();x.moveTo(X-u*.08,Y-u*.38);x.lineTo(X-u*.12-sw*u*.1,Y);x.moveTo(X+u*.08,Y-u*.38);x.lineTo(X+u*.12+sw*u*.1,Y);x.stroke();
+x.fillStyle='#e5e7eb';x.fillRect(X-u*.17,Y-u*.78,u*.34,u*.42);
+x.strokeStyle='#f1c9a5';x.lineWidth=u*.07;x.beginPath();x.moveTo(X-u*.17,Y-u*.7);x.lineTo(X-u*.38,Y-u*(.95+sw*.12));x.moveTo(X+u*.17,Y-u*.7);x.lineTo(X+u*.38,Y-u*(.95-sw*.12));x.stroke();
+x.fillStyle='#f1c9a5';x.beginPath();x.arc(X,Y-u*.9,u*.17,0,7);x.fill();
+x.fillStyle='#f8fafc';x.beginPath();[[-.2,1.0],[-.1,1.22],[.03,1.12],[.15,1.2],[.2,1.0],[.14,.9],[-.14,.9]].forEach((q,i)=>i?x.lineTo(X+q[0]*u*1.05,Y-q[1]*u*.97):x.moveTo(X+q[0]*u*1.05,Y-q[1]*u*.97));x.fill();
+x.fillStyle='#1d4ed8';x.beginPath();x.arc(X-u*.06,Y-u*.9,u*.025,0,7);x.arc(X+u*.06,Y-u*.9,u*.025,0,7);x.fill()}
+function draw(){x.clearRect(0,0,W,H);const hz=H*.36;let g=x.createLinearGradient(0,0,0,hz);g.addColorStop(0,'#38bdf8');g.addColorStop(1,'#bae6fd');x.fillStyle=g;x.fillRect(0,0,W,hz);
+x.fillStyle='#16a34a';x.fillRect(0,hz,W,H-hz);
+const a=proj(DM,-1.5),b=proj(0,-1.5),c=proj(DM,1.5),d=proj(0,1.5);x.fillStyle='#a16207';x.beginPath();x.moveTo(a.x,a.y);x.lineTo(c.x,c.y);x.lineTo(d.x+W*.02,H*.8+H*.2);x.lineTo(b.x-W*.02,H);x.closePath();x.fill();
+x.strokeStyle='#fde68a';x.lineWidth=2;x.setLineDash([10,10]);[-.5,.5].forEach(l=>{const q=proj(DM,l),r=proj(0,l);x.beginPath();x.moveTo(q.x,q.y);x.lineTo(r.x,H);x.stroke()});x.setLineDash([]);
+const items=[];trees.forEach(t=>items.push({d:t.d,f:()=>drawTree(t.d,t.lat,t.h)}));obs.forEach(o=>items.push({d:o.d,f:()=>drawObs(o)}));items.sort((p,q)=>q.d-p.d).forEach(i=>i.f());drawKillua(tm)}
+function frame(ts){const dt=Math.min(.05,(ts-last)/1000||0);last=ts;tm+=dt;
+if(st==='play'){const v=sp*dt;dist+=v;sp=Math.min(26,14+dist/60);lx+=(lane-lx)*Math.min(1,dt*14);
+obs.forEach(o=>o.d-=v);trees.forEach(t=>{t.d-=v;if(t.d<-2){t.d+=DM;t.lat=Math.sign(t.lat)*(1.7+Math.random()*1.6)}});
+obs=obs.filter(o=>o.d>-3);spawnAt-=v;if(spawnAt<=0){spawn();spawnAt=13+Math.random()*10}
+for(const o of obs){if(Math.abs(o.d)<.8&&Math.abs(o.l-lx)<.6){st='over';$('fm').textContent=Math.floor(dist);$('fs').textContent=score;$('over').classList.add('show');break}}
+if(dist>=nextQ){ask()}upd()}
+draw();requestAnimationFrame(frame)}
+function ask(){st='quiz';const q=Q[qi%Q.length];nextQ+=300;
+$('bubble').innerHTML='<b>كيلوا:</b> وصلنا '+Math.floor(dist)+' متراً! موضوع السؤال: '+q.t+'<br>'+q.q;
+$('note').textContent='';const o=$('opts');o.innerHTML='';
+q.a.forEach((txt,i)=>{const b=document.createElement('button');b.className='ans';b.style.width='100%';b.style.marginTop='6px';b.textContent=txt;b.onclick=()=>{
+if(st!=='quiz')return;st='ans';[...o.children].forEach((k,j)=>{if(j===q.c)k.classList.add('ok')});
+if(i===q.c){score++;$('note').textContent='إجابة صحيحة! '+q.e}else{b.classList.add('bad');$('note').textContent='الإجابة الصحيحة موضّحة بالأخضر. '+q.e}
+upd();setTimeout(()=>{$('quiz').classList.remove('show');obs=obs.filter(z=>z.d>30);qi++;st='play'},2800)};o.appendChild(b)});
+$('quiz').classList.add('show')}
+function begin(){reset();$('intro').classList.remove('show');$('over').classList.remove('show');st='play'}
+$('start').onclick=begin;$('again').onclick=begin;
+reset();requestAnimationFrame(frame);
+</script>
+</body>
+</html>
