@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>اكتشف موهبتي – معًا في كل خطوة</title>
+<style>
+:root{--bg:#ffffff;--card:#ffffff;--ink:#111111;--sub:#444444;--p:#007a3d;--p2:#ce1126;--ok:#007a3d;--warn:#ce1126;--line:#d4d4d4;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--fs:20px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d0d0d;--card:#1a1a1a;--ink:#ffffff;--sub:#cccccc;--line:#444444;--p:#2bb673;--p2:#ff4d5e;--warn:#ff4d5e}}
+:root[data-theme="dark"]{--bg:#0d0d0d;--card:#1a1a1a;--ink:#ffffff;--sub:#cccccc;--line:#444444;--p:#2bb673;--p2:#ff4d5e;--warn:#ff4d5e}
+:root[data-contrast="1"]{--bg:#000;--card:#000;--ink:#fff;--sub:#fff;--line:#fff;--p:#fff;--warn:#ff4d5e}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Cairo","Segoe UI",Tahoma,Arial,sans-serif;font-size:var(--fs);line-height:1.7;min-height:100vh}
+header.top{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:10px 14px;flex-wrap:wrap;border-bottom:9px solid;border-image:linear-gradient(to bottom,#000 0 33%,#fff 0 66%,#007a3d 0) 1}
+.brand{font-weight:800;color:var(--p)}
+.tools button{font:inherit;font-size:.8em;margin-inline-start:6px;padding:6px 12px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+main{max-width:860px;margin:0 auto;padding:8px 14px 40px}
+.card{background:var(--card);border:3px solid var(--line);border-radius:28px;padding:22px;box-shadow:0 8px 0 var(--line);margin-bottom:18px}
+h1,h2,h3{margin:.2em 0;line-height:1.35}
+h1{font-size:1.9em;color:var(--p)}
+.big{font-size:5em;text-align:center;animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-10px) rotate(3deg)}}
+@media (prefers-reduced-motion:reduce){.big{animation:none}}
+button.b,.opt{font:inherit;cursor:pointer;border:none;border-radius:20px;padding:14px 22px;min-height:56px;background:#007a3d;color:#fff;font-weight:800;box-shadow:0 5px 0 #ce1126}
+button.b:active{transform:translateY(3px);box-shadow:0 2px 0 #0003}
+button.alt{background:var(--card);color:var(--ink);border:3px solid var(--line);box-shadow:none}
+:focus-visible{outline:5px solid var(--warn);outline-offset:3px}
+.row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:14px 0}
+.opt{background:var(--card);color:var(--ink);border:3px solid var(--line);box-shadow:0 5px 0 var(--line);flex:1 1 220px;text-align:center;font-weight:700}
+.opt .e{display:block;font-size:2.2em}
+.opt[aria-pressed="true"]{border-color:var(--ok);background:#007a3d22}
+input[type=text],textarea{width:100%;font:inherit;padding:12px 16px;border-radius:18px;border:3px solid var(--line);background:var(--card);color:var(--ink)}
+.prog{display:flex;gap:6px;margin-bottom:12px}
+.prog i{flex:1;height:14px;border-radius:9px;background:var(--line)}
+.prog i.on{background:#007a3d}
+.score{display:flex;justify-content:space-between;font-weight:800;color:var(--sub);font-size:.85em}
+.bubble{background:var(--line);color:var(--ink);border-inline-start:8px solid #ce1126;border-radius:22px;padding:12px 18px;margin:10px 0;font-weight:700}
+canvas{width:100%;max-width:100%;height:auto;aspect-ratio:3/2;background:#fff;border:3px dashed var(--line);border-radius:20px;touch-action:none}
+.sw{width:48px;height:48px;border-radius:50%;border:4px solid #fff;box-shadow:0 0 0 3px var(--line);cursor:pointer;padding:0}
+.sw[aria-pressed="true"]{box-shadow:0 0 0 5px var(--ink)}
+.keys{display:flex;gap:6px;direction:ltr}
+.key{flex:1;min-height:110px;border:3px solid var(--ink);border-radius:0 0 16px 16px;font:inherit;font-size:1em;font-weight:800;color:#fff;cursor:pointer}
+.grow{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.g{border:3px solid var(--line);border-radius:20px;padding:12px;text-align:center}
+.g b{display:block;font-size:2em}
+.cert{border:8px double var(--warn);border-radius:20px;padding:26px;text-align:center;background:var(--card)}
+.sr{position:absolute;left:-9999px}
+.badges span{display:inline-block;margin:4px;padding:6px 14px;background:#ce112622;border-radius:999px;font-weight:700}
+@media print{header.top,.noprint{display:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="brand"><span id="hf"></span> معًا في كل خطوة · <span style="font-weight:700">عمل الطالب محمد موسى أبو غرفة</span></div>
+<div class="tools"><button id="tA" aria-label="تكبير الخط">أ+</button><button id="tC" aria-label="تباين عالٍ">◐ تباين</button><button id="tR" aria-label="قراءة النص بصوت عالٍ">🔊 اقرأ لي</button></div></header>
+<main id="app" aria-live="polite"></main>
+<script>
+const $=s=>document.querySelector(s),app=$('#app');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const flagG=()=>{const p=[];for(let k=0;k<14;k++){const a=(-90+k*180/7)*Math.PI/180,r=k%2?18:42;p.push((105+r*Math.cos(a)).toFixed(1)+','+(150+r*Math.sin(a)).toFixed(1))}return `<rect width="600" height="100" fill="#000"/><rect y="100" width="600" height="100" fill="#fff"/><rect y="200" width="600" height="100" fill="#007a3d"/><path d="M0 0L300 150L0 300Z" fill="#ce1126"/><polygon points="${p.join(' ')}" fill="#fff"/>`};
+const flagSvg=w=>`<svg role="img" aria-label="علم الأردن" width="${w}" viewBox="0 0 600 300" style="border:2px solid #888;border-radius:6px;vertical-align:middle;max-width:100%">${flagG()}</svg>`;
+$('#hf').innerHTML=flagSvg(48);
+const S={name:'',hero:'🦁',i:-1,pts:0,res:[],badges:[]};
+const HEROES=[['🦁','الأسد الشجاع'],['🐼','الباندا اللطيف'],['🦊','الثعلب الذكي'],['🐬','الدلفين المرح']];
+const D={art:['🎨','الرسم والفن'],logic:['🧩','الذكاء والمنطق'],innov:['💡','الابتكار'],write:['✍️','الكتابة والخيال'],music:['🎵','الموسيقى'],sci:['🔬','العلوم والفضول'],prob:['🛠️','حل المشكلات']};
+const ST=[
+{d:'art',t:'🎨 محطة الألوان',q:'ارسم ما تحب: حيوانًا أو بيتًا أو حلمًا! لا يوجد رسم خطأ.',type:'draw'},
+{d:'logic',t:'🧩 محطة الألغاز',q:'ما الشكل الذي يكمل النمط؟  ⚫ ⚪ ⚫ ⚪ ⚫ ؟',type:'choice',o:[['⚪','دائرة بيضاء',1],['🟢','دائرة خضراء',0],['🔴','دائرة حمراء',0]],ok:'رائع! لاحظتَ النمط 🎉',alt:'فكرة جميلة! النمط يتكرر: أسود، أبيض، أسود، أبيض… فيأتي الأبيض. أحسنتَ المحاولة 💛'},
+{d:'innov',t:'💡 محطة الاختراع',q:'وجدتَ صندوقًا كبيرًا من الكرتون. ماذا تصنع منه؟',type:'text',ph:'مثلًا: سفينة فضاء، مكتبة، مسرح…',opts:[['🚀','مركبة'],['🏠','بيت صغير'],['🎭','مسرح']]},
+{d:'write',t:'✍️ محطة الحكايات',q:'في صباح جميل، وجد طفل بابًا صغيرًا في حديقته… أكمل الحكاية بجملة أو أكثر.',type:'text',ph:'اكتب هنا أو قل لشخص يكتب لك…'},
+{d:'music',t:'🎵 محطة الألحان',q:'اضغط على المفاتيح وألّف لحنك الخاص. جرّب ما شئت!',type:'music'},
+{d:'sci',t:'🔬 محطة الفضول',q:'سفينة ضخمة من حديد تطفو على الماء! ما رأيك؟',type:'choice',o:[['🤔','أريد أن أجرّب بنفسي',2],['📚','أسأل وأقرأ لأعرف',2],['💭','أتخيل السبب',2]],ok:'الفضول هو بداية كل اكتشاف! 🌍',alt:''},
+{d:'prob',t:'🛠️ محطة الحلول',q:'الجسر مكسور والنهر أمامك، وأصدقاؤك ينتظرون. ماذا تفعل؟',type:'choice',o:[['🤝','نجمع الأصدقاء ونفكر معًا',2],['🪵','أبحث عن أخشاب وأصنع جسرًا',2],['🗺️','أبحث عن طريق آخر',2]],ok:'كل حل منها يدل على تفكير جميل! 🌈',alt:''}
+];
+const NOTES=[['دو',262,'#000000'],['ري',294,'#ce1126'],['مي',330,'#007a3d'],['فا',349,'#000000'],['صول',392,'#ce1126'],['لا',440,'#007a3d'],['سي',494,'#000000']];
+let ac;const tone=f=>{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;o.type='triangle';g.gain.setValueAtTime(.3,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.7);o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+.7)};
+const say=t=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ar-SA';speechSynthesis.speak(u)}catch(e){}};
+const R=document.documentElement;let fs=0;
+$('#tA').onclick=()=>{fs=(fs+1)%3;R.style.setProperty('--fs',[20,24,28][fs]+'px')};
+$('#tC').onclick=()=>{R.dataset.contrast=R.dataset.contrast?'':'1'};
+$('#tR').onclick=()=>say(app.innerText);
+
+function home(){
+app.innerHTML=`<section class="card"><div style="text-align:center;padding:6px">${flagSvg(260)}</div><h1 style="text-align:center">اكتشف موهبتي</h1>
+<p>أهلًا بك في رحلة مليئة بالألوان والألعاب! في كل محطة نجرّب شيئًا ممتعًا، ولا توجد إجابة خاطئة. كلّنا موهوبون، وهدفنا أن نكتشف ما تحبه أنتَ ويميّزك.</p>
+<label for="nm"><b>ما اسمك؟</b></label><input id="nm" type="text" maxlength="30" placeholder="اكتب اسمك أو اسمًا تحبه" autocomplete="off">
+<p><b>اختر صديقك في الرحلة:</b></p><div class="row" role="group" aria-label="اختيار الشخصية" id="hs"></div>
+<div class="row"><button class="b" id="go">ابدأ الرحلة 🚀</button></div>
+<p style="font-size:.75em;color:var(--sub)">يمكنك استخدام لوحة المفاتيح، أو الأزرار الكبيرة، أو زر «اقرأ لي» في الأعلى. لا يوجد وقت محدد ولا خسارة أبدًا.</p></section>`;
+const hs=$('#hs');HEROES.forEach(([e,n])=>{const b=document.createElement('button');b.className='opt';b.setAttribute('aria-pressed',e===S.hero);b.innerHTML=`<span class="e">${e}</span>${n}`;b.onclick=()=>{S.hero=e;[...hs.children].forEach(c=>c.setAttribute('aria-pressed',c===b))};hs.appendChild(b)});
+$('#go').onclick=()=>{S.name=$('#nm').value.trim()||'بطل صغير';S.i=0;stage()};}
+
+function head(){return `<div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="7" aria-valuenow="${S.i}" aria-label="تقدّمك">${ST.map((_,k)=>`<i class="${k<S.i?'on':''}"></i>`).join('')}</div><div class="score"><span>⭐ النقاط: ${S.pts}</span><span>المحطة ${S.i+1} من 7</span></div>`}
+function finish(msg,pts,rec){
+S.pts+=pts;S.res[S.i]=rec;if(!S.badges.includes(D[ST[S.i].d][0]))S.badges.push(D[ST[S.i].d][0]);
+app.innerHTML=`<section class="card">${head()}<div class="big" aria-hidden="true">${S.hero}</div><div class="bubble" role="status">${esc(msg)} +${pts} نقطة ⭐</div>
+<div class="row"><button class="b" id="nx">${S.i<6?'المحطة التالية ➜':'اكتشف موهبتك 🎁'}</button></div></section>`;
+$('#nx').onclick=()=>{S.i++;S.i<7?stage():final()};$('#nx').focus();}
+
+function stage(){
+const s=ST[S.i];
+let h=`<section class="card">${head()}<h2>${s.t}</h2><div class="bubble">${S.hero} ${esc(S.name)}، ${esc(s.q)}</div>`;
+app.innerHTML=h+`<div id="act"></div></section>`;const a=$('#act');
+if(s.type==='choice'){
+a.innerHTML=`<div class="row">${s.o.map((o,k)=>`<button class="opt" data-k="${k}"><span class="e">${o[0]}</span>${o[1]}</button>`).join('')}</div>`;
+a.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const o=s.o[b.dataset.k];finish((o[2]?s.ok:(s.alt||s.ok)),o[2]?30:20,{choice:o[1],eng:o[2]?3:2})})}
+if(s.type==='text'){
+a.innerHTML=(s.opts?`<div class="row" id="oo">${s.opts.map(o=>`<button class="opt" aria-pressed="false" data-t="${o[1]}"><span class="e">${o[0]}</span>${o[1]}</button>`).join('')}</div>`:'')+`<label for="tx" class="sr">إجابتك</label><textarea id="tx" rows="4" placeholder="${s.ph}"></textarea><div class="row"><button class="b" id="ok">أنهيتُ ✅</button></div>`;
+const tx=$('#tx');a.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{tx.value=(tx.value+' '+b.dataset.t).trim();b.setAttribute('aria-pressed','true')});
+$('#ok').onclick=()=>{const v=tx.value.trim(),n=v.split(/\s+/).filter(Boolean).length;finish(v?'فكرة مدهشة، شكرًا لأنك شاركتنا خيالك! 🌟':'لا بأس! أحيانًا نحتاج وقتًا للتفكير، والفكرة قادمة 💛',v?(n>8?40:30):15,{text:v,eng:v?(n>8?3:2):1})}}
+if(s.type==='draw'){
+const cols=['#000000','#ce1126','#007a3d','#555555','#9ca3af'];let c=cols[0],sz=8,strokes=0;
+a.innerHTML=`<canvas id="cv" width="600" height="400" aria-label="لوحة الرسم"></canvas><div class="row" id="sw" role="group" aria-label="الألوان"></div><div class="row"><button class="b alt" id="sm">قلم رفيع</button><button class="b alt" id="lg">قلم عريض</button><button class="b alt" id="cl">مسح 🧽</button></div><label for="tx" class="sr">ماذا رسمت؟</label><input type="text" id="tx" placeholder="ماذا رسمتَ؟ (اختياري)"><div class="row"><button class="b" id="ok">انتهى رسمي 🖼️</button></div>`;
+const cv=$('#cv'),x=cv.getContext('2d');x.lineCap='round';x.lineJoin='round';let dr=false;
+const P=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height]};
+cv.onpointerdown=e=>{dr=true;strokes++;x.strokeStyle=c;x.lineWidth=sz;x.beginPath();const[p,q]=P(e);x.moveTo(p,q);x.lineTo(p+.1,q);x.stroke();cv.setPointerCapture(e.pointerId)};
+cv.onpointermove=e=>{if(!dr)return;const[p,q]=P(e);x.lineTo(p,q);x.stroke()};cv.onpointerup=()=>dr=false;
+cols.forEach(k=>{const b=document.createElement('button');b.className='sw';b.style.background=k;b.setAttribute('aria-label','لون '+k);b.setAttribute('aria-pressed',k===c);b.onclick=()=>{c=k;[...$('#sw').children].forEach(z=>z.setAttribute('aria-pressed',z===b))};$('#sw').appendChild(b)});
+$('#sm').onclick=()=>sz=4;$('#lg').onclick=()=>sz=16;$('#cl').onclick=()=>{x.clearRect(0,0,600,400);strokes=0};
+$('#ok').onclick=()=>finish(strokes?'لوحة جميلة بألوانك الخاصة! 🎨':'لا بأس، يمكنك الرسم في أي وقت! 💛',strokes?(strokes>4?40:30):15,{text:$('#tx').value.trim(),strokes,eng:strokes>4?3:strokes?2:1})}
+if(s.type==='music'){
+let seq=[];a.innerHTML=`<div class="keys" role="group" aria-label="مفاتيح البيانو">${NOTES.map((n,k)=>`<button class="key" style="background:${n[2]}" data-k="${k}">${n[0]}</button>`).join('')}</div><p id="ct" role="status">اضغط على المفاتيح 🎹</p><div class="row"><button class="b alt" id="pl">أسمع لحني 🔁</button><button class="b" id="ok">أعجبني لحني 🎶</button></div>`;
+a.querySelectorAll('.key').forEach(b=>b.onclick=()=>{const n=NOTES[b.dataset.k];seq.push(+b.dataset.k);tone(n[1]);$('#ct').textContent='نغمات لحنك: '+seq.length});
+$('#pl').onclick=()=>seq.forEach((k,j)=>setTimeout(()=>tone(NOTES[k][1]),j*380));
+$('#ok').onclick=()=>finish(seq.length?'ما أجمل لحنك! 🎼':'لا بأس! الموسيقى تنتظرك دائمًا 💛',seq.length?(seq.length>5?40:30):15,{notes:seq.length,varied:new Set(seq).size,eng:seq.length>5?3:seq.length?2:1})}
+if(!app.dataset.k)app.querySelector('h2').focus&&app.querySelector('h2').setAttribute('tabindex','-1');app.querySelector('h2').focus();
+}
+
+const TIPS={art:'جرّب رسم شخصية من قصة تحبها كل يوم، ولوّن بألوان لم تستخدمها من قبل.',logic:'العب ألغاز الأنماط والمتاهات مع عائلتك أو أصدقائك، فهي تقوّي التفكير.',innov:'اجمع أشياء قديمة وابتكر منها لعبة جديدة، وجرّب أن تسمّي اختراعك.',write:'اكتب أو احكِ حكاية قصيرة كل يوم، حتى لو من سطرين فقط.',music:'غنِّ أو أصدر أصواتًا من أدوات حولك، وحاول تأليف لحن لاسمك.',sci:'اسأل «لماذا؟» كثيرًا، وجرّب تجربة بسيطة بالماء أو الألوان مع شخص بالغ.',prob:'عندما تواجه مشكلة، اكتب ثلاثة حلول مختلفة ثم اختر أجملها.'};
+function local(){
+const sc=ST.map((s,k)=>[s.d,(S.res[k]&&S.res[k].eng)||1]);const m=Math.max(...sc.map(x=>x[1]));
+const top=sc.filter(x=>x[1]===m).slice(0,3).map(x=>x[0]);
+return{message:`يا ${S.name}، لقد أظهرتَ فضولًا وخيالًا جميلين في كل محطة، وكل خطوة قطعتَها تدل على شجاعتك!`,strengths:top.map(d=>({domain:d,reason:'استمتعتَ بهذه المحطة وأعطيتَها وقتك وأفكارك.'})),tips:top.map(d=>TIPS[d])}}
+async function final(){
+app.innerHTML=`<section class="card"><div class="big">${S.hero}</div><h2 style="text-align:center">لحظة… نبحث عن كنوزك المخفية ✨</h2></section>`;
+let r=local();
+try{const sm=await claude.use('sample');if(sm){
+const sum=ST.map((s,k)=>({domain:s.d,station:s.t,answer:S.res[k]})).map(x=>JSON.stringify(x)).join('\n');
+const j=await sm.json(`أنت مرشد لطيف لطفل اسمه "${S.name}" في لعبة تكتشف المواهب ضمن مبادرة «معًا في كل خطوة». حلّل نشاط الطفل بروح إيجابية. قواعد صارمة: لا تقارن الطفل بغيره، ولا تصنّفه أو تعطه درجات أو ترتيبًا، ولا تذكر نقاط ضعف. ركّز على نقاط قوته فقط بلغة بسيطة مشجّعة تناسب طفلًا. المفاتيح المسموحة لـ domain: ${Object.keys(D).join(',')}.
+بيانات المحطات (eng من 1 إلى 3 يدل على مدى التفاعل فقط):
+${sum}
+أعد JSON فقط بالشكل: {"message":"رسالة تشجيع قصيرة باسم الطفل","strengths":[{"domain":"..","reason":"جملة قصيرة تذكر شيئًا فعله الطفل فعلًا"}],"tips":["نصيحة عملية بسيطة وآمنة لتطوير كل مجال"]} مع 2 إلى 3 نقاط قوة.`,{modelTier:'quick'});
+if(j&&Array.isArray(j.strengths)&&j.strengths.length){j.strengths=j.strengths.filter(s=>D[s.domain]);if(j.strengths.length&&j.message){j.tips=Array.isArray(j.tips)?j.tips:[];r=j}}}}catch(e){}
+S.out=r;cert();}
+
+function cert(){
+const r=S.out;
+app.innerHTML=`<section class="card"><div class="big" aria-hidden="true">🏆</div><div class="cert" id="ct">${flagSvg(180)}<h1>شهادة اكتشاف الموهبة</h1><p>تُمنح هذه الشهادة إلى</p><h2>${S.hero} ${esc(S.name)}</h2><p>تقديرًا لشجاعته وفضوله وإكماله رحلة «اكتشف موهبتي» ضمن مبادرة «معًا في كل خطوة»</p><p><b>⭐ ${S.pts} نقطة</b></p><div class="badges">${S.badges.map(b=>`<span>${b}</span>`).join('')}</div></div></section>
+<section class="card"><h2>💌 رسالة لك</h2><div class="bubble">${esc(r.message)}</div><h2>🌟 نقاط قوتك التي اكتشفناها</h2><div class="grow">${r.strengths.map(s=>`<div class="g"><b>${D[s.domain][0]}</b><strong>${D[s.domain][1]}</strong><div style="font-size:.8em">${esc(s.reason||'')}</div></div>`).join('')}</div>
+<h2>🌱 خطوات صغيرة لتنمّي موهبتك</h2><ul>${r.tips.slice(0,4).map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
+<p style="color:var(--sub);font-size:.85em">لكل طفل موهبته الخاصة، وهذه بداية الطريق فقط. موهبتك ستكبر كلما جرّبتَ وتعلّمتَ، ونحن معك في كل خطوة 💜</p>
+<div class="row noprint"><button class="b" id="dl">تحميل الشهادة ⬇️</button><button class="b alt" id="pr">طباعة 🖨️</button><button class="b alt" id="rs">رحلة جديدة 🔄</button></div></section>`;
+$('#pr').onclick=()=>window.print();$('#rs').onclick=()=>{Object.assign(S,{i:-1,pts:0,res:[],badges:[],out:null});home()};
+$('#dl').onclick=async()=>{const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600" direction="rtl"><rect width="900" height="600" fill="#ffffff"/><rect x="20" y="20" width="860" height="560" rx="30" fill="none" stroke="#ce1126" stroke-width="10"/><svg x="390" y="35" width="120" height="60" viewBox="0 0 600 300">${flagG()}</svg><g text-anchor="middle" font-family="Cairo,Tahoma,Arial,sans-serif" fill="#111111"><text x="450" y="155" font-size="44" font-weight="800" fill="#007a3d">شهادة اكتشاف الموهبة</text><text x="450" y="200" font-size="26">تُمنح إلى</text><text x="450" y="280" font-size="52" font-weight="800">${S.hero} ${esc(S.name)}</text><text x="450" y="350" font-size="24">تقديرًا لشجاعته وفضوله في رحلة «اكتشف موهبتي»</text><text x="450" y="395" font-size="24">ضمن مبادرة «معًا في كل خطوة»</text><text x="450" y="470" font-size="30">⭐ ${S.pts} نقطة   ${esc(S.badges.join(' '))}</text></g></svg>`;
+try{const d=await claude.use('downloads');if(d){await d.save({filename:'شهادتي.svg',data:new Blob([svg],{type:'image/svg+xml'})})}}catch(e){}};
+$('#dl').focus&&0;}
+home();
+</script>
+</body>
+</html>

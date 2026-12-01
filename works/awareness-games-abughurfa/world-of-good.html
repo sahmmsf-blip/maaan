@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ماينكرافت: عالم الخير</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:Tahoma,Arial,sans-serif;direction:rtl;background:linear-gradient(#7ec8ff 0 50%,#5aa02c 50% 56%,#8b5a2b 56%);background-attachment:fixed;min-height:100vh;color:#2a1d0c}
+header{background:#222;color:#ffd84a;text-align:center;padding:10px;font-size:clamp(18px,4.5vw,28px);font-weight:900;border-bottom:5px solid #ffd84a}
+#app{max-width:820px;margin:14px auto;padding:0 12px 30px}
+.card{background:#fff8e1;border:5px solid #3b2a14;box-shadow:0 6px 0 #3b2a14;padding:16px;margin-bottom:16px;animation:pop .35s}
+h1{font-size:clamp(22px,5vw,32px);margin-bottom:10px;color:#3b6e1c}
+h2{font-size:clamp(18px,4vw,24px);margin-bottom:8px}
+p,li{font-size:18px;line-height:1.8}
+ol{padding-right:24px}
+.bar{display:flex;justify-content:space-around;font-weight:900;font-size:19px;background:#333;color:#fff}
+.btn{font:inherit;font-weight:900;font-size:18px;padding:12px 22px;border:4px solid #1f4d0d;background:#5aa02c;color:#fff;box-shadow:0 5px 0 #1f4d0d;cursor:pointer;margin:8px 4px}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #1f4d0d}
+.btn.alt{background:#e0a020;border-color:#7a5200;box-shadow:0 5px 0 #7a5200}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.blk,.opt{font:inherit;font-weight:700;font-size:17px;padding:14px 8px;min-height:64px;background:#c9a66b;border:4px solid #5a3b17;box-shadow:inset -4px -4px 0 #a07d45,inset 4px 4px 0 #e6c88f;cursor:pointer;color:#2a1d0c}
+.opt{display:block;width:100%;margin:8px 0;text-align:right}
+.blk:hover,.opt:hover{filter:brightness(1.08)}
+.ok{background:#7ed957!important;animation:pop .3s}
+.no{background:#ff8a80!important;opacity:.7}
+.msg{margin-top:12px;padding:10px;background:#fff;border:3px dashed #3b6e1c;font-weight:700;font-size:18px;min-height:48px}
+.st{padding:14px;color:#fff;font-weight:900;font-size:19px;border:4px solid #222;cursor:pointer;font-family:inherit;text-shadow:1px 1px 0 #000;box-shadow:0 5px 0 #222}
+.st:disabled{filter:grayscale(1);opacity:.55;cursor:not-allowed}
+.st small{display:block;font-size:14px;margin-top:4px}
+.cert{text-align:center;border-color:#c79200;background:#fffbe6;border-style:double;border-width:10px}
+.cert input{font:inherit;font-size:20px;padding:8px;text-align:center;border:3px solid #3b2a14;width:80%;max-width:320px}
+.prog{height:14px;background:#ddd;border:3px solid #333;margin-bottom:10px}
+.prog i{display:block;height:100%;background:#5aa02c}
+.cf{position:fixed;bottom:-40px;font-size:28px;pointer-events:none;animation:fly 1.6s ease-out forwards}
+@keyframes pop{from{transform:scale(.7);opacity:0}to{transform:none;opacity:1}}
+@keyframes fly{to{transform:translateY(-105vh) rotate(360deg);opacity:0}}
+@media print{header,.noprint,.bar{display:none}body{background:#fff}}
+</style>
+</head>
+<body>
+<header>إعداد: محمد موسى أبو غرفة</header>
+<div id="app"></div>
+<script>
+var ST=[
+{n:'المتضررون من المخدرات',i:'🛡️',c:'#c0392b',m:'المخدرات تؤذي الجسم والعقل والأسرة، فنقول «لا» لها دائماً. والمدمن مريض يحتاج علاجاً ودعماً، والطفل المتضرر من أسرته ليس مذنباً، ويستحق حبنا وحمايتنا. 💛',
+ g:['أقول «لا» لأي مادة مجهولة','أخبر شخصاً بالغاً أثق به','أواسي صديقاً أسرته متضررة','أعرف أن الإدمان مرض يُعالج'],b:['أجرّب ما يعطيني إياه غريب','أسخر من طفل أحد أهله مريض'],t:'احمِ قريتك! اضغط على التصرفات الواعية والرحيمة فقط.',
+ q:[{t:'صديقك حزين لأن أحد أفراد أسرته مريض بسبب المخدرات. ماذا تفعل؟',o:['أواسيه ولا أسخر منه وأشجعه على الحديث مع بالغ موثوق','أبتعد عنه وأخبر الجميع','أضحك عليه'],f:'التعاطف يحمي الأطفال المتضررين ويدعمهم.'},
+    {t:'شخص يعرض عليك مادة غريبة ويقول إنها ستجعلك قوياً. ماذا تفعل؟',o:['أرفض فوراً وأخبر أهلي أو معلمي','أجرّبها سراً','آخذها لأصدقائي'],f:'القوة الحقيقية أن تقول «لا» وتطلب المساعدة.'}]},
+{n:'الأطفال ذوو الرعاية',i:'🏠',c:'#3b7dd8',m:'الأطفال في دور الرعاية والأسر البديلة أصدقاؤنا، يحتاجون الاحترام والدفء. لا نسأل عن ماضيهم ولا نجرحهم، بل نرحّب بهم! 🤗',
+ g:['أرحّب بهم كأصدقاء','ألعب معهم','أحترم خصوصيتهم','أدعوهم لأنشطتنا'],b:['أقول له: أنت بلا أهل','أستثنيه من اللعب'],t:'ابنِ بيتاً دافئاً! اختر التصرفات التي تشعرهم بالأمان.',
+ q:[{t:'تلميذ جديد يعيش في دار رعاية. ماذا تفعل؟',o:['أدعوه ليلعب معنا','أسأله عن أسباب وجوده هناك','أتجاهله'],f:'كل طفل يستحق الانتماء والاحترام.'},
+    {t:'زميلك يُسخَر منه لأنه يعيش في دار رعاية. ماذا تفعل؟',o:['أدافع عنه وأخبر المعلمة','أشارك في السخرية','أصمت'],f:'نرفض التنمر ونقف مع الجميع.'}]},
+{n:'الأطفال الأيتام',i:'🕊️',c:'#8e44ad',m:'اليتيم يحتاج كلمة طيبة وقلباً حنوناً. ديننا وقيمنا تدعونا للإحسان إليه واحترام مشاعره. 💜',
+ g:['أواسيه بكلمة طيبة','أشاركه الفرح','أدعوه ليلعب معنا','أحترم مشاعره'],b:['أنادي زميلي بلقب يجرحه','أتفاخر أمامه لأغيظه'],t:'أنر قنديل الأمل! اضغط على أفعال الرحمة.',
+ q:[{t:'زميلك فقد والده وهو حزين اليوم. ماذا تفعل؟',o:['أجلس معه وأواسيه','أقول له: انسَ الأمر','أتجنبه'],f:'الإصغاء والكلمة الطيبة يخففان الحزن.'},
+    {t:'ما أفضل ما نقدّمه للطفل اليتيم؟',o:['المحبة والاحترام والدعم','الشفقة والسخرية','لا شيء'],f:'نعامله بكرامة ونحبه كأخٍ لنا.'}]},
+{n:'الأطفال ذوو الإعاقة',i:'♿',c:'#16a085',m:'الإعاقة لا تعني العجز! كل طفل قادر على فعل الكثير، ونحن ندمجه ونحترمه ونتعلم منه. 🌈',
+ g:['أتحدث معه باحترام','أساعده إذا طلب مني','ألعب معه لعبة يشارك فيها الجميع','أتعلم طرق التواصل معه'],b:['أقلّد طريقة مشيه أو كلامه','أقول له: لا تستطيع'],t:'ابنِ ملعباً للجميع! اضغط على أفعال الدمج والاحترام.',
+ q:[{t:'زميلك يستخدم كرسياً متحركاً وأنتم تلعبون. ماذا تفعل؟',o:['نختار لعبة يشارك فيها الجميع','نلعب بدونه','أتركه وحيداً'],f:'الدمج يجعل اللعب أجمل للجميع.'},
+    {t:'ترى طفلاً يُسخَر منه بسبب إعاقته. ماذا تفعل؟',o:['أقف معه وأخبر بالغاً','أضحك معهم','أبتعد'],f:'التنمر مرفوض، والاحترام حق للجميع.'}]},
+{n:'الموهوبون بلا تحفيز',i:'🌟',c:'#d88a1f',m:'الطفل الموهوب يحتاج من يشجعه ويدعمه. فلنصفّق لكل موهبة، ولا نترك أحداً يطفئ نجمه. ✨',
+ g:['أصفّق لموهبة صديقي','أطلب دعم معلم أو أسرة','أتدرّب كل يوم','أشارك موهبتي في نشاط'],b:['أخفي موهبتي كي لا يسخروا','أقول: لا فائدة من الاجتهاد'],t:'أشعل النجوم! اختر ما يحفّز المواهب.',
+ q:[{t:'صديقك موهوب في الرياضيات لكنه محبط ولا يجد من يشجعه. ماذا تفعل؟',o:['أشجعه وأخبر المعلم ليدعمه','أسخر منه','أتجاهله'],f:'كلمة تشجيع قد تغيّر مستقبل طفل.'},
+    {t:'تحب الرسم لكن لا أحد يشجعك. ماذا تفعل؟',o:['أواصل التدرّب وأبحث عن نشاط أو معلم يدعمني','أتوقف عن الرسم','أحزن وأبقى صامتاً'],f:'الموهبة تكبر بالصبر والبحث عن الدعم.'}]},
+{n:'المهاجرون واللاجئون',i:'🧳',c:'#16739a',m:'اللاجئ ترك بيته مضطراً. فلنستقبله بالأمان والاحترام، ونتعلم من ثقافته كما يتعلم من ثقافتنا. 🌍',
+ g:['أرحّب بالقادم الجديد','أساعده في تعلم لغتنا','أتعلم من ثقافته','أشاركه الألعاب'],b:['أسخر من لهجته','أقول له: ارجع إلى بلدك'],t:'افتح بوابة الأمان! اختر ما يرحّب بالضيوف.',
+ q:[{t:'جاء طفل لاجئ إلى صفك ولا يعرف أحداً. ماذا تفعل؟',o:['أرحّب به وأعرّفه على الأصدقاء','أتجنبه لأنه مختلف','أسخر من لغته'],f:'الترحيب يجعل الغريب صديقاً.'},
+    {t:'لماذا نحترم المهاجرين واللاجئين؟',o:['لأنهم بشر مثلنا ويستحقون الأمان والكرامة','لأنهم أقل منا','لا سبب'],f:'نحن إخوة في الإنسانية.'}]}
+];
+var S={score:0,gems:0,done:[]},cur={},app=document.getElementById('app');
+function $(i){return document.getElementById(i)}
+function sh(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function R(h){app.innerHTML=h;window.scrollTo(0,0)}
+function top_(){return '<div class="card bar"><span>⭐ النقاط: <b id="sc">'+S.score+'</b></span><span>💎 الزمرّد: '+S.gems+'/6</span></div>'}
+function p(n){if(!S.done[cur.si]){S.score=Math.max(0,S.score+n);$('sc').textContent=S.score}}
+function msg(t){var m=$('msg');m.textContent=t;m.style.animation='none';void m.offsetWidth;m.style.animation='pop .3s'}
+function conf(){var e=['🎉','⭐','💎','🟩','✨','🎊'];for(var i=0;i<22;i++){var s=document.createElement('span');s.className='cf';s.textContent=e[i%6];s.style.left=Math.random()*95+'%';s.style.animationDelay=Math.random()*.4+'s';document.body.appendChild(s);(function(x){setTimeout(function(){x.remove()},2200)})(s)}}
+
+function intro(){S={score:0,gems:0,done:[]};R('<div class="card"><h1>⛏️ ماينكرافت: عالم الخير</h1>'+
+'<h2>🌍 فكرة «عالم الخير»</h2><p>عالم من المكعبات يعيش فيه الجميع بتعاون ومحبة واحترام. كل تصرّف طيب تقوم به يضيف مكعباً جميلاً إلى هذا العالم! وفي كل مرحلة نتعرّف على فئة من الأطفال تحتاج إلى حبنا ودعمنا: المتضررون من المخدرات، وذوو الرعاية، والأيتام، وذوو الإعاقة، والموهوبون، والمهاجرون واللاجئون.</p>'+
+'<h2>🎯 هدف اللعبة</h2><p>اجتز 6 مراحل، واجمع النقاط والزمرّدات، لتحصل على شهادة «أنا صانع الخير».</p>'+
+'<h2>🎮 طريقة اللعب</h2><ol><li>اختر مرحلة من الخريطة.</li><li>في كل مرحلة 3 مهام: تحدٍّ بالمكعبات + سؤالان.</li><li>اضغط على المكعبات الطيبة فقط (+10) وتجنّب الجارحة (-5).</li><li>أجب عن الأسئلة. الإجابة من أول مرة تعطيك نقاطاً أكثر!</li><li>أنهِ المرحلة لتربح 💎 زمرّدة ومكافأة +20.</li></ol>'+
+'<button class="btn" onclick="map()">▶ ابدأ اللعب</button></div>')}
+
+function map(){var h=top_()+'<div class="card"><h1>🗺️ خريطة عالم الخير</h1><p>اختر مرحلة. تُفتح المراحل بالترتيب.</p><div class="grid">';
+for(var i=0;i<6;i++){var lock=i>0&&!S.done[i-1];h+='<button class="st" style="background:'+ST[i].c+'" '+(lock?'disabled':'')+' onclick="play('+i+')">'+(lock?'🔒':ST[i].i)+' '+(i+1)+'. '+ST[i].n+'<small>'+(S.done[i]?'✅ مكتملة':lock?'مقفلة':'جاهزة!')+'</small></button>'}
+h+='</div>'+(S.gems==6?'<button class="btn alt" onclick="cert()">🏆 احصل على شهادتك</button>':'')+'</div>';R(h)}
+
+function play(si){cur={si:si,ti:0};task()}
+function task(){var s=ST[cur.si],ti=cur.ti,h=top_()+'<div class="card"><div class="prog"><i style="width:'+(ti/3*100)+'%"></i></div><h2>'+s.i+' '+s.n+' — المهمة '+(ti+1)+'/3</h2>';
+if(ti==0){cur.items=sh(s.g.map(function(x){return{x:x,ok:1}}).concat(s.b.map(function(x){return{x:x,ok:0}})));cur.left=s.g.length;
+h+='<p>'+s.t+'</p><div class="grid">';cur.items.forEach(function(o,i){h+='<button class="blk" id="b'+i+'" onclick="tap('+i+')">'+o.x+'</button>'});h+='</div><div class="msg" id="msg">اختر بحكمة 🤔</div></div>'}
+else{var q=s.q[ti-1];cur.opts=sh(q.o.map(function(x,i){return{x:x,ok:i==0}}));cur.tried=0;
+h+='<p><b>❓ '+q.t+'</b></p>';cur.opts.forEach(function(o,i){h+='<button class="opt" id="o'+i+'" onclick="ans('+i+')">'+o.x+'</button>'});h+='<div class="msg" id="msg">فكّر جيداً 🤔</div><div id="nx"></div></div>'}
+R(h)}
+function tap(i){var o=cur.items[i],b=$('b'+i);if(o.d)return;o.d=1;b.disabled=true;
+if(o.ok){b.classList.add('ok');p(10);msg('✅ أحسنت! تصرّف طيب +10');if(--cur.left==0){msg('🌟 رائع! أنهيت التحدّي');setTimeout(function(){cur.ti=1;task()},1000)}}
+else{b.classList.add('no');p(-5);msg('❌ هذا لا يناسب عالم الخير! (-5) جرّب غيره')}}
+function ans(i){var o=cur.opts[i],b=$('o'+i),q=ST[cur.si].q[cur.ti-1];if(b.disabled)return;
+if(o.ok){b.classList.add('ok');p(cur.tried?5:15);msg('✅ إجابة صحيحة! '+q.f);for(var k=0;k<cur.opts.length;k++)$('o'+k).disabled=true;
+$('nx').innerHTML='<button class="btn" onclick="nxt()">التالي ◀</button>'}
+else{cur.tried=1;b.disabled=true;b.classList.add('no');msg('❌ حاول مرة أخرى، فكّر في الأفضل للجميع')}}
+function nxt(){cur.ti++;if(cur.ti>2)fin();else task()}
+function fin(){var si=cur.si,first=!S.done[si];if(first){S.done[si]=1;S.gems++;S.score+=20}
+R(top_()+'<div class="card" style="text-align:center"><h1>🎉 أحسنت! أنهيت «'+ST[si].n+'»</h1><p style="font-size:60px">💎</p><p>مكافأتك: زمرّدة واحدة +20 نقطة</p><div class="msg">'+ST[si].m+'</div>'+
+(S.gems==6?'<button class="btn alt" onclick="cert()">🏆 احصل على شهادتك</button>':'')+'<button class="btn" onclick="map()">🗺️ العودة للخريطة</button></div>');conf()}
+
+function cert(){R('<div class="card cert"><div style="font-size:50px">🏆💎⛏️</div><h1>شهادة «أنا صانع الخير»</h1><p>يشهد «عالم الخير» أن البطل / البطلة</p>'+
+'<p class="noprint"><input id="nm" maxlength="30" placeholder="اكتب اسمك هنا" oninput="$(\'nn\').textContent=this.value||\'..........\'"></p><h2 id="nn" style="font-size:30px;margin:10px">..........</h2>'+
+'<p>أتمّ المراحل الستة بنجاح، وجمع '+S.score+' نقطة و6 زمرّدات 💎</p><p>🛡️ الوقاية • 💛 التعاطف • 🌈 الدمج • 🚫 رفض التنمر • 🤝 التعاون</p><p><b>إعداد: محمد موسى أبو غرفة</b></p></div>'+
+'<div class="noprint" style="text-align:center"><button class="btn alt" onclick="window.print()">🖨️ اطبع الشهادة</button><button class="btn" onclick="intro()">🔄 العب من جديد</button></div>');conf()}
+intro();
+</script>
+</body>
+</html>

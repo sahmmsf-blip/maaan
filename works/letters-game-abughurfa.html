@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>لعبة الحروف – أطفال يحتاجون من يرى موهبتهم</title>
+<style>
+:root{--bg:#fff8ec;--card:#ffffff;--ink:#27204a;--sub:#5b5480;--line:#eadff5;--p:#6d28d9;--cell:#f3ecff;--sel:#fde047;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17132d;--card:#241e47;--ink:#fff8ec;--sub:#cfc6f2;--line:#43397a;--p:#a78bfa;--cell:#322a5f;--sel:#facc15}}
+:root[data-theme="dark"]{--bg:#17132d;--card:#241e47;--ink:#fff8ec;--sub:#cfc6f2;--line:#43397a;--p:#a78bfa;--cell:#322a5f;--sel:#facc15}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Cairo","Segoe UI",Tahoma,Arial,sans-serif;font-size:18px;line-height:1.7}
+.top{background:linear-gradient(135deg,#6d28d9,#db2777);color:#fff;text-align:center;padding:14px 12px}
+.top .by{font-size:1.15em;font-weight:800}
+.top h1{margin:2px 0 0;font-size:1.5em}
+main{max-width:1000px;margin:0 auto;padding:14px;display:grid;gap:16px;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+@media(max-width:760px){main{grid-template-columns:1fr}}
+.card{background:var(--card);border:3px solid var(--line);border-radius:24px;padding:14px;box-shadow:0 6px 0 var(--line)}
+h2{margin:0 0 8px;font-size:1.15em}
+#grid{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;touch-action:none;user-select:none;-webkit-user-select:none}
+.c{aspect-ratio:1;border:none;border-radius:9px;background:var(--cell);color:var(--ink);font:inherit;font-weight:800;font-size:clamp(14px,4.4vw,26px);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.c.s{background:var(--sel);color:#27204a}
+.c.f{color:#fff}
+:focus-visible{outline:4px solid #f59e0b;outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+button.b{font:inherit;font-weight:800;border:none;border-radius:16px;padding:10px 18px;min-height:48px;background:var(--p);color:#fff;cursor:pointer}
+:root:not([data-theme="light"]) button.b{color:#fff}
+button.b.alt{background:var(--card);color:var(--ink);border:3px solid var(--line)}
+#bar{height:14px;border-radius:9px;background:var(--line);overflow:hidden;margin:6px 0 10px}
+#bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f59e0b,#db2777);transition:width .4s}
+ol{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+li{display:flex;gap:8px;align-items:center;border:2px solid var(--line);border-radius:14px;padding:6px 10px;min-height:48px}
+li .n{flex:0 0 32px;height:32px;border-radius:50%;background:var(--p);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+li small{color:var(--sub);display:block;line-height:1.3}
+li button{all:unset;cursor:pointer;font-weight:800;flex:1}
+li button:focus-visible{outline:4px solid #f59e0b}
+#ov{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;padding:14px;z-index:10}
+#ov.on{display:flex}
+.m{background:var(--card);border-radius:28px;max-width:520px;width:100%;max-height:90vh;overflow:auto;padding:18px;border:4px solid var(--line)}
+.pic{border-radius:22px;text-align:center;font-size:4.2em;line-height:1.3;padding:14px;color:#fff}
+.m h3{margin:10px 0 4px;font-size:1.3em}
+.hl{background:var(--line);border-radius:16px;padding:10px 14px;margin-top:8px}
+#msg{min-height:30px;font-weight:700;color:var(--sub)}
+#grid{width:100%;max-width:100%}.c{min-width:0;font-size:clamp(12px,4vw,26px)}.card{min-width:0;overflow:hidden}
+</style>
+</head>
+<body>
+<div class="top"><div class="by">عمل الطالب: محمد موسى أبو غرفة</div><h1>🔤 لعبة الحروف: اكتشف الأطفال الذين يحتاجون من يراهم</h1></div>
+<main>
+<section class="card"><h2>ابحث عن الكلمات بين الحروف</h2>
+<p style="margin:0 0 8px;font-size:.85em;color:var(--sub)">اسحب بإصبعك أو بالفأرة فوق الحروف (أفقيًا أو عموديًا)، أو اضغط على أول حرف ثم آخر حرف. تُقرأ الكلمات من اليمين إلى اليسار ومن الأعلى إلى الأسفل.</p>
+<div id="grid" role="grid" aria-label="مربع الحروف"></div>
+<div id="msg" role="status" aria-live="polite"></div>
+<div class="row"><button class="b" id="hint">💡 تلميح</button><button class="b alt" id="again">🔄 لعبة جديدة</button></div></section>
+<section class="card"><h2>الكلمات التي وجدتها: <span id="cnt">0</span>/10</h2><div id="bar"><i></i></div><ol id="list"></ol></section>
+</main>
+<div id="ov" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="m" id="mm"></div></div>
+<script>
+const $=s=>document.querySelector(s),N=12;
+const W=[
+{w:'الأيتام',e:'🧒💛🏠',c:'#e11d48',clue:'أطفال فقدوا أحد والديهم أو كليهما',d:'اليتيم طفل مات والده أو أمه أو كلاهما. قد يشعر بالحزن والوحدة، ويحتاج إلى من يحتضنه ويسمعه ويؤمن بقدراته.',h:'نساعده بالمحبة، وبالتعليم، وبأن نكتشف موهبته ونشجعها.'},
+{w:'الرعاية',e:'🏡👧🤝',c:'#7c3aed',clue:'أطفال في دور الرعاية أو بلا أسرة تحتضنهم',d:'بعض الأطفال لا يستطيعون العيش مع أسرهم، فيعيشون في دور رعاية أو عند أسر بديلة. قد لا يجد أحدهم من ينتبه لهوايته أو يشجعه عليها.',h:'نمنحه وقتًا واهتمامًا، ونوفر له أنشطة يجرّب فيها مواهبه.'},
+{w:'المخدرات',e:'🧒🛡️💊🚫',c:'#0d9488',clue:'أطفال متضررون من المخدرات في أسرهم أو محيطهم',d:'يتأثر بعض الأطفال عندما يعاني أحد أفراد أسرتهم من المخدرات، فقد يشعرون بالخوف أو الإهمال. الطفل ليس مسؤولًا أبدًا عمّا حدث، وهو يستحق الأمان والدعم.',h:'نوفر له بيئة آمنة، ونشجعه على الرياضة والفن، ونوصله لمختصين يساعدونه.'},
+{w:'الإعاقة',e:'🧑‍🦽🌟🎨',c:'#d97706',clue:'أطفال ذوو إعاقة لا يجدون من يرى مواهبهم',d:'الطفل ذو الإعاقة موهوب مثل غيره، لكن قد لا يجد من يميّز موهبته بسبب نظرة المجتمع أو قلة الأدوات المناسبة له.',h:'نوفر له وسائل مناسبة وبيئة تتقبله، ونركز على ما يستطيع فعله وليس على ما يصعب عليه.'},
+{w:'المشردون',e:'🌆🎒🧒',c:'#2563eb',clue:'أطفال الشوارع الذين لا مأوى لهم',d:'بعض الأطفال يقضون وقتهم في الشارع بلا بيت آمن أو طعام منتظم. هم يحتاجون إلى مأوى وتعليم وحماية.',h:'نوفر لهم مأوى وطعامًا ومدرسة، ونمنحهم فرصة ليعبّروا عن أنفسهم.'},
+{w:'اللاجئون',e:'⛺🧒🌍',c:'#db2777',clue:'أطفال اضطروا لترك بلدهم بسبب الحرب',d:'الطفل اللاجئ ترك بيته ومدرسته وأصدقاءه بسبب الحرب أو الخطر، ويحتاج إلى مكان آمن يشعر فيه بالانتماء.',h:'نرحّب به، ونعلّمه، ونشجّعه ليحكي قصته بالرسم والكتابة والموسيقى.'},
+{w:'العمالة',e:'🧒🧰📚❌',c:'#65a30d',clue:'أطفال يعملون بدل أن يذهبوا إلى المدرسة',d:'يضطر بعض الأطفال للعمل لمساعدة أسرتهم، فيفوتهم اللعب والدراسة. حق الطفل أن يتعلم ويلعب وينمو بأمان.',h:'ندعم الأسرة، ونعيد الطفل إلى التعلم، ونوفر له وقتًا للهوايات.'},
+{w:'المرضى',e:'🧒💊🏥',c:'#0891b2',clue:'أطفال يعانون من أمراض مزمنة',d:'الطفل المريض قد يقضي وقتًا طويلًا في المستشفى ويبتعد عن أصدقائه، لكنه ما زال قادرًا على الإبداع والتعلم.',h:'نزوره، ونقرأ له، ونشجعه على الرسم والكتابة والألعاب التي تفرحه.'},
+{w:'المعنفون',e:'🧒🫂🛡️',c:'#ea580c',clue:'أطفال تعرضوا للعنف أو الإهمال',d:'بعض الأطفال يتعرضون للضرب أو الصراخ أو الإهمال. هذا خطأ كبير، وهم لا ذنب لهم، ويحتاجون إلى أمان واحترام.',h:'نخبر شخصًا بالغًا موثوقًا، ونوفر لهم من يسمعهم ويحميهم ويشجعهم.'},
+{w:'المتسربون',e:'🎒🏫🔓',c:'#4f46e5',clue:'أطفال تركوا المدرسة قبل أن يكملوا دراستهم',d:'بعض الأطفال يتركون المدرسة بسبب الفقر أو الصعوبات أو قلة التشجيع، وقد تضيع مواهبهم بلا من يراها.',h:'نعيدهم إلى التعلم بأساليب ممتعة، ونمنحهم فرصة ليبرزوا في ما يحبونه.'}
+];
+const AL='ابتثجحخدذرزسشصضطظعغفقكلمنهوي'.split('');
+let cells=[],found={},colors={},st={a:null,b:null,drag:false,pend:false};
+const sh=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+function build(){
+let g=Array(N*N).fill(''),pl={};
+const order=[...W].map((x,i)=>i).sort((a,b)=>W[b].w.length-W[a].w.length);
+for(const k of order){const ch=[...W[k].w];let ok=false;
+for(let t=0;t<400&&!ok;t++){const h=Math.random()<.5,r=Math.random()*(h?N:N-ch.length+1)|0,c=Math.random()*(h?N-ch.length+1:N)|0;
+const ids=ch.map((_,i)=>h?r*N+c+i:(r+i)*N+c);
+if(ids.every((id,i)=>!g[id]||g[id]===ch[i])){ids.forEach((id,i)=>g[id]=ch[i]);pl[k]=ids;ok=true}}
+if(!ok)return build()}
+let pool=[];for(let i=0;i<N*N;i++)if(!g[i]){if(!pool.length)pool=sh([...AL]);g[i]=pool.pop()}
+// ensure all 28 letters appear at least once
+const have=new Set(g);const miss=AL.filter(x=>!have.has(x));
+const used=new Set(Object.values(pl).flat());const free=sh([...g.keys()].filter(i=>!used.has(i)));
+miss.forEach((x,i)=>{if(free[i]!==undefined)g[free[i]]=x});
+cells=g;found={};colors={};st={a:null,b:null,drag:false,pend:false};
+$('#grid').innerHTML=g.map((x,i)=>`<button class="c" data-i="${i}" role="gridcell" aria-label="حرف ${x}">${x}</button>`).join('');
+$('#msg').textContent='ابدأ البحث! الكلمة الأولى: '+W[0].clue;draw();}
+function line(a,b){const ra=a/N|0,ca=a%N,rb=b/N|0,cb=b%N,dr=Math.sign(rb-ra),dc=Math.sign(cb-ca),n=Math.max(Math.abs(rb-ra),Math.abs(cb-ca));
+if(!(ra===rb||ca===cb||Math.abs(rb-ra)===Math.abs(cb-ca)))return[a];
+return Array.from({length:n+1},(_,i)=>(ra+dr*i)*N+ca+dc*i)}
+function draw(){
+const sel=st.a!==null?line(st.a,st.b??st.a):[];
+document.querySelectorAll('.c').forEach(el=>{const i=+el.dataset.i;el.className='c'+(colors[i]?' f':'')+(sel.includes(i)?' s':'');el.style.background=colors[i]&&!sel.includes(i)?colors[i]:''});
+const n=Object.keys(found).length;$('#cnt').textContent=n;$('#bar i').style.width=n*10+'%';
+$('#list').innerHTML=W.map((x,k)=>found[k]?`<li><span class="n" style="background:${x.c}">${k+1}</span><button data-k="${k}" aria-label="عرض شرح ${x.w}">${x.e.slice(0,2)} ${x.w}<small>اضغط لتقرأ الشرح</small></button></li>`:`<li><span class="n">${k+1}</span><div>${'؟ '.repeat(x.w.length)}<small>${x.clue}</small></div></li>`).join('');}
+function check(){
+const idx=line(st.a,st.b),s=idx.map(i=>cells[i]).join('');let hit=-1;
+W.forEach((x,k)=>{if(!found[k]&&(s===x.w||[...s].reverse().join('')===x.w))hit=k});
+st={a:null,b:null,drag:false,pend:false};
+if(hit<0){draw();$('#msg').textContent='جرّب مرة أخرى، أنت تقترب! 💪';return}
+found[hit]=1;idx.forEach(i=>colors[i]=W[hit].c);draw();
+$('#msg').textContent=Object.keys(found).length===10?'🎉 رائع! وجدتَ الكلمات العشر كلها!':'أحسنتَ! وجدتَ كلمة «'+W[hit].w+'» ⭐';
+show(hit)}
+function show(k){const x=W[k],all=Object.keys(found).length===10;
+$('#mm').innerHTML=`<div class="pic" style="background:${x.c}" aria-hidden="true">${x.e}</div><h3 id="mt">${k+1}. أطفال ${x.w==='الأيتام'?'أيتام':x.clue}</h3><p>${x.d}</p><div class="hl"><b>كيف نكون معهم في كل خطوة؟</b><br>${x.h}</div>${all?'<div class="hl">🏆 مبروك! كل طفل يملك موهبة، ودورنا أن نراها ونشجعها.</div>':''}<div class="row"><button class="b" id="cl">حسنًا ✅</button></div>`;
+$('#ov').classList.add('on');$('#cl').focus();$('#cl').onclick=()=>$('#ov').classList.remove('on')}
+const gr=$('#grid');
+gr.addEventListener('pointerdown',e=>{const c=e.target.closest('.c');if(!c)return;const i=+c.dataset.i;
+if(st.pend){st.b=i;check();return}st.a=i;st.b=i;st.drag=true;draw()});
+gr.addEventListener('pointermove',e=>{if(!st.drag)return;const c=document.elementFromPoint(e.clientX,e.clientY)?.closest('.c');if(c&&+c.dataset.i!==st.b){st.b=+c.dataset.i;draw()}});
+addEventListener('pointerup',()=>{if(!st.drag)return;st.drag=false;if(st.b!==st.a)check();else{st.pend=true;draw()}});
+gr.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const c=e.target.closest('.c');if(!c)return;e.preventDefault();const i=+c.dataset.i;
+if(st.a!==null){st.b=i;check()}else{st.a=i;st.b=i;st.pend=true;draw()}});
+$('#list').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(b)show(+b.dataset.k)});
+addEventListener('keydown',e=>{if(e.key==='Escape')$('#ov').classList.remove('on')});
+$('#ov').addEventListener('click',e=>{if(e.target.id==='ov')$('#ov').classList.remove('on')});
+$('#again').onclick=build;
+$('#hint').onclick=()=>{const k=W.findIndex((_,i)=>!found[i]);if(k<0)return;$('#msg').textContent='تلميح: ابحث عن «'+W[k].clue+'» وتبدأ الكلمة بحرف «'+W[k].w[0]+'»'};
+build();
+</script>
+</body>
+</html>

@@ -1,0 +1,353 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>ضربة الجزاء الذكية</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=Tajawal:wght@400;500;700;800&display=swap">
+<style>
+/* Layout: one stadium-at-night screen; scoreboard strip on top, pitch scene in the middle, question card slides over it. Single dark look by choice. */
+:root{
+  --night:#0b1622;
+  --night-2:#12243a;
+  --turf:#1f7a3d;
+  --turf-2:#1a6b35;
+  --chalk:#f2f5f0;
+  --muted:#9fb3c4;
+  --flood:#ffd23f;
+  --kit:#13b5a8;
+  --keeper:#ff6b3d;
+  --good:#3ddc84;
+  --bad:#ff5c5c;
+  --panel:#0f1d2e;
+  --line:#26405c;
+  --display:"Lalezar","Tajawal",system-ui,sans-serif;
+  --body:"Tajawal",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:dark;
+}
+html,body{height:100%}
+body{background:var(--night);color:var(--chalk);font-family:var(--body);font-size:16px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:16px;}
+.wrap{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.board{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.brand{font-family:var(--display);font-size:1.6rem;line-height:1;color:var(--flood);letter-spacing:.5px}
+.stats{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.stat{display:flex;flex-direction:column;align-items:center;line-height:1.1}
+.stat b{font-family:var(--display);font-size:1.6rem;font-weight:400;font-variant-numeric:tabular-nums}
+.stat span{font-size:.75rem;color:var(--muted);letter-spacing:.3px}
+.shots{display:flex;gap:4px}
+.shots i{width:10px;height:10px;border-radius:50%;background:var(--line);display:block}
+.shots i.goal{background:var(--good)}.shots i.miss{background:var(--bad)}.shots i.cur{background:var(--flood)}
+.stage{position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.stage svg{display:block;width:100%;height:auto;max-width:100%}
+.zone{cursor:pointer}
+.zone rect.box{fill:rgba(255,210,63,.18);stroke:var(--flood);stroke-width:2;transition:fill .15s}
+.zone:hover rect.box,.zone:focus-visible rect.box{fill:rgba(255,210,63,.45)}
+.zone:focus{outline:none}
+.zone:focus-visible rect.box{stroke:#fff;stroke-width:3}
+.zone text{font-family:var(--display);fill:var(--flood);pointer-events:none}
+.zone.lock{pointer-events:none;opacity:.55}
+.toast{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.toast span{font-family:var(--display);font-size:clamp(2.4rem,9vw,4.4rem);line-height:1;padding:.2em .6em;border-radius:8px;
+  background:rgba(11,22,34,.75);transform:scale(.6);opacity:0;transition:transform .25s,opacity .25s}
+.toast.show span{transform:scale(1);opacity:1}
+.toast.goal span{color:var(--good)}.toast.save span{color:var(--bad)}
+.hint{text-align:center;color:var(--muted);font-size:.95rem;margin:0}
+.legend{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;font-size:.85rem;color:var(--muted)}
+.legend b{color:var(--flood);font-variant-numeric:tabular-nums}
+/* overlay card */
+.overlay{position:fixed;inset:0;background:rgba(5,10,16,.78);display:flex;align-items:center;justify-content:center;
+  padding:16px max(16px,env(safe-area-inset-right,0px)) 16px max(16px,env(safe-area-inset-left,0px));z-index:20}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;width:100%;max-width:560px;
+  padding:22px;display:flex;flex-direction:column;gap:14px;max-height:100%;overflow:auto}
+.chip{align-self:flex-start;font-size:.8rem;font-weight:700;color:var(--night);background:var(--kit);padding:3px 10px;border-radius:999px}
+.card h2{font-family:var(--display);font-weight:400;font-size:1.7rem;line-height:1.3;margin:0;text-wrap:balance}
+.card h3{font-size:1.2rem;line-height:1.5;margin:0;text-wrap:balance}
+.card p{margin:0;color:var(--muted)}
+.opts{display:grid;gap:8px}
+.opt{font:inherit;font-weight:500;text-align:right;color:var(--chalk);background:var(--night-2);border:1px solid var(--line);
+  border-radius:10px;padding:12px 14px;cursor:pointer;transition:border-color .15s,background .15s}
+.opt:hover:not(:disabled){border-color:var(--flood)}
+.opt:focus-visible{outline:2px solid var(--flood);outline-offset:2px}
+.opt:disabled{cursor:default}
+.opt.right{background:rgba(61,220,132,.16);border-color:var(--good)}
+.opt.wrong{background:rgba(255,92,92,.16);border-color:var(--bad)}
+.verdict{font-weight:800}.verdict.ok{color:var(--good)}.verdict.no{color:var(--bad)}
+.explain{background:var(--night-2);border-radius:10px;padding:12px 14px;color:var(--chalk)}
+.btn{font:inherit;font-family:var(--display);font-size:1.25rem;color:var(--night);background:var(--flood);border:0;border-radius:10px;
+  padding:10px 18px;cursor:pointer;align-self:stretch}
+.btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+label{font-weight:700;font-size:.9rem}
+input[type=text]{font:inherit;color:var(--chalk);background:var(--night-2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%;box-sizing:border-box}
+input[type=text]:focus{outline:2px solid var(--flood);outline-offset:1px}
+.rules{margin:0;padding-inline-start:20px;color:var(--muted);display:grid;gap:4px}
+.big{font-family:var(--display);font-size:3.4rem;line-height:1;color:var(--flood);font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap" dir="rtl">
+  <header class="board">
+    <div class="brand">ضربة الجزاء الذكية</div>
+    <div class="stats">
+      <div class="stat"><b id="score">0</b><span>النقاط</span></div>
+      <div class="stat"><b id="correct">0</b><span>إجابات صحيحة</span></div>
+      <div class="stat"><div class="shots" id="shots"></div><span id="shooter" style="margin-top:4px">النجم</span></div>
+    </div>
+  </header>
+
+  <div class="stage">
+    <svg id="scene" viewBox="0 0 400 320" role="img" aria-label="ملعب كرة قدم ومرمى عليه خمسة أهداف">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1622"/><stop offset="1" stop-color="#1b3550"/></linearGradient>
+        <pattern id="net" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M0 0L10 10M10 0L0 10" stroke="#d9e3ea" stroke-opacity=".28" stroke-width=".8" fill="none"/></pattern>
+        <radialGradient id="glow" cx=".5" cy="0" r=".9"><stop offset="0" stop-color="#ffd23f" stop-opacity=".22"/><stop offset="1" stop-color="#ffd23f" stop-opacity="0"/></radialGradient>
+      </defs>
+      <rect width="400" height="210" fill="url(#sky)"/>
+      <rect width="400" height="210" fill="url(#glow)"/>
+      <g id="crowd"></g>
+      <rect y="34" width="400" height="10" fill="#0e2033"/>
+      <!-- pitch -->
+      <rect y="200" width="400" height="120" fill="#1f7a3d"/>
+      <g fill="#1a6b35"><rect y="216" width="400" height="16"/><rect y="248" width="400" height="18"/><rect y="284" width="400" height="20"/></g>
+      <path d="M20 200 L380 200 M60 200 L30 240 L370 240 L340 200" stroke="#f2f5f0" stroke-opacity=".7" stroke-width="2" fill="none"/>
+      <ellipse cx="200" cy="292" rx="4" ry="1.6" fill="#f2f5f0" opacity=".8"/>
+      <!-- goal -->
+      <rect x="60" y="50" width="280" height="150" fill="url(#net)"/>
+      <path d="M60 200 L60 50 L340 50 L340 200" stroke="#f2f5f0" stroke-width="5" fill="none" stroke-linejoin="round"/>
+      <!-- zones -->
+      <g id="zones"></g>
+      <!-- keeper -->
+      <g id="keeper" transform="translate(200 158)">
+        <g id="keeperBody">
+          <rect x="-7" y="10" width="6" height="28" rx="3" fill="#1d2b3a"/>
+          <rect x="1" y="10" width="6" height="28" rx="3" fill="#1d2b3a"/>
+          <rect x="-12" y="-16" width="24" height="30" rx="7" fill="#ff6b3d"/>
+          <rect x="-26" y="-14" width="16" height="6" rx="3" fill="#ff6b3d" transform="rotate(-35 -12 -12)"/>
+          <rect x="10" y="-14" width="16" height="6" rx="3" fill="#ff6b3d" transform="rotate(35 12 -12)"/>
+          <circle cx="-25" cy="-24" r="4.5" fill="#f2f5f0"/>
+          <circle cx="25" cy="-24" r="4.5" fill="#f2f5f0"/>
+          <circle cx="0" cy="-25" r="8" fill="#c98b62"/>
+          <path d="M-8 -28 Q0 -36 8 -28 Z" fill="#2a1a12"/>
+        </g>
+      </g>
+      <!-- striker (seen from behind) -->
+      <g id="striker" transform="translate(172 252)">
+        <rect x="-6" y="22" width="6" height="26" rx="3" fill="#c98b62"/>
+        <rect x="2" y="22" width="6" height="26" rx="3" fill="#c98b62"/>
+        <rect x="-8" y="16" width="18" height="12" rx="3" fill="#f2f5f0"/>
+        <rect x="-11" y="-12" width="24" height="30" rx="7" fill="#13b5a8"/>
+        <rect x="-19" y="-8" width="9" height="20" rx="4" fill="#13b5a8"/>
+        <rect x="12" y="-8" width="9" height="20" rx="4" fill="#13b5a8"/>
+        <text x="1" y="9" text-anchor="middle" font-family="Lalezar, sans-serif" font-size="15" fill="#f2f5f0">7</text>
+        <circle cx="1" cy="-20" r="8.5" fill="#c98b62"/>
+        <path d="M-8 -21 Q1 -33 10 -21 Q6 -25 1 -25 Q-4 -25 -8 -21Z" fill="#1b130e"/>
+        <rect x="-7" y="46" width="8" height="4" rx="2" fill="#111"/>
+        <rect x="2" y="46" width="8" height="4" rx="2" fill="#111"/>
+      </g>
+      <!-- ball -->
+      <g id="ball" transform="translate(200 288)">
+        <circle r="8" fill="#f8f8f8" stroke="#222" stroke-width="1"/>
+        <path d="M0 -3.5 L3.3 -1 L2 3 L-2 3 L-3.3 -1Z" fill="#222"/>
+      </g>
+    </svg>
+    <div class="toast" id="toast"><span></span></div>
+  </div>
+
+  <p class="hint" id="hint">اختر المربع الذي تريد التسديد عليه</p>
+  <div class="legend">
+    <span>الزوايا العليا (90): <b>200</b> نقطة</span>
+    <span>الزوايا السفلى: <b>100</b> نقطة</span>
+    <span>المنتصف: <b>50</b> نقطة</span>
+  </div>
+</div>
+
+<div class="overlay" id="overlay" dir="rtl"><div class="card" id="card"></div></div>
+
+<script>
+const CATS={
+  drugs:"المتضررون من المخدرات",care:"الأطفال في دور الرعاية",disab:"الأطفال ذوو الإعاقة",
+  gifted:"الموهوبون المنسيّون",poor:"أطفال الأسر محدودة الدخل",ref:"اللاجئون"};
+const QS=[
+ {c:"drugs",q:"ما النظرة الصحيحة إلى الإدمان؟",o:["ضعف في الأخلاق فقط","مرض يمكن علاجه والتعافي منه","عادة لا علاج لها","مشكلة تخص المدمن وحده"],a:1,e:"الإدمان اضطراب صحي يؤثر في الدماغ والسلوك، والعلاج والدعم يجعلان التعافي ممكناً."},
+ {c:"drugs",q:"زميلك في الصف والده مدمن ويمر بظروف صعبة. ما التصرف الصحيح؟",o:["تبتعد عنه","تخبر الجميع بقصته","تعامله باحترام وتكون صديقاً داعماً له","تسخر منه"],a:2,e:"أطفال الأسر المتضررة من الإدمان ضحايا أيضاً، ويحتاجون صداقة واحتراماً بلا وصم."},
+ {c:"drugs",q:"متى يوافق اليوم الدولي لمكافحة إساءة استعمال المخدرات؟",o:["26 يونيو","1 يناير","8 مارس","5 أكتوبر"],a:0,e:"تحييه الأمم المتحدة كل عام في 26 يونيو للتوعية بأضرار المخدرات."},
+ {c:"drugs",q:"عرض عليك شخص مادة مجهولة \"لتجربتها مرة واحدة\". ماذا تفعل؟",o:["تجربها مرة واحدة فقط","ترفض بحزم وتبتعد وتخبر شخصاً بالغاً تثق به","تأخذها وتعطيها لصديق","تخفيها في حقيبتك"],a:1,e:"كثير من حالات الإدمان بدأت بتجربة واحدة. الرفض الواضح وطلب المساعدة هما الحماية."},
+ {c:"drugs",q:"ما الذي يساعد الشخص المتعافي على عدم العودة إلى الإدمان؟",o:["عزله عن الناس","تذكيره بماضيه دائماً","بيئة داعمة ومتابعة علاجية مستمرة","تركه يواجه وحده"],a:2,e:"الدعم الأسري والاجتماعي والمتابعة العلاجية من أهم عوامل نجاح التعافي."},
+
+ {c:"care",q:"ما أهم ما يحتاجه الطفل الذي يعيش في دار رعاية؟",o:["ألعاب كثيرة","الشعور بالأمان والانتماء وعلاقة مستقرة مع بالغ يهتم به","هاتف حديث","الإعفاء من الدراسة"],a:1,e:"الاستقرار العاطفي ووجود شخص يثق به الطفل أساس نموه السليم."},
+ {c:"care",q:"ماذا تعني \"الأسرة البديلة\" أو الحاضنة؟",o:["مدرسة داخلية","أسرة ترعى طفلاً حُرم من أسرته وتوفر له حياة أسرية","جمعية توزّع الطعام","دار للمسنين"],a:1,e:"الرعاية الأسرية البديلة تمنح الطفل بيئة عائلية بدلاً من المؤسسة."},
+ {c:"care",q:"انضم إلى صفك زميل يعيش في دار رعاية. ما التصرف الصحيح؟",o:["تسأله أمام الصف عن أهله","تدعوه للعب وتعامله كأي زميل","تتجنبه","تُظهر الشفقة عليه أمام الجميع"],a:1,e:"الطفل يحتاج أن يُعامل بشكل طبيعي، والأسئلة الشخصية أمام الآخرين قد تجرحه."},
+ {c:"care",q:"ما الذي يواجهه كثير من الشباب عند مغادرة دور الرعاية في سن 18؟",o:["لا شيء، فكل شيء يصبح سهلاً","صعوبات في السكن والعمل ويحتاجون دعماً خاصاً","يعودون إلى المدرسة الابتدائية","يُمنعون من العمل"],a:1,e:"الانتقال المفاجئ إلى الاستقلال صعب، لذلك يحتاجون برامج دعم وإرشاد."},
+ {c:"care",q:"في أي عام اعتمدت الأمم المتحدة اتفاقية حقوق الطفل؟",o:["1989","1948","2000","1975"],a:0,e:"اعتُمدت عام 1989، وتنص على حق كل طفل في الرعاية والحماية والتعليم."},
+
+ {c:"disab",q:"متى يوافق اليوم الدولي للأشخاص ذوي الإعاقة؟",o:["3 ديسمبر","20 يونيو","1 مايو","10 أكتوبر"],a:0,e:"يُحتفى به في 3 ديسمبر من كل عام لتعزيز حقوقهم ودمجهم."},
+ {c:"disab",q:"ما هي طريقة برايل؟",o:["لغة إشارة للصم","نظام كتابة بنقاط بارزة يقرؤه المكفوفون باللمس","نوع من العلاج الطبيعي","رياضة للكراسي المتحركة"],a:1,e:"اخترعها لويس برايل، وتمكّن المكفوفين من القراءة والكتابة."},
+ {c:"disab",q:"ما المقصود بالتعليم الدامج؟",o:["مدارس منفصلة فقط","أن يتعلم الطفل ذو الإعاقة مع أقرانه في المدرسة نفسها مع الدعم اللازم","الدراسة في البيت فقط","إلغاء الامتحانات"],a:1,e:"الدمج يمنح الجميع فرصة متساوية ويعلّم الطلاب تقبّل الاختلاف."},
+ {c:"disab",q:"أيّ تعبير هو الأكثر احتراماً؟",o:["المعاق","العاجز","الشخص ذو الإعاقة","المسكين"],a:2,e:"نذكر الشخص أولاً، فالإعاقة جزء منه وليست هويته كلها."},
+ {c:"disab",q:"ما الذي يعيق الطفل ذا الإعاقة أكثر في كثير من الأحيان؟",o:["إعاقته وحدها","حواجز البيئة ونظرة المجتمع، مثل غياب المنحدرات والتنمر","مستوى ذكائه","قلة رغبته"],a:1,e:"إزالة الحواجز وتغيير النظرة يفتحان أمامه أبواباً كثيرة."},
+
+ {c:"gifted",q:"أيّ علامة قد تدل على طفل موهوب داخل الصف؟",o:["الملل وطرح أسئلة كثيرة غير متوقعة","لا يتكلم أبداً","يحب النوم كثيراً","يكره الألوان"],a:0,e:"قد يُفهم ملل الموهوب خطأً على أنه مشاغبة، فتضيع موهبته."},
+ {c:"gifted",q:"ما الذي تحتاجه الموهبة كي تنمو؟",o:["المال فقط","الاكتشاف والتشجيع والفرصة والتدريب","الحظ وحده","لا شيء، فهي تنمو وحدها"],a:1,e:"الموهبة بذرة، وتحتاج من يكتشفها ويرعاها."},
+ {c:"gifted",q:"صديقك يرسم بشكل مذهل لكن لا أحد يهتم. ماذا تفعل؟",o:["تتجاهل الأمر","تشجعه وتعرض رسوماته على المعلم","تقول له إن الرسم مضيعة للوقت","تنسب رسوماته لنفسك"],a:1,e:"أحياناً كلمة تشجيع واحدة تغيّر طريق إنسان كاملاً."},
+ {c:"gifted",q:"لماذا تضيع مواهب أطفال الأسر الفقيرة أكثر من غيرهم؟",o:["لأنهم أقل ذكاءً","لقلة الفرص والأدوات والتوجيه","لأنهم لا يريدون النجاح","لا تضيع أبداً"],a:1,e:"الموهبة موزعة بين الجميع، لكن الفرص ليست كذلك."},
+ {c:"gifted",q:"ماذا تعني فكرة \"الذكاءات المتعددة\"؟",o:["الذكاء هو الرياضيات فقط","للناس قدرات مختلفة كالموسيقى والرياضة واللغة والرسم","الذكاء لا يتغير أبداً","الأذكياء قلة نادرة"],a:1,e:"طرحها هوارد غاردنر، وتذكّرنا بأن لكل طفل نقطة قوة تستحق الاكتشاف."},
+
+ {c:"poor",q:"ما أقوى وسيلة لكسر دائرة الفقر بين الأجيال؟",o:["التعليم","الحظ","الصمت","ترك الدراسة للعمل مبكراً"],a:0,e:"التعليم يفتح فرص العمل ويغيّر مستقبل الأسرة كلها."},
+ {c:"poor",q:"زميلك يرتدي ملابس قديمة ويتعرض للسخرية. ما الصواب؟",o:["تشارك في السخرية","تقف معه وتوقف التنمر أو تخبر المعلم","تضحك بصمت","تنشر صورته"],a:1,e:"الفقر ليس عيباً، والتنمر يترك جرحاً عميقاً في نفس الطفل."},
+ {c:"poor",q:"ما الصحيح عن عمالة الأطفال؟",o:["أمر طبيعي ولا ضرر فيه","تحرم الطفل من التعليم والطفولة وقد تضر صحته","تقوي شخصيته دائماً","مسموحة في كل الأعمال"],a:1,e:"مكان الطفل هو المدرسة والملعب، لا الشارع والمصنع."},
+ {c:"poor",q:"لماذا تساعد الوجبة المدرسية المجانية الأطفال؟",o:["توفر غذاءً يساعد على التركيز ويشجع على الحضور","تقلل عدد الدروس","تغني عن المعلم","لا فائدة منها"],a:0,e:"الطفل الجائع لا يستطيع التعلّم جيداً."},
+ {c:"poor",q:"كيف تساعد أسرة محتاجة دون أن تجرح كرامتها؟",o:["تعلن تبرعك أمام الجميع","تقدّم المساعدة بخصوصية واحترام","تذكّرهم بفضلك دائماً","تصوّرهم وتنشر الصور"],a:1,e:"المساعدة الحقيقية تحفظ الكرامة قبل أن تسد الحاجة."},
+
+ {c:"ref",q:"متى يوافق اليوم العالمي للاجئين؟",o:["20 يونيو","3 ديسمبر","26 يونيو","1 يونيو"],a:0,e:"تحييه الأمم المتحدة في 20 يونيو تكريماً لصمود اللاجئين."},
+ {c:"ref",q:"من هو اللاجئ؟",o:["سائح في بلد آخر","شخص اضطر لمغادرة بلده خوفاً من الحرب أو الاضطهاد","شخص سافر للعمل فقط","طالب يدرس في الخارج"],a:1,e:"اللاجئ لم يختر الرحيل، بل أُجبر عليه ليحمي حياته."},
+ {c:"ref",q:"ما المنظمة الأممية المسؤولة عن حماية اللاجئين؟",o:["المفوضية السامية للأمم المتحدة لشؤون اللاجئين","منظمة الصحة العالمية","الاتحاد الدولي لكرة القدم","اليونسكو"],a:0,e:"تُعرف اختصاراً بـ UNHCR، وتعمل على حماية اللاجئين ومساعدتهم حول العالم."},
+ {c:"ref",q:"ما أكثر ما يحتاجه طفل لاجئ في مدرسته الجديدة؟",o:["أن يُترك وحده","الترحيب به ومساعدته على الاندماج وتعلّم اللغة","السخرية من لهجته","نقله إلى صف أصغر"],a:1,e:"الترحيب يعيد له شيئاً من الأمان الذي فقده."},
+ {c:"ref",q:"ماذا يعني مبدأ \"عدم الإعادة القسرية\"؟",o:["إعادة اللاجئ فوراً إلى بلده","عدم إعادة اللاجئ إلى بلد تكون حياته فيه في خطر","منع اللاجئين من السفر","إغلاق الحدود"],a:1,e:"هو من أهم مبادئ القانون الدولي لحماية اللاجئين."}
+];
+const Z={
+  tl:{x:100,y:82,p:200,k:[-92,-58,-62],n:"الزاوية العليا اليسرى"},
+  tr:{x:300,y:82,p:200,k:[92,-58,62],n:"الزاوية العليا اليمنى"},
+  c:{x:200,y:125,p:50,k:[0,-24,0],n:"المنتصف"},
+  bl:{x:100,y:170,p:100,k:[-92,10,-88],n:"الزاوية السفلى اليسرى"},
+  br:{x:300,y:170,p:100,k:[92,10,88],n:"الزاوية السفلى اليمنى"}
+};
+const SHOTS=10, NS="http://www.w3.org/2000/svg";
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const $=id=>document.getElementById(id);
+let S;
+
+// crowd
+(()=>{const g=$("crowd");const cols=["#2b4a6b","#35577c","#ffd23f","#13b5a8","#ff6b3d","#1e3a57"];
+ for(let r=0;r<4;r++)for(let i=0;i<50;i++){const c=document.createElementNS(NS,"circle");
+  c.setAttribute("cx",i*8+(r%2?4:0)+2);c.setAttribute("cy",6+r*7);c.setAttribute("r",2.6);
+  c.setAttribute("fill",cols[(i*7+r*3)%cols.length]);c.setAttribute("opacity",.55+((i*13+r)%5)/12);g.appendChild(c);}})();
+
+// zones
+for(const [id,z] of Object.entries(Z)){
+  const g=document.createElementNS(NS,"g");g.setAttribute("class","zone");g.dataset.z=id;
+  g.setAttribute("tabindex","0");g.setAttribute("role","button");g.setAttribute("aria-label",`سدّد على ${z.n}، ${z.p} نقطة`);
+  g.innerHTML=`<rect class="box" x="${z.x-20}" y="${z.y-20}" width="40" height="40" rx="6"/>
+   <text x="${z.x}" y="${z.y+10}" text-anchor="middle" font-size="28">؟</text>
+   <text x="${z.x}" y="${z.y+32}" text-anchor="middle" font-size="9">${z.p}</text>`;
+  g.addEventListener("click",()=>shoot(id));
+  g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();shoot(id);}});
+  $("zones").appendChild(g);
+}
+
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];}return a;}
+function renderHud(){
+  $("score").textContent=S.score;$("correct").textContent=S.correct;$("shooter").textContent=S.name;
+  $("shots").innerHTML=Array.from({length:SHOTS},(_,i)=>`<i class="${S.log[i]||(i===S.log.length?"cur":"")}"></i>`).join("");
+}
+function lock(on){document.querySelectorAll(".zone").forEach(z=>z.classList.toggle("lock",on));}
+function resetScene(){
+  $("ball").setAttribute("transform","translate(200 288)");
+  $("keeper").setAttribute("transform","translate(200 158)");
+  $("striker").setAttribute("transform","translate(172 252)");
+}
+function anim(ms,fn){return new Promise(res=>{if(reduce)ms=Math.min(ms,120);const t0=performance.now();
+  (function f(t){const p=Math.min(1,(t-t0)/ms);fn(p);p<1?requestAnimationFrame(f):res();})(t0);});}
+const ease=p=>1-Math.pow(1-p,3);
+
+async function shoot(id){
+  if(S.busy||S.log.length>=SHOTS)return;S.busy=true;lock(true);
+  const z=Z[id];
+  const ids=Object.keys(Z);
+  const kz=Math.random()<0.25?id:shuffle(ids.filter(k=>k!==id))[0];
+  const k=Z[kz].k;
+  // run-up
+  await anim(380,p=>$("striker").setAttribute("transform",`translate(${172+16*p} ${252+ -8*p})`));
+  // ball + keeper
+  const saved=kz===id;
+  await anim(620,p=>{
+    const e=ease(p);
+    let tx=z.x,ty=z.y;
+    if(saved){tx=200+k[0]*0.95;ty=158+k[1]*0.95;}
+    const x=200+(tx-200)*e, y=288+(ty-288)*e - Math.sin(Math.PI*e)*28, s=1-0.45*e;
+    $("ball").setAttribute("transform",`translate(${x} ${y}) scale(${s})`);
+    const ke=ease(Math.min(1,p*1.25));
+    $("keeper").setAttribute("transform",`translate(${200+k[0]*ke} ${158+k[1]*ke}) rotate(${k[2]*ke})`);
+  });
+  if(saved){
+    await anim(350,p=>{const b=1-p;$("ball").setAttribute("transform",`translate(${200+k[0]*.95-(k[0]*.6)*p} ${158+k[1]*.95+70*p}) scale(.6)`);});
+    S.log.push("miss");renderHud();
+    toast("تصدّى الحارس!","save");
+    await wait(1300);toastOff();resetScene();next();
+  }else{
+    S.log.push("goal");renderHud();
+    toast("هدف!","goal");
+    await wait(1000);toastOff();
+    ask(z);
+  }
+}
+const wait=ms=>new Promise(r=>setTimeout(r,reduce?Math.min(ms,500):ms));
+function toast(t,c){const el=$("toast");el.className="toast "+c;el.firstElementChild.textContent=t;requestAnimationFrame(()=>el.classList.add("show"));}
+function toastOff(){$("toast").classList.remove("show");}
+
+function ask(z){
+  const q=S.qs[S.qi++%S.qs.length];
+  const card=$("card");
+  card.innerHTML=`<span class="chip">${CATS[q.c]}</span>
+   <p>سؤال بقيمة <b style="color:var(--flood)">${z.p}</b> نقطة</p>
+   <h3>${q.q}</h3>
+   <div class="opts">${q.o.map((t,i)=>`<button class="opt" data-i="${i}">${t}</button>`).join("")}</div>
+   <div id="after" hidden></div>`;
+  show(true);
+  card.querySelectorAll(".opt").forEach(b=>b.addEventListener("click",()=>{
+    const i=+b.dataset.i, ok=i===q.a;
+    card.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(+x.dataset.i===q.a)x.classList.add("right");});
+    if(!ok)b.classList.add("wrong");
+    if(ok){S.score+=z.p;S.correct++;}
+    renderHud();
+    const a=$("after");a.hidden=false;
+    a.innerHTML=`<div style="display:flex;flex-direction:column;gap:12px">
+      <div class="verdict ${ok?"ok":"no"}">${ok?`إجابة صحيحة! +${z.p} نقطة`:"إجابة خاطئة، لم تُحتسب النقاط"}</div>
+      <div class="explain">${q.e}</div>
+      <button class="btn" id="go">${S.log.length>=SHOTS?"عرض النتيجة":"التسديدة التالية"}</button></div>`;
+    $("go").addEventListener("click",()=>{show(false);resetScene();next();});
+    $("go").focus();
+  }));
+  card.querySelector(".opt").focus();
+}
+function show(on){$("overlay").hidden=!on;}
+function next(){
+  S.busy=false;
+  if(S.log.length>=SHOTS){end();return;}
+  lock(false);
+  $("hint").textContent=`التسديدة ${S.log.length+1} من ${SHOTS}: اختر المربع`;
+}
+function end(){
+  const max=SHOTS*200;
+  const goals=S.log.filter(x=>x==="goal").length;
+  const msg=S.score>=1000?"أداء أسطوري! أنت نجم في الملعب وفي الوعي.":S.score>=600?"أداء رائع! معلوماتك تصنع فرقاً.":"بداية جيدة. كل سؤال تتعلمه يجعلك أقرب لمساعدة طفل يحتاجك.";
+  $("card").innerHTML=`<h2>انتهت المباراة</h2>
+   <div class="big">${S.score}</div><p>نقطة من أصل ${max}</p>
+   <p>الأهداف: <b style="color:var(--chalk)">${goals}</b> من ${SHOTS} · الإجابات الصحيحة: <b style="color:var(--chalk)">${S.correct}</b></p>
+   <p style="color:var(--chalk)">${msg}</p>
+   <button class="btn" id="again">العب مجدداً</button>`;
+  show(true);$("again").addEventListener("click",start);$("again").focus();
+}
+function start(){
+  $("card").innerHTML=`<h2>ضربة الجزاء الذكية</h2>
+   <p>سدّد ضربات الجزاء، وكل هدف يفتح لك سؤالاً عن أطفال يحتاجون من يراهم.</p>
+   <ul class="rules">
+    <li>لديك ${SHOTS} تسديدات.</li>
+    <li>اختر أحد المربعات الخمسة في المرمى.</li>
+    <li>إذا سجّلت، أجب عن السؤال لتكسب النقاط.</li>
+    <li>إذا تصدّى الحارس، تضيع التسديدة.</li>
+   </ul>
+   <div style="display:flex;flex-direction:column;gap:6px"><label for="pname">اسم اللاعب</label>
+   <input type="text" id="pname" maxlength="20" placeholder="اكتب اسمك" value="${S?S.name:""}"></div>
+   <button class="btn" id="kick">ابدأ المباراة</button>`;
+  show(true);
+  $("kick").addEventListener("click",()=>{
+    const n=($("pname").value||"").trim()||"النجم";
+    S={name:n,score:0,correct:0,log:[],qs:shuffle(QS),qi:0,busy:false};
+    renderHud();resetScene();show(false);next();
+  });
+  $("pname").addEventListener("keydown",e=>{if(e.key==="Enter")$("kick").click();});
+}
+S={name:"النجم",score:0,correct:0,log:[],qs:shuffle(QS),qi:0,busy:true};
+renderHud();lock(true);start();
+</script>
+
+</body></html>

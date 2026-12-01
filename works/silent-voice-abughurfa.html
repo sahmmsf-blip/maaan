@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>صوتٌ لا يُسمَع</title>
+<style>
+:root{--bg:#f4efe6;--card:#ffffff;--ink:#22303a;--mut:#66727b;--pri:#0f766e;--acc:#d97706;--bad:#b42318;--line:#e2dccf;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121a1f;--card:#1b262d;--ink:#eef2f4;--mut:#9aa8b1;--pri:#2dd4bf;--acc:#fbbf24;--bad:#f87171;--line:#2d3b44;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121a1f;--card:#1b262d;--ink:#eef2f4;--mut:#9aa8b1;--pri:#2dd4bf;--acc:#fbbf24;--bad:#f87171;--line:#2d3b44;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;line-height:1.8;display:flex;justify-content:center}
+#app{width:100%;max-width:520px;padding:18px 16px 28px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 18px;margin-bottom:14px;box-shadow:0 6px 22px rgba(0,0,0,.07);text-align:center}
+h1{font-size:28px;margin:6px 0}h2{font-size:21px;margin:6px 0}
+p{margin:8px 0}.mut{color:var(--mut);font-size:14px}
+.big{font-size:60px;line-height:1.2}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:13px 18px;background:var(--pri);color:#fff;font-weight:700;width:100%;margin-top:10px}
+:root:not([data-theme="light"]) button.p{color:#06231f}
+button.s{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.grid button{margin:0;background:var(--bg);color:var(--ink);border:2px solid var(--line)}
+.grid button:active{border-color:var(--pri)}
+input{font:inherit;width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin-top:8px;text-align:center}
+.tag{display:inline-block;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:2px 14px;margin:3px;font-weight:700}
+.quiet{border-color:var(--acc);color:var(--acc)}
+#tm{font-size:54px;font-weight:800;color:var(--acc);font-variant-numeric:tabular-nums}
+.good{color:var(--pri)}.bad{color:var(--bad)}
+.story{background:var(--bg);border-radius:14px;padding:10px 14px;margin-top:10px;text-align:right;font-size:15px}
+.row{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px dashed var(--line);text-align:right}
+footer{text-align:center;color:var(--mut);font-size:13px;margin-top:10px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const CATS=[
+{n:'ذوو الإعاقة',i:'♿',s:'أنت شخصٌ من ذوي الإعاقة. قدراتك كثيرة، لكن المباني والقرارات والنظرات كثيراً ما تُغلق في وجهك.',m:'الإعاقة ليست في الإنسان بل في بيئةٍ لا تتسع له. حين نصمم مدارس وطرقاً ووظائف للجميع، يصبح الجميع أقوى.'},
+{n:'موهوبٌ غير مدعوم',i:'🌟',s:'أنت موهوبٌ يحمل فكرةً أو موهبةً نادرة، لكن لا أحد يملك الوقت أو الإمكانات لدعمك.',m:'كم من موهبةٍ انطفأت لأن أحداً لم يؤمن بها. دعمُ موهوبٍ واحد قد يغيّر حياة مجتمعٍ كامل.'},
+{n:'لاجئ',i:'🏕️',s:'أنت لاجئٌ ترك بيته وذكرياته خلفه، وتحاول أن تبدأ من الصفر في مكانٍ لا يعرفك.',m:'اللاجئ ليس رقماً في تقرير؛ هو طبيبٌ ومعلمٌ وطفلٌ يحلم. كلمة ترحيبٍ واحدة قد تكون أول بيتٍ جديد له.'},
+{n:'أسرة محدودة الدخل',i:'🏠',s:'أنت من أسرةٍ محدودة الدخل، تحسب كل قرشٍ وتحمي كرامة أطفالها بصمت.',m:'الفقر ليس عيباً ولا خياراً. الكرامة تُحفظ حين نمدّ يد العون دون منّةٍ ولا أسئلةٍ جارحة.'},
+{n:'متعافٍ من الإدمان',i:'🌱',s:'أنت متعافٍ من الإدمان، تقاتل كل يومٍ لتبقى على الطريق، وتخشى أن تُعرَّف بماضيك فقط.',m:'التعافي رحلةٌ شجاعة لا تنتهي في يومٍ واحد. الوصمة تعيد الناس إلى الظلام، والاحتضان يبقيهم في النور.'}
+];
+const R={
+mafia:{n:'الصامت',sub:'التهميش والوصمة',i:'🤐',d:'ليلاً: تُقصي لاعباً. نهاراً: ممنوعٌ عليك الكلام، فصوتك لا يُسمع. هدفك أن تبقى حتى لا يبقى سواك ومعك لاعبٌ واحد.'},
+police:{n:'الباحث',sub:'المناصِر',i:'🔎',d:'كل ليلة تفحص هوية لاعبٍ واحد وتعرف إن كان هو «الصامت». ساعد الجماعة على كشفه بحكمة.'},
+doctor:{n:'الداعم',sub:'الممكِّن',i:'🩺',d:'كل ليلة تحمي لاعباً واحداً من الإقصاء، ويمكنك حماية نفسك. ادعم من يحتاج دعمك.'},
+civ:{n:'صاحب القصة',sub:'مدني',i:'🧑',d:'تشارك في النقاش والتصويت وتمثّل فئةً من المجتمع. صوتك هو سلاحك.'}
+};
+const $=document.getElementById('app');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const nm=i=>esc(S.names[i]);
+let S={},T=null,cb=null;
+const foot='<footer>فكرة وتصميم: محمد موسى أبو غرفة</footer>';
+function scr(html){clearInterval(T);$.innerHTML=html+foot;window.scrollTo(0,0)}
+function alive(){return S.alive.map((a,i)=>a?i:-1).filter(i=>i>=0)}
+function roleIdx(r){return S.roles.indexOf(r)}
+
+/* الإعداد */
+function setup(){
+scr(`<div class="card"><div class="big">🗣️</div><h1>صوتٌ لا يُسمَع</h1>
+<p>لعبة استنتاجٍ لأربعة لاعبين على جهازٍ واحد، تُسلّط الضوء على من لا يُسمع صوتهم في مجتمعنا.</p>
+<p class="mut">أدخلوا أسماء اللاعبين الأربعة ثم مرّروا الجهاز بينكم. الراوي آليّ ولا يحتاج لاعباً خامساً.</p>
+${[0,1,2,3].map(i=>`<input id="n${i}" maxlength="14" placeholder="اللاعب ${i+1}">`).join('')}
+<button class="p" onclick="begin()">ابدأ اللعب</button>
+<button class="s" onclick="rules()">كيف نلعب؟</button></div>`)}
+function rules(){
+scr(`<div class="card"><h2>قواعد اللعبة</h2>
+<div class="story">🌙 <b>الليل:</b> يمرّر الجميع الجهاز بالدور سراً. الصامت يُقصي لاعباً، الداعم يحمي لاعباً، والباحث يفحص لاعباً. صاحب القصة يختار «من يثق به» للتمويه فقط.</div>
+<div class="story">☀️ <b>النهار:</b> نقاشٌ بمؤقّت. الصامت ممنوعٌ من الكلام دائماً، ويضيف النظام <b>«تحدي الصمت العشوائي»</b> بإسكات لاعبٍ بريءٍ إضافي، فلا يُعرف الصامت بسهولة، ونجرّب معاً معنى ألا يُسمع صوتك.</div>
+<div class="story">🗳️ <b>التصويت:</b> سرّي بتمرير الجهاز. من يحصل على أكثر الأصوات يُقصى، وعند التعادل لا يُقصى أحد.</div>
+<div class="story">🏆 <b>الفوز:</b> المجتمع يفوز بكشف الصامت. الصامت يفوز حين يبقى هو ولاعبٌ واحد فقط.</div>
+<button onclick="setup()">رجوع</button></div>`)}
+function begin(){
+const names=[0,1,2,3].map(i=>(document.getElementById('n'+i).value||'').trim()||('اللاعب '+(i+1)));
+const roles=shuf(['mafia','police','doctor','civ']);
+S={names,roles,alive:[true,true,true,true],cat:CATS[Math.floor(Math.random()*CATS.length)],round:1,night:{},notes:{}};
+reveal(0)}
+
+/* شاشة التمرير */
+function pass(i,label,next){cb=next;
+scr(`<div class="card"><div class="big">📱</div><h2>مرّروا الجهاز إلى</h2><h1 class="good">${nm(i)}</h1><p class="mut">${label}<br>ولا ينظر أحدٌ غيرك إلى الشاشة.</p>
+<button class="p" onclick="cb()">أنا ${nm(i)}، أظهر الشاشة</button></div>`)}
+
+/* كشف الأدوار */
+function reveal(k){
+if(k>3){return night()}
+pass(k,'سيظهر لك دورك السري.',()=>{
+const r=R[S.roles[k]],c=S.cat;
+scr(`<div class="card"><div class="big">${r.i}</div><h2>دورك: ${r.n}</h2><p class="mut">${r.sub}</p><p>${r.d}</p>
+${S.roles[k]==='civ'?`<div class="story"><b>${c.i} فئتك: ${c.n}</b><br>${c.s}</div>`:''}
+<button class="p" onclick="reveal(${k+1})">فهمت، أخفِ الشاشة</button></div>`)})}
+
+/* الليل */
+function night(){S.night={};S.q=alive();nightStep(0)}
+function nightStep(k){
+if(k>=S.q.length)return resolveNight();
+const i=S.q[k],r=S.roles[i];
+pass(i,`🌙 الليلة ${S.round}: حان دورك السري.`,()=>{
+const others=alive().filter(x=>x!==i);
+if(r==='mafia')pick(i,'🤐 من تُقصي هذه الليلة؟','اختر لاعباً ليُقصى من النقاش.',others,x=>{S.night.kill=x;nightStep(k+1)});
+else if(r==='doctor')pick(i,'🩺 من تحمي هذه الليلة؟','يمكنك حماية نفسك أيضاً.',alive(),x=>{S.night.save=x;nightStep(k+1)});
+else if(r==='police')pick(i,'🔎 من تفحص هذه الليلة؟','ستعرف إن كان هو «الصامت».',others,x=>{
+const m=S.roles[x]==='mafia';
+scr(`<div class="card"><div class="big">${m?'🤐':'✅'}</div><h2>${nm(x)}</h2><p class="${m?'bad':'good'}"><b>${m?'هو «الصامت» (التهميش)!':'ليس «الصامت».'}</b></p><p class="mut">احتفظ بالمعلومة في ذاكرتك بحكمة.</p><button class="p" onclick="nightStep(${k+1})">أخفِ الشاشة</button></div>`)});
+else pick(i,'🧑 من تثق به؟','اختيارك هنا للتمويه فقط ولا يؤثر في اللعبة.',others,()=>nightStep(k+1))})}
+function pick(i,title,sub,list,fn){cb=fn;
+scr(`<div class="card"><h2>${title}</h2><p class="mut">${sub}</p><div class="grid">${list.map(x=>`<button onclick="cb(${x})">${nm(x)}</button>`).join('')}</div></div>`)}
+
+function resolveNight(){
+const {kill,save}=S.night;let msg,cls='good',icon='🌅';
+if(kill!==undefined&&kill!==save){S.alive[kill]=false;msg=`أُقصي <b>${nm(kill)}</b> هذه الليلة، وخرج صوته من النقاش.`;cls='bad';icon='💔'}
+else if(kill!==undefined){msg='حاول «الصامت» إقصاء أحدهم لكن <b>الداعم</b> كان هناك، ولم يُقصَ أحد! 🛡️';icon='🛡️'}
+else msg='مرّت الليلة بسلام.';
+scr(`<div class="card"><div class="big">${icon}</div><h2>صباح اليوم ${S.round}</h2><p class="${cls}">${msg}</p><button class="p" onclick="afterNight()">متابعة</button></div>`)}
+function afterNight(){if(!win())day()}
+
+/* الفوز */
+function win(){
+const m=roleIdx('mafia');
+if(!S.alive[m]){end('town');return true}
+if(alive().filter(x=>x!==m).length<=1){end('mafia');return true}
+return false}
+
+/* النهار */
+function day(){
+const m=roleIdx('mafia');
+const extra=shuf(alive().filter(x=>x!==m))[0];
+S.silent=shuf([m,extra]);
+let left=90;
+const draw=()=>{const e=document.getElementById('tm');if(e)e.textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0')};
+scr(`<div class="card"><div class="big">☀️</div><h2>نقاش اليوم ${S.round}</h2>
+<p>الأحياء: ${alive().map(x=>`<span class="tag">${nm(x)}</span>`).join('')}</p>
+<div class="story quiet"><b>🤫 تحدي الصمت العشوائي</b><br>الصامتون في هذه الجولة:<br>${S.silent.map(x=>`<span class="tag quiet">${nm(x)}</span>`).join('')}<br><span class="mut">أحدهما «الصامت» الحقيقي، والآخر بريءٌ أُسكت بالقرعة. أشيروا بالإيماء فقط، وتخيّلوا كم هو صعبٌ ألا يُسمع صوتك!</span></div>
+<p class="mut">تحدّث الباقون: من تشكّون به؟ ولماذا؟</p>
+<div id="tm">01:30</div>
+<button id="go" class="p">▶ ابدأ المؤقّت</button>
+<button class="s" onclick="toVote()">إنهاء النقاش والانتقال للتصويت</button></div>`);
+draw();
+document.getElementById('go').onclick=function(){this.disabled=true;this.textContent='⏳ النقاش جارٍ...';
+T=setInterval(()=>{left--;draw();if(left<=0){clearInterval(T);toVote()}},1000)}}
+function toVote(){clearInterval(T);S.votes={};S.vq=alive();voteStep(0)}
+
+/* التصويت */
+function voteStep(k){
+if(k>=S.vq.length)return tally();
+const i=S.vq[k];
+pass(i,'🗳️ حان وقت تصويتك السرّي.',()=>pick(i,'من تظنّه «الصامت»؟','اختر لاعباً لتصوّت لإقصائه.',alive().filter(x=>x!==i),x=>{S.votes[x]=(S.votes[x]||0)+1;voteStep(k+1)}))}
+function tally(){
+const e=Object.entries(S.votes).sort((a,b)=>b[1]-a[1]);
+const sum=e.map(([x,v])=>`<div class="row"><span>${nm(x)}</span><b>${v} صوت</b></div>`).join('');
+let msg,icon='🤝';
+if(e.length&&(e.length===1||e[0][1]>e[1][1])){
+const x=+e[0][0];S.alive[x]=false;
+const m=S.roles[x]==='mafia';
+msg=`أُقصي <b>${nm(x)}</b>. كان دوره: <b>${R[S.roles[x]].n}</b>${m?' 🤐':''}.`;icon=m?'🎯':'😔'}
+else msg='تعادلت الأصوات فلم يُقصَ أحد.';
+scr(`<div class="card"><div class="big">${icon}</div><h2>نتيجة التصويت</h2>${sum}<p>${msg}</p><button class="p" onclick="afterVote()">متابعة</button></div>`)}
+function afterVote(){if(win())return;S.round++;night()}
+
+/* النهاية */
+function end(w){
+const c=S.cat,town=w==='town';
+scr(`<div class="card"><div class="big">${town?'🏆':'🌑'}</div>
+<h1 class="${town?'good':'bad'}">${town?'فاز المجتمع!':'فاز «الصامت»'}</h1>
+<p>${town?'أنصتّم، فانكشف التهميش وعاد الصوت لأصحابه.':'ضاعت الأصوات في الصمت، وهذا ما يحدث حين لا نُنصت.'}</p>
+<div class="story"><b>${c.i} رسالة اليوم: ${c.n}</b><br>${c.m}</div>
+<div class="story"><b>الأدوار:</b>${S.names.map((n,i)=>`<div class="row"><span>${esc(n)}${S.alive[i]?'':' ✖'}</span><b>${R[S.roles[i]].i} ${R[S.roles[i]].n}${S.roles[i]==='civ'?' ('+c.n+')':''}</b></div>`).join('')}</div>
+<p class="mut">ابدؤوا حواراً حقيقياً: كيف يمكننا دعم هذه الفئة في حياتنا اليوم؟</p>
+<button class="p" onclick="begin2()">العب مجدداً بالأسماء نفسها</button>
+<button class="s" onclick="setup()">القائمة الرئيسية</button></div>`)}
+function begin2(){const names=S.names;
+S={names,roles:shuf(['mafia','police','doctor','civ']),alive:[true,true,true,true],cat:CATS[Math.floor(Math.random()*CATS.length)],round:1,night:{},notes:{}};reveal(0)}
+setup();
+</script>
+</body>
+</html>
