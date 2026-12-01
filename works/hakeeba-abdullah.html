@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>حقيبة لكل طفل</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap">
+<style>
+:root{--ink:#241a5e;--card:rgba(255,255,255,.88);--mut:#5a5886;--c1:#6a3df5;--c2:#ff5a6e;--c3:#ffc233;--c4:#10b59f;--c5:#2f8dff;--acc:var(--c1);--g1:#b7e0ff;--g2:#fff1d1;--g3:#ffd9bd;--hill:#7fd6a5;--hill2:#4fbf8b;box-sizing:border-box;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#f4f2ff;--card:rgba(40,33,84,.9);--mut:#c3bfea;--g1:#1b1546;--g2:#2c1f5e;--g3:#3d2358;--hill:#2a8f77;--hill2:#1f6f5e;color-scheme:dark}}
+*,*::before,*::after{box-sizing:inherit}
+html,body{height:100%;margin:0}
+body{background:linear-gradient(180deg,var(--g1) 0%,var(--g2) 62%,var(--g3) 100%);color:var(--ink);font-family:Cairo,Tahoma,"Segoe UI",Arial,sans-serif;font-size:19px;line-height:1.85;overflow:hidden}
+#app{height:100%;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px);position:relative}
+#hills{position:absolute;inset:auto 0 0 0;width:100%;height:34%;pointer-events:none;z-index:0}
+#bar{height:10px;background:rgba(127,127,160,.2);z-index:2}
+#fill{height:100%;width:0;background:linear-gradient(90deg,var(--c2),var(--c3),var(--c4));border-radius:0 8px 8px 0;transition:width .4s}
+#stage{flex:1;overflow-y:auto;position:relative;z-index:1}
+.pg{display:none;max-width:980px;margin:0 auto;padding:22px 20px 28px}
+.pg.on{display:block;animation:in .4s}
+@keyframes in{from{opacity:0;transform:translateX(-26px)}to{opacity:1;transform:none}}
+@keyframes bob{50%{transform:translateY(-8px)}}
+@media (prefers-reduced-motion:reduce){.pg.on,.bob{animation:none!important}}
+.bob{animation:bob 3.2s ease-in-out infinite;transform-origin:center}
+h1{font-size:clamp(46px,12vw,92px);line-height:1.15;margin:4px 0;font-weight:900;color:var(--c1);text-align:center}
+h2{font-size:clamp(30px,7vw,48px);line-height:1.3;margin:0 0 4px;font-weight:900}
+.sub{color:var(--mut);margin:0 0 16px;font-size:clamp(18px,3.8vw,23px)}
+.tag{display:inline-block;background:var(--acc);color:#fff;border-radius:99px;padding:0 16px;font-weight:800;font-size:16px;margin-bottom:6px}
+.scene{display:block;width:100%;max-width:520px;margin:0 auto}
+.lede{text-align:center;font-size:clamp(20px,4.4vw,28px);font-weight:600;max-width:640px;margin:0 auto 10px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:14px}
+.card{background:var(--card);border-radius:26px;padding:20px;border-top:10px solid var(--acc);box-shadow:0 10px 24px rgba(36,26,94,.12)}
+.card .ic{width:68px;height:68px;border-radius:22px;background:var(--acc);display:grid;place-items:center;font-size:36px;margin-bottom:8px;box-shadow:0 6px 0 rgba(0,0,0,.12)}
+.card h3{margin:0 0 4px;font-size:24px;font-weight:800}
+.card p{margin:0;color:var(--mut);font-size:18px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.tile{border:0;border-radius:24px;padding:14px 8px;color:#fff;font:inherit;font-weight:800;font-size:18px;cursor:pointer;display:flex;flex-direction:column;align-items:center;transition:transform .15s;box-shadow:0 6px 0 rgba(0,0,0,.18)}
+.tile:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.tile i{font-style:normal;font-size:40px;line-height:1.3}
+.tile[aria-pressed=true]{outline:5px solid var(--ink);outline-offset:2px}
+#detail{margin-top:18px;background:var(--card);border-radius:24px;padding:18px 20px;border-inline-start:12px solid var(--acc);min-height:130px;font-size:clamp(19px,3.8vw,24px)}
+#detail b{display:block;color:var(--acc);font-size:1.15em}
+table{width:100%;border-collapse:separate;border-spacing:0 10px}
+th{color:var(--mut);text-align:right;padding:0 14px;font-size:17px}
+td{background:var(--card);padding:14px;font-size:clamp(18px,3.8vw,25px)}
+td:first-child{border-radius:0 18px 18px 0;color:var(--c2);text-decoration:line-through;text-decoration-thickness:3px}
+td:last-child{border-radius:18px 0 0 18px;font-weight:800;color:var(--c4)}
+.q{background:var(--card);border-radius:28px;padding:20px;box-shadow:0 10px 24px rgba(36,26,94,.12)}
+.q .ty{display:inline-block;background:var(--c5);color:#fff;border-radius:99px;padding:0 14px;font-weight:800;font-size:16px}
+.q .cnt{float:left;color:var(--mut);font-weight:800}
+.q p.s{font-size:clamp(22px,5vw,32px);font-weight:800;margin:10px 0 14px;line-height:1.6}
+.opts{display:grid;gap:10px}
+.op{font:inherit;font-weight:800;font-size:clamp(18px,3.8vw,24px);text-align:right;border:3px solid transparent;border-radius:18px;padding:12px 16px;color:#fff;cursor:pointer;box-shadow:0 5px 0 rgba(0,0,0,.18)}
+.op:nth-child(1){background:var(--c1)}.op:nth-child(2){background:var(--c5)}.op:nth-child(3){background:var(--c2)}.op:nth-child(4){background:#e08a00}
+.op.ok{background:var(--c4)!important;border-color:var(--ink)}
+.op.no{opacity:.45}
+.op:disabled{cursor:default}
+#why{min-height:3.6em;margin-top:12px;font-size:20px;font-weight:600}
+.go{font:inherit;font-weight:800;background:var(--c3);color:#241a5e;border:0;border-radius:18px;padding:12px 24px;cursor:pointer;font-size:21px;box-shadow:0 5px 0 rgba(0,0,0,.18)}
+form{display:grid;gap:10px;max-width:540px}
+input[type=text],input[type=tel],select,textarea{width:100%;font:inherit;padding:12px;border-radius:14px;border:2px solid rgba(127,127,160,.4);background:var(--card);color:var(--ink)}
+#nav{display:flex;align-items:center;gap:10px;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:var(--card);box-shadow:0 -4px 18px rgba(36,26,94,.15);z-index:3}
+#nav button{font:inherit;font-weight:800;font-size:19px;border:0;border-radius:99px;padding:10px 24px;cursor:pointer;background:var(--c1);color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.2)}
+#nav button:disabled{opacity:.3;box-shadow:none;cursor:default}
+#dots{flex:1;display:flex;justify-content:center;gap:8px}
+#dots b{width:12px;height:12px;border-radius:50%;background:rgba(127,127,160,.4)}
+#dots b.on{background:var(--c2);transform:scale(1.5)}
+:focus-visible{outline:4px solid var(--c3);outline-offset:2px}
+</style>
+</head>
+<body>
+<div id="app">
+<svg id="hills" viewBox="0 0 800 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 90 Q150 20 320 80 T640 60 T800 80 V200 H0Z" fill="var(--hill)"/><path d="M0 140 Q200 80 400 130 T800 110 V200 H0Z" fill="var(--hill2)"/></svg>
+<div id="bar"><div id="fill"></div></div>
+<main id="stage">
+
+<section class="pg" id="home" style="--acc:var(--c1)">
+<svg class="scene bob" viewBox="0 0 400 250" role="img" aria-label="حقيبة مدرسية فيها كتاب وقلم وتفاحة">
+<circle cx="335" cy="48" r="30" fill="#ffc233"/><g stroke="#ffc233" stroke-width="6" stroke-linecap="round"><path d="M335 2v10M335 84v10M289 48h10M371 48h10M302 15l7 7M361 74l7 7M368 15l-7 7M309 74l-7 7"/></g>
+<ellipse cx="70" cy="55" rx="42" ry="16" fill="#fff"/><ellipse cx="95" cy="46" rx="28" ry="14" fill="#fff"/><ellipse cx="250" cy="30" rx="34" ry="12" fill="#fff" opacity=".9"/>
+<rect x="95" y="105" width="22" height="70" rx="8" fill="#ffc233" transform="rotate(-14 106 140)"/><path d="M89 108l11-16 11 16z" fill="#ff8f6b" transform="rotate(-14 100 100)"/>
+<rect x="152" y="96" width="96" height="30" rx="5" fill="#2f8dff"/><rect x="152" y="104" width="96" height="6" fill="#fff" opacity=".6"/>
+<circle cx="288" cy="116" r="22" fill="#ff5a6e"/><path d="M288 94q2-14 14-16" stroke="#10b59f" stroke-width="5" fill="none" stroke-linecap="round"/>
+<path d="M150 118q0-48 50-48t50 48" fill="none" stroke="#4a2fc0" stroke-width="12" stroke-linecap="round"/>
+<rect x="120" y="118" width="160" height="112" rx="34" fill="#6a3df5"/>
+<rect x="136" y="176" width="128" height="48" rx="18" fill="#8f6bff"/><rect x="176" y="190" width="48" height="10" rx="5" fill="#ffc233"/>
+<rect x="120" y="150" width="160" height="8" fill="#4a2fc0" opacity=".5"/>
+<circle cx="160" cy="138" r="5" fill="#fff"/><circle cx="240" cy="138" r="5" fill="#fff"/>
+</svg>
+<h1>حقيبة لكل طفل</h1>
+<p class="lede" style="font-size:18px;color:var(--c1);font-weight:800">من عمل الطالب عبد الله عامر الصوالحي · الثامن أ</p>
+<p class="lede">مبادرة مدرسية تقول: الفقر لا يجب أن يكون سببًا في أن يترك طفل مقعده. اليوم سنفهم معًا ما الذي يواجهه أطفال الأسر محدودة الدخل، وكيف نكون لهم سندًا.</p>
+</section>
+
+<section class="pg" id="why1" style="--acc:var(--c2)">
+<span class="tag">الشرح</span>
+<h2>ليش هذا الموضوع يخصنا؟</h2>
+<p class="sub">ثلاث أفكار نبدأ منها.</p>
+<div class="cards">
+<div class="card" style="--acc:var(--c1)"><div class="ic">📚</div><h3>التعليم حق للجميع</h3><p>ليس مكافأة لمن يملك أكثر. كل طفل له مقعد في الصف.</p></div>
+<div class="card" style="--acc:var(--c2)"><div class="ic">🚧</div><h3>الفقر يصنع عوائق</h3><p>الطفل لا ينقصه الذكاء ولا الاجتهاد. تنقصه أشياء بسيطة: كتاب، وجبة، أجرة، كلمة طيبة.</p></div>
+<div class="card" style="--acc:var(--c4)"><div class="ic">🤝</div><h3>نقدر نفرق</h3><p>صفّنا ومدرستنا قادران على إزالة كثير من هذه العوائق بهدوء وكرامة.</p></div>
+</div>
+</section>
+
+<section class="pg" id="challenges">
+<span class="tag" style="--acc:var(--c5)">الشرح</span>
+<h2>عشرة تحديات يواجهها هؤلاء الأطفال</h2>
+<p class="sub">اضغطوا على أي تحدٍّ لنعرف ما الذي يمرّ به الطفل وكيف نساعد.</p>
+<div class="tiles" id="tiles"></div>
+<div id="detail" aria-live="polite">👆 اختاروا تحديًا من الأعلى.</div>
+</section>
+
+<section class="pg" id="help" style="--acc:var(--c4)">
+<span class="tag">الشرح</span>
+<h2>كيف نساعد بكرامة؟</h2>
+<p class="sub">القاعدة الذهبية: الدعم يكون بسرية، ولا يُشعر الطفل أنه أقل من غيره.</p>
+<div class="cards">
+<div class="card" style="--acc:var(--c1)"><div class="ic">🎁</div><h3>حقيبة الخير</h3><p>صندوق قرطاسية وملابس يأخذ منه من يحتاج دون أن يراه أحد.</p></div>
+<div class="card" style="--acc:var(--c3)"><div class="ic">📖</div><h3>مكتبة التبادل</h3><p>كتب وقصص يتبادلها الطلبة مجانًا.</p></div>
+<div class="card" style="--acc:var(--c2)"><div class="ic">🧱</div><h3>جدار الأصوات</h3><p>لوحات تعرّف بكل تحدٍّ بكلمات الأطفال أنفسهم.</p></div>
+<div class="card" style="--acc:var(--c5)"><div class="ic">🎙</div><h3>الإذاعة والبودكاست</h3><p>رسائل تبدأ بـ«أريدكم أن تعرفوا…» تغيّر نظرتنا.</p></div>
+</div>
+</section>
+
+<section class="pg" id="words" style="--acc:var(--c3)">
+<span class="tag" style="--acc:var(--c2)">الشرح</span>
+<h2>كلمات تصنع الفرق</h2>
+<p class="sub">الكلمة قد تجرح وقد ترفع. نختار كلمات الاحترام.</p>
+<table><tr><th>بدل أن نقول</th><th>نقول</th></tr>
+<tr><td>الفقير، المسكين</td><td>طفل من أسرة محدودة الدخل</td></tr>
+<tr><td>صدقة، إحسان</td><td>دعم وحق في التعليم</td></tr>
+<tr><td>غير مهتم بدراسته</td><td>لم تتوفر له أدوات النجاح بعد</td></tr>
+<tr><td>ساعدوه لأنه محتاج</td><td>شاركوه وافتحوا له المجال</td></tr></table>
+</section>
+
+<section class="pg" id="quiz" style="--acc:var(--c5)">
+<h2>🎯 تحدّي الفهم</h2>
+<p class="sub">أسئلة متنوعة. فكّروا معًا ثم اختاروا.</p>
+<div class="q"><span class="cnt" id="qc"></span><span class="ty" id="qt"></span>
+<p class="s" id="qs"></p><div class="opts" id="qo"></div>
+<div id="why" aria-live="polite"></div><button class="go" id="qn" hidden>التالي</button></div>
+</section>
+
+
+
+</main>
+<div id="nav"><button id="nx">التالي ◀</button><div id="dots"></div><button id="pv">▶ السابق</button></div>
+</div>
+<script>
+var pgs=[].slice.call(document.querySelectorAll(".pg")),cur=0,dots=document.getElementById("dots"),stage=document.getElementById("stage");
+pgs.forEach(function(){dots.appendChild(document.createElement("b"))});
+function show(i,h){cur=Math.max(0,Math.min(pgs.length-1,i));
+pgs.forEach(function(p,k){p.classList.toggle("on",k===cur);dots.children[k].classList.toggle("on",k===cur)});
+document.getElementById("fill").style.width=((cur+1)/pgs.length*100)+"%";
+document.getElementById("pv").disabled=cur===0;document.getElementById("nx").disabled=cur===pgs.length-1;
+stage.scrollTop=0;if(h!==false){try{history.replaceState(null,"","#"+pgs[cur].id)}catch(e){}}}
+document.getElementById("nx").onclick=function(){show(cur+1)};
+document.getElementById("pv").onclick=function(){show(cur-1)};
+var inp=function(){return /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)};
+document.addEventListener("keydown",function(e){if(inp())return;if(e.key==="ArrowLeft")show(cur+1);if(e.key==="ArrowRight")show(cur-1)});
+var sx=null;stage.addEventListener("touchstart",function(e){sx=e.touches[0].clientX},{passive:true});
+stage.addEventListener("touchend",function(e){if(sx===null)return;var d=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(d)>90&&!inp())show(d<0?cur+1:cur-1)});
+var st=pgs.map(function(p){return p.id}).indexOf(location.hash.slice(1));show(st<0?0:st,false);
+var C=[["📚","نقص الكتب والقرطاسية","يبدأ العام وهم بلا كتب أو دفاتر كاملة.","مكتبة تبادل وحملة جمع قرطاسية بسرية."],
+["🍞","الجوع","يصعب التركيز حين تكون المعدة فارغة.","ركن وجبة مشتركة وتبرعات غذائية دون إحراج."],
+["👕","الزي والمظهر","يخجل الطفل من ملابس قديمة أو غير مكتملة.","خزانة زي مدرسي مُعاد تدويره لكل من يحتاج."],
+["🚌","المواصلات","بُعد المدرسة وعدم توفر الأجرة يسببان الغياب.","رحلات مشتركة وصندوق دعم للمواصلات."],
+["🏠","مكان الدراسة","بيت مزدحم وإضاءة ضعيفة لا تساعد على المذاكرة.","غرفة أو مكتبة مفتوحة بعد الدوام لمذاكرة جماعية."],
+["💻","الإنترنت والأجهزة","لا جهاز ولا اتصال لإنجاز الواجبات.","إعارة أجهزة وساعات إنترنت في المدرسة."],
+["🧰","عمل الأطفال","يعمل بعضهم لمساعدة أسرهم فيتعبون ويتغيبون.","التواصل مع الأسرة والتعريف ببرامج الدعم."],
+["💬","التنمر والإحراج","سخرية من الفقر أو الملبس تدفعه للعزلة.","ثقافة احترام في الصف وسياسة ضد التنمر."],
+["🩺","الرعاية الصحية","تأخر فحص النظر أو السمع يؤثر على التعلم.","حملات فحص مجانية مع المراكز الصحية."],
+["🧠","الضغط النفسي","القلق على حال الأسرة يشتت الطفل.","مرشد يستمع له وزملاء يشاركونه دون أسئلة محرجة."]];
+var cols=["--c1","--c2","--c4","--c5","--c1","--c2","--c4","--c5","--c1","--c2"],T=document.getElementById("tiles"),D=document.getElementById("detail");
+C.forEach(function(c,i){var b=document.createElement("button");b.className="tile";b.style.background="var("+cols[i]+")";b.setAttribute("aria-pressed","false");
+b.innerHTML="<i>"+c[0]+"</i>"+c[1];b.onclick=function(){T.querySelectorAll(".tile").forEach(function(x){x.setAttribute("aria-pressed","false")});b.setAttribute("aria-pressed","true");
+D.style.setProperty("--acc","var("+cols[i]+")");D.innerHTML="<b>"+c[1]+"</b>ما الذي يواجهونه؟ "+c[2]+"<br>كيف نكون سندًا؟ "+c[3]};T.appendChild(b)});
+var Q=[["صح أم خطأ","الطفل من أسرة فقيرة لا يجتهد في دراسته.",["صح","خطأ"],1,"خطأ. المشكلة غالبًا في نقص الأدوات والدعم لا في الاجتهاد."],
+["اختر الإجابة","أي تصرف يحفظ كرامة طفل يحتاج قرطاسية؟",["ننادي باسمه أمام الصف ونعطيه","نضع القرطاسية في ركن سري يأخذ منه من يحتاج","نسأله لماذا لم يشترِ","نصوّره مع الهدية"],1,"الركن السري يعطي الدعم دون أن يُحرج أحدًا."],
+["موقف","زميلك يتأخر كل صباح ويبدو جائعًا. ماذا تفعل؟",["أضحك عليه","أتجاهله","أشاركه سندويشتي بهدوء وأخبر المرشد","أقول للصف كله"],2,"المشاركة الهادئة تساعده وتحفظ كرامته."],
+["اختر العبارة الأحترم","أي عبارة هي الأحترم؟",["«ذاك المسكين»","«الفقير»","«الشحّاذ»","«زميلنا من أسرة محدودة الدخل»"],3,"نصف الظرف لا الشخص، وننادي بالاسم."],
+["صح أم خطأ","الدعم بسرية أفضل من الإعلان عنه أمام الجميع.",["صح","خطأ"],0,"صح. الإعلان يجرح، والسرية تحفظ الكرامة."],
+["اختر الإجابة","من المسؤول عن دعم هؤلاء الأطفال؟",["الأسرة وحدها","المدرسة فقط","كلنا: مدرسة وأسرة ومجتمع","لا أحد"],2,"الدعم مسؤولية مشتركة."],
+["موقف","سمعت زميلًا يسخر من ملابس طفل. أفضل رد؟",["أضحك معه","أصمت","أوقفه بلطف وأقف بجانب زميلي","أنشرها في المجموعة"],2,"الوقوف بجانب الزميل يوقف التنمر ويشجع الآخرين."]];
+var qi=0,sc=0,qo=document.getElementById("qo"),why=document.getElementById("why"),qn=document.getElementById("qn"),qs=document.getElementById("qs");
+function ld(){var q=Q[qi];document.getElementById("qt").textContent=q[0];document.getElementById("qc").textContent=(qi+1)+" / "+Q.length;qs.textContent=q[1];why.textContent="";qn.hidden=true;qo.innerHTML="";
+q[2].forEach(function(t,i){var b=document.createElement("button");b.className="op";b.textContent=t;b.onclick=function(){var ok=i===q[3];if(ok)sc++;
+[].forEach.call(qo.children,function(x,k){x.disabled=true;if(k===q[3])x.classList.add("ok");else x.classList.add("no")});
+why.textContent=(ok?"🎉 أحسنتم! ":"🤔 ليس تمامًا. ")+q[4];qn.hidden=false;qn.textContent=qi<Q.length-1?"التالي":"عرض النتيجة"};qo.appendChild(b)})}
+function nextQ(){if(qi<Q.length-1){qi++;ld()}else{document.getElementById("qt").textContent="النتيجة";qs.textContent="🏆 "+sc+" من "+Q.length;qo.innerHTML="";
+why.textContent=sc>=6?"ممتاز! أنتم سفراء الدمج.":sc>=4?"جيد جدًا، راجعوا الأسئلة الصعبة وأعيدوا.":"لا بأس، الفهم يبدأ من هنا. أعيدوا المحاولة.";
+qn.textContent="أعيدوا التحدّي";qn.hidden=false;qn.onclick=function(){qi=0;sc=0;ld();qn.onclick=nextQ}}}
+qn.onclick=nextQ;ld();
+</script>
+</body>
+</html>
