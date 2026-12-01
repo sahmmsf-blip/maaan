@@ -234,6 +234,22 @@ textarea{min-height:96px;resize:vertical}
 .tcard small{opacity:.85;font-size:13px}.tcard b{font-family:'Cairo',Tahoma,sans-serif;font-size:24px;line-height:1.2}
 .tcard .tt{font-size:14px;opacity:.95}.tcard ul{padding-inline-start:18px;font-size:13px;opacity:.95}
 .tcard.on{outline:4px solid var(--peach);outline-offset:2px}
+.works-layout>*{min-width:0}
+.wcats{position:sticky;top:var(--tbh,64px);z-index:30;margin:0 -6px 14px;padding:10px 6px;background:rgba(241,234,220,.93);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .2s,box-shadow .2s}
+.wcats.stuck{border-color:#E8DFCF;box-shadow:0 8px 18px -14px rgba(20,33,61,.45)}
+.wcats-in{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;padding:2px}.wcats-in::-webkit-scrollbar{display:none}
+.wcat{flex:none;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;gap:5px;width:78px;padding:6px 2px 7px;border:0;border-radius:16px;background:transparent;font:inherit;cursor:pointer;color:var(--navy);transition:background .2s,transform .15s}
+@media(hover:hover){.wcat:hover{background:#E6DCC8}}.wcat:active{transform:scale(.96)}
+.wcat .ic{position:relative;width:50px;height:50px;border-radius:50%;padding:2px;background:#E3DACA;transition:background .2s}
+.wcat .ic img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;border:2px solid #fff;box-sizing:border-box}
+.wcat .ic .all{width:100%;height:100%;border-radius:50%;border:2px solid #fff;box-sizing:border-box;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:20px}
+.wcat .ct{position:absolute;bottom:-3px;left:-5px;min-width:20px;height:20px;padding:0 5px;box-sizing:border-box;border-radius:10px;background:#fff;color:var(--navy);font-size:11.5px;font-weight:800;line-height:20px;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.18)}
+.wcat .lb{font-size:12px;font-weight:700;line-height:1.25;text-align:center;max-width:74px}
+.wcat.on .ic{background:linear-gradient(135deg,var(--orange),#7B3FD0 55%,#2E8B7A)}.wcat.on .lb{color:var(--orange)}.wcat.on .ct{background:var(--orange);color:#fff}
+.wcat.off{opacity:.38}
+.wcat:focus-visible{outline:3px solid var(--orange);outline-offset:1px}
+.wcat-note{margin:-4px 0 12px;font-weight:700;color:var(--navy);font-size:15px}.wcat-note b{color:var(--orange)}
+@media(min-width:1000px){.wcats-in{gap:2px}.wcat{width:72px}.wcat .lb{font-size:11.5px}}
 .chips-row{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 22px}
 .wsearch{position:relative;max-width:420px;margin:0 0 12px}.wsearch input{width:100%;box-sizing:border-box;font:600 15px/1.4 inherit;font-family:inherit;padding:11px 42px 11px 38px;border:2px solid #E3DACA;border-radius:999px;background:#fff;color:var(--navy);outline:none;transition:border-color .2s}.wsearch input:focus{border-color:var(--orange)}.wsearch input::-webkit-search-cancel-button{display:none}.wsearch svg{position:absolute;right:14px;top:50%;transform:translateY(-50%);width:19px;height:19px;fill:none;stroke:#8A93A6;stroke-width:2.4;stroke-linecap:round;pointer-events:none}.wsearch button{position:absolute;left:8px;top:50%;transform:translateY(-50%);width:28px;height:28px;border:0;border-radius:50%;background:#F1ECE2;color:var(--navy);font-size:18px;line-height:1;cursor:pointer}.wsearch mark{background:#FDE3CF;color:inherit;border-radius:3px}
 .chip-btn{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 16px;font:inherit;font-weight:700;cursor:pointer;color:var(--navy);min-height:40px}
@@ -580,7 +596,7 @@ footer .dev{text-align:center;font-size:11.5px;color:#6F7F96;margin-top:18px;pad
  <section class="page-hero"><div class="wrap"><p class="eyebrow" style="color:var(--peach)">مساحة أعمال الطلبة</p><h1>ما صنعته أيدي طلبتنا</h1><p>مشاريع وكتابات وتصاميم وفيديوهات أنتجها فريق المبادرة وطلبة المدرسة.</p></div></section>
  <section class="cats"><div class="wrap">
   <div class="works-layout">
-   <div><div class="wsearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="workSearch" type="search" placeholder="ابحث باسم الطالب…" aria-label="ابحث عن العمل باسم الطالب" autocomplete="off"><button type="button" id="workSearchX" aria-label="مسح البحث" hidden>×</button></div><div class="chips-row" id="worksFilter"></div>
+   <div><nav class="wcats" id="workCats" aria-label="تصفية الأعمال حسب الفئة"><div class="wcats-in" id="workCatsIn"></div></nav><div class="wsearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="workSearch" type="search" placeholder="ابحث باسم الطالب…" aria-label="ابحث عن العمل باسم الطالب" autocomplete="off"><button type="button" id="workSearchX" aria-label="مسح البحث" hidden>×</button></div><div class="chips-row" id="worksFilter"></div>
    <div class="works-grid" id="worksGrid"><div class="empty">جارٍ التحميل…</div></div></div>
    <aside class="honor" id="honor" hidden></aside>
   </div>
@@ -766,7 +782,8 @@ $("#surveyForm").addEventListener("submit",async e=>{
 const teamColor=()=>"#24406E";
 function avatar(p,cls){ const src=driveImg(p.photo); if(src){ const i=el("img",{class:"ph-av"+(cls?" "+cls:""),src,alt:p.name,loading:"lazy"}); i.style.setProperty("--c",teamColor(p.team)); return i; }
  const d=el("div",{class:"ph-av"},(p.name||"").replace(/^الأستاذ\s+/,"").trim().charAt(0)); d.style.setProperty("--c",teamColor(p.team)); return d; }
-let MEMBERS=null, WORKS=null, WORK_FILTER="الكل", WORK_Q="";
+let MEMBERS=null, WORKS=null, WORK_FILTER="الكل", WORK_Q="", WORK_CAT="";
+const CAT_SHORT={disab:"ذوو الإعاقة",gifted:"الموهوبون",refug:"اللاجئون",minor:"الأقليات",poor:"الأسر الفقيرة",work:"الأطفال العاملون",gender:"النوع الاجتماعي",orphan:"الأيتام",drugs:"المخدرات",care:"دور الرعاية"};
 function arNorm(t){ return String(t||"").replace(/[\u064B-\u0652\u0670\u0640]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/ؤ/g,"و").replace(/ئ/g,"ي").replace(/\s+/g," ").trim().toLowerCase(); }
 async function loadTeam(){ if(MEMBERS) return renderTeam(); try{ MEMBERS=await rpc("maaan_team",{}); }catch(e){ MEMBERS=[]; $("#studentsGrid").textContent=""; $("#studentsGrid").appendChild(el("div",{class:"empty"},"تعذّر تحميل الفريق الآن.")); return; } renderTeam(); }
 function fitOne(e){ if(!e.offsetParent) return; e.style.fontSize=""; let f=parseFloat(getComputedStyle(e).fontSize), g=0; while(e.scrollWidth>e.clientWidth+1 && f>8.5 && g++<60){ f-=0.5; e.style.fontSize=f+"px"; } }
@@ -836,11 +853,20 @@ function renderHonor(){ const h=$("#honor"); h.textContent=""; const by={};
  setTimeout(()=>fitAll(h),0); }
 async function hitWork(w,kind){ try{ const r=await rpc("maaan_work_hit",{p_id:w.id,p_vid:VID,p_kind:kind}); if(r&&r.ok){ w.views=r.views; w.inspires=r.inspires; renderWorks(); return true; } }catch(e){} return false; }
 async function loadWorks(){ if(!WORKS){ try{ WORKS=await rpc("maaan_works_list",{}); }catch(e){ WORKS=[]; } } renderWorks(); }
+function renderWorkCats(){
+ const box=$("#workCatsIn"); if(!box) return; box.textContent="";
+ const mk=(k,label,n,icon)=>{ const b=el("button",{class:"wcat"+(WORK_CAT===k?" on":"")+(n?"":" off"),type:"button","aria-pressed":String(WORK_CAT===k),title:k?CATS.find(c=>c.k===k).t:"كل الأعمال"}); const ic=el("span",{class:"ic"}); ic.appendChild(icon); ic.appendChild(el("span",{class:"ct"},String(n))); b.append(ic,el("span",{class:"lb"},label)); b.onclick=()=>{ WORK_CAT=(WORK_CAT===k?"":k); renderWorks(); const t=$("#workCats"); if(t&&t.classList.contains("stuck")) window.scrollTo({top:t.parentElement.getBoundingClientRect().top+scrollY-(parseInt(getComputedStyle(document.documentElement).getPropertyValue("--tbh"))||64)-8,behavior:"smooth"}); }; return b; };
+ const all=el("span",{class:"all"},"✦"); box.appendChild(mk("","الكل",WORKS.length,all));
+ CATS.forEach(c=>{ const n=WORKS.filter(w=>(w.cats||[]).includes(c.k)).length; const im=el("img",{src:IMG[c.k],alt:"",loading:"lazy"}); box.appendChild(mk(c.k,CAT_SHORT[c.k]||c.t,n,im)); });
+ const on=box.querySelector(".wcat.on"); if(on&&box.scrollWidth>box.clientWidth){ const br=box.getBoundingClientRect(), r=on.getBoundingClientRect(); box.scrollLeft+= (r.left+r.width/2)-(br.left+br.width/2); }
+}
+(function(){ const set=()=>{ const t=document.querySelector(".topbar"); if(t) document.documentElement.style.setProperty("--tbh",t.offsetHeight+"px"); }; set(); addEventListener("resize",set);
+ addEventListener("scroll",()=>{ const n=document.getElementById("workCats"); if(!n||!n.offsetParent) return; const top=parseInt(getComputedStyle(document.documentElement).getPropertyValue("--tbh"))||64; n.classList.toggle("stuck",n.getBoundingClientRect().top<=top+1); },{passive:true}); })();
 function renderWorks(){
  renderHonor(); setTimeout(()=>fitAll(),0);
  const f=$("#worksFilter"); f.textContent=""; const types=["الكل",...WTYPES.filter(t=>WORKS.some(w=>w.type===t))]; types.forEach(n=>{ const b=el("button",{class:"chip-btn"+(n===WORK_FILTER?" on":""),type:"button"},n==="الكل"?"كل الأعمال":n); b.onclick=()=>{WORK_FILTER=n;renderWorks();}; f.appendChild(b); });
- const g=$("#worksGrid"); g.textContent=""; const q=arNorm(WORK_Q), qq=q.replace(/ /g,""); const list=WORKS.filter(w=>(WORK_FILTER==="الكل"||w.type===WORK_FILTER)&&(!q||arNorm(String(w.student||"").split("·")[0]).includes(q)||arNorm(String(w.student||"").split("·")[0]).replace(/ /g,"").includes(qq)));
- if(!list.length){ g.appendChild(el("div",{class:"empty"},q?"لا توجد أعمال لطالب يطابق «"+WORK_Q.trim()+"».":"تظهر هنا أعمال الطلبة فور نشرها.")); return; }
+ renderWorkCats(); const g=$("#worksGrid"); g.textContent=""; const q=arNorm(WORK_Q), qq=q.replace(/ /g,""); const list=WORKS.filter(w=>(WORK_FILTER==="الكل"||w.type===WORK_FILTER)&&(!WORK_CAT||(w.cats||[]).includes(WORK_CAT))&&(!q||arNorm(String(w.student||"").split("·")[0]).includes(q)||arNorm(String(w.student||"").split("·")[0]).replace(/ /g,"").includes(qq)));
+ if(!list.length){ g.appendChild(el("div",{class:"empty"},(WORK_CAT&&!q)?"لا توجد أعمال في هذه الفئة بعد.":q?"لا توجد أعمال لطالب يطابق «"+WORK_Q.trim()+"».":"تظهر هنا أعمال الطلبة فور نشرها.")); return; }
  list.forEach(w=>{ const card=el("div",{class:"work",role:"button",tabindex:"0"}); card.style.setProperty("--c",teamColor(w.team)); const src=driveImg(w.image)||(ytId(w.link)?"https://i.ytimg.com/vi/"+ytId(w.link)+"/hqdefault.jpg":"");
   card.appendChild(src?el("img",{class:"cv",src,alt:w.title,loading:"lazy"}):el("div",{class:"cv"},w.type));
   const b=el("div",{class:"b"}); b.append(el("span",{class:"type-tag"},w.type),el("h3",{},w.title)); if(w.body) b.appendChild(el("p",{style:"color:var(--muted);font-size:13.5px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden"},w.body));
