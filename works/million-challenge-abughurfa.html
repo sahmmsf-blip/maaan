@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>تحدي المليون – مليون فرصة للأطفال</title>
+<style>
+:root{--bg:#0d1033;--bg2:#1a1f5e;--card:#232a78;--ink:#f6f4ff;--gold:#ffc83d;--ok:#1fb86b;--bad:#e5484d;--line:#ffffff30;color-scheme:dark;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100%;background:radial-gradient(circle at 50% 0,var(--bg2),var(--bg) 70%);background-color:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,"Noto Sans Arabic",system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.hide{display:none!important}
+.wrap{max-width:1050px;margin:0 auto;padding:12px;box-sizing:border-box}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;opacity:.9}
+.tbtn{border:1px solid var(--line);background:#ffffff14;border-radius:12px;padding:8px 12px;min-height:40px}
+.gold{background:linear-gradient(#ffd966,#f0a500);color:#2a1a00;border:0;font-weight:900;border-radius:999px;padding:14px 34px;font-size:20px;box-shadow:0 5px 0 #8a5a00}
+.gold:active{transform:translateY(3px);box-shadow:0 2px 0 #8a5a00}
+.ghost{border:2px solid var(--gold);background:transparent;border-radius:999px;padding:10px 24px;font-weight:700}
+#home,#end{text-align:center;padding:24px 8px}
+.logo{width:120px;height:120px;border-radius:50%;margin:8px auto;display:flex;align-items:center;justify-content:center;font-size:58px;background:radial-gradient(circle,#3a43b8,#151a66);border:4px solid var(--gold);box-shadow:0 0 40px #ffc83d66;animation:glow 3s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 70px #ffc83daa}}
+h1{margin:6px 0;font-size:clamp(26px,6vw,46px);line-height:1.25;color:var(--gold)}
+.sub{font-size:clamp(15px,3.2vw,20px);opacity:.92;margin:4px 0}
+.cats{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:16px 0}
+.cats span{background:#ffffff14;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px}
+footer{margin-top:20px;font-size:13px;opacity:.8}
+#play{display:grid;grid-template-columns:1fr 210px;gap:12px}
+#ladder{list-style:none;margin:0;padding:8px;background:#ffffff10;border-radius:16px;display:flex;flex-direction:column;gap:3px;align-self:start}
+#ladder li{display:flex;justify-content:space-between;padding:4px 10px;border-radius:8px;font-size:14px}
+#ladder li.safe{color:var(--gold);font-weight:700}
+#ladder li.done{opacity:.45}
+#ladder li.cur{background:var(--gold);color:#2a1a00;font-weight:900}
+.hud{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.lines{display:flex;gap:8px}
+.ll{width:54px;height:54px;border-radius:50%;border:2px solid var(--gold);background:#ffffff14;font-size:20px;position:relative;padding:0}#l50{font-size:14px;font-weight:800}
+.ll:disabled{opacity:.35;cursor:not-allowed}
+.ll.used::after{content:"✕";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--bad);font-size:36px}
+#cat{display:inline-block;background:#ffffff18;border-radius:999px;padding:4px 12px;font-size:14px}
+#q{background:linear-gradient(#2d35a0,#1b2170);border:2px solid var(--gold);border-radius:18px;padding:clamp(14px,3vw,26px);font-size:clamp(18px,3.8vw,28px);line-height:1.7;text-align:center;margin:8px 0;min-height:90px;display:flex;align-items:center;justify-content:center}
+#opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{background:linear-gradient(#2a319a,#171c63);border:2px solid #8a93ff;border-radius:999px;padding:14px 18px;font-size:clamp(15px,3vw,21px);text-align:start;min-height:56px;display:flex;gap:10px;align-items:center;transition:background .15s}
+.opt b{color:var(--gold)}
+.opt:hover:not(:disabled){border-color:var(--gold)}
+.opt.sel{background:var(--gold);color:#2a1a00;border-color:var(--gold)}.opt.sel b{color:#2a1a00}
+.opt.ok{background:var(--ok);border-color:#9ff0c6;color:#fff;animation:pulse .5s 3}.opt.ok b{color:#fff}
+.opt.bad{background:var(--bad);border-color:#ffb3b5;color:#fff}.opt.bad b{color:#fff}
+.opt.gone{visibility:hidden}
+@keyframes pulse{50%{transform:scale(1.03)}}
+#info{margin-top:10px;background:#00000040;border:1px dashed var(--gold);border-radius:14px;padding:10px 14px;font-size:15px}
+.bar{display:flex;align-items:center;gap:8px;margin:3px 0}.bar i{display:block;height:14px;background:var(--gold);border-radius:7px;transition:width .6s}
+.bigp{font-size:clamp(34px,9vw,64px);color:var(--gold);font-weight:900;margin:10px 0}
+.fly{position:fixed;pointer-events:none;z-index:9;font-size:28px;animation:fall 2.2s ease-in forwards}
+@keyframes fall{to{transform:translate(var(--dx),105vh) rotate(540deg);opacity:.8}}
+@media(max-width:760px){#play{grid-template-columns:1fr}#ladder{display:none}#opts{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.logo,.opt.ok,.fly{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><span>مبادرة «معًا في كل خطوة»</span><button class="tbtn" id="bMusic" type="button" aria-pressed="true">🎵 الموسيقى: تشغيل</button></div>
+
+<section id="home">
+<div class="logo">💎</div>
+<h1>تحدي المليون<br>مليون فرصة للأطفال</h1>
+<p class="sub">خمسة عشر سؤالًا عن حقوق الأطفال واحتياجاتهم، وكيف نحميهم وندمجهم في المجتمع.</p>
+<div class="cats"><span>🛡️ المتضررون من المخدرات</span><span>♿ ذوو الإعاقة</span><span>🏠 الأيتام ودور الرعاية</span><span>🤝 الأسر الفقيرة</span><span>🌟 الموهوبون</span><span>🌍 اللاجئون والمهاجرون</span></div>
+<p class="sub">وسائل المساعدة: حذف إجابتين · اتصال بصديق · تصويت الجمهور</p>
+<p class="sub" style="color:var(--gold);font-weight:700">من عمل الطالب محمد موسى أبو غرفة · السابع ب</p>
+<p><button class="gold" id="bStart" type="button">ابدأ التحدي</button></p>
+<footer>مدرسة جميل شاكر الثانوية للبنين<br>مبادرة «معًا في كل خطوة»</footer>
+</section>
+
+<section id="play" class="hide">
+<div>
+<div class="hud"><span id="cat"></span><span id="lvl"></span>
+<div class="lines">
+<button class="ll" id="l50" type="button" title="حذف إجابتين" aria-label="حذف إجابتين">50:50</button>
+<button class="ll" id="lCall" type="button" title="اتصال بصديق" aria-label="الاستعانة بصديق">📞</button>
+<button class="ll" id="lPoll" type="button" title="تصويت الجمهور" aria-label="تصويت الجمهور">👥</button></div></div>
+<div id="q" aria-live="polite"></div>
+<div id="opts"></div>
+<div id="info" class="hide"></div>
+<p style="text-align:center"><button class="ghost" id="bWalk" type="button">أنسحب وآخذ جائزتي</button></p>
+</div>
+<ol id="ladder" aria-label="سلّم الجوائز"></ol>
+</section>
+
+<section id="end" class="hide">
+<div class="logo" id="eIco">🏆</div>
+<h1 id="eTit"></h1>
+<div class="bigp" id="ePts"></div>
+<p class="sub" id="eMsg"></p>
+<p><button class="gold" id="bAgain" type="button">العب مرة أخرى</button></p>
+<footer>مدرسة جميل شاكر الثانوية للبنين · مبادرة «معًا في كل خطوة»</footer>
+</section>
+</div>
+<script>
+(function(){
+"use strict";
+var $=function(i){return document.getElementById(i)};
+var CAT=["المتضررون من المخدرات","ذوو الإعاقة","الأيتام ودور الرعاية","الأسر الفقيرة","الأطفال الموهوبون","اللاجئون والمهاجرون"];
+var ICO=["🛡️","♿","🏠","🤝","🌟","🌍"];
+var PR=[100,200,300,500,1000,2000,4000,8000,16000,32000,64000,125000,250000,500000,1000000];
+/* [فئة, مستوى الصعوبة 1-3, السؤال, الصحيحة, خطأ1, خطأ2, خطأ3] */
+var B=[
+[0,1,"طفلٌ يعيش مع أحد أفراد أسرته المصابين بالإدمان. ما العبارة الصحيحة؟","الإدمان مرض، والطفل ليس السبب فيه","الطفل هو سبب الإدمان","على الطفل أن يعالجه وحده","لا يحتاج الطفل إلى أي دعم"],
+[0,1,"عرض عليك شخص مادة مخدرة. ماذا تفعل؟","أرفض وأبتعد وأخبر شخصًا بالغًا أثق به","أجربها مرة واحدة فقط","آخذها كي أبدو كبيرًا","أخفي الأمر عن الجميع"],
+[0,2,"إلى من يتحدث الطفل المتأثر بإدمان أحد والديه ليحصل على المساعدة؟","إلى مرشد المدرسة أو شخص بالغ موثوق","لا يتحدث مع أحد أبدًا","إلى من يسخر منه","ينتظر حتى يكبر"],
+[0,2,"ما أفضل دعم يقدمه المعلم لطالب تعاني أسرته من الإدمان؟","الاستماع إليه دون لوم وتشجيعه على الدراسة والهوايات","السخرية من أسرته","إعلان ظروفه أمام الصف","إهماله حتى لا يتضايق"],
+[0,3,"لماذا يجب الحفاظ على سرية ظروف الطفل المتأثر بإدمان أسرته؟","لحماية كرامته ومنع التنمر عليه","لأن الإدمان غير موجود","لأن الطفل هو المخطئ","لتجنب مساعدته"],
+[1,1,"كيف نتحدث مع زميل من ذوي الإعاقة؟","باحترام، وننادِيه باسمه","نشفق عليه ونتجنبه","نتحدث عنه أمام الآخرين","نناديه بلقب يخص إعاقته"],
+[1,1,"زميلك يستخدم كرسيًا متحركًا. كيف تشركه في اللعب؟","أختار لعبة يستطيع الجميع المشاركة فيها","ألعب بعيدًا عنه","أقول له إنه لا يستطيع اللعب","أتركه وحده في الصف"],
+[1,2,"ماذا يعني الدمج التعليمي؟","تعليم الأطفال ذوي الإعاقة مع أقرانهم مع توفير الدعم المناسب","عزلهم في مكان منفصل دائمًا","منعهم من الأنشطة المدرسية","إعفاؤهم من التعلم"],
+[1,2,"طفل لا يتكلم ويتواصل بالصور. ما التصرف الصحيح؟","ننتظره ونحترم طريقته في التعبير","نتجاهله","نتحدث نيابة عنه دائمًا","نطلب منه الكلام فقط"],
+[1,3,"ما المقصود بالتهيئة المناسبة للأطفال ذوي الإعاقة؟","تعديلات تتيح لهم المشاركة، كالمنحدرات والوسائل المساعدة","إعطاؤهم درجات دون تعلم","فصلهم عن زملائهم","منعهم من دخول المدرسة"],
+[2,1,"ما الذي يحتاجه الطفل اليتيم مثل كل طفل؟","الحب والرعاية والتعليم والمعاملة الكريمة","الشفقة فقط","الابتعاد عن الأطفال الآخرين","العمل بدل الدراسة"],
+[2,1,"كيف نعامل زميلًا يتيمًا في المدرسة؟","باحترام ومودة دون إحراجه","نسأله عن أسرته أمام الجميع","نسخر من ظروفه","نتجنب اللعب معه"],
+[2,2,"ما الهدف من دور رعاية الأطفال؟","توفير بيئة آمنة ورعاية تعليمية ونفسية","حرمان الأطفال من التعلم","إبعادهم عن المجتمع","استغلالهم في العمل"],
+[2,2,"أي عبارة مناسبة لزميل يعيش في دار رعاية؟","أنت صديقي وزميلنا العزيز","أنت مختلف عنا","لا نريدك في فريقنا","أنت تحتاج إلى الشفقة فقط"],
+[2,3,"ماذا تعني كفالة اليتيم؟","رعايته وتوفير احتياجاته المادية والمعنوية","إجباره على العمل","إهماله بعد فترة قصيرة","نشر قصته للعامة"],
+[3,1,"هل التعليم حق للطفل الذي تعاني أسرته من الفقر؟","نعم، التعليم حق لكل طفل","لا، للأغنياء فقط","فقط إن كان متفوقًا","فقط إن دفع رسومًا كاملة"],
+[3,1,"زميلك يفتقر إلى أدوات مدرسية. كيف نساعده دون إحراجه؟","نقدمها له بلطف وسرية","نعلن حاجته أمام الصف","نسخر من حقيبته","نتجاهل الأمر"],
+[3,2,"لماذا لا يجوز تشغيل الطفل بدل تعليمه؟","لأنه يحرمه من التعلم والنمو الآمن","لأنه يزيد سعادته","لأنه يفيده دائمًا","لأنه مطلوب من الجميع"],
+[3,2,"أي مما يلي يساعد الأسر ذات الإمكانيات المحدودة؟","المنح الدراسية والمبادرات التطوعية المنظمة","فرض رسوم إضافية","منع الأبناء من التعليم","مقارنة الأسر ببعضها"],
+[3,3,"ما المقصود بالحماية الاجتماعية؟","برامج تدعم الأسر المحتاجة في الغذاء والتعليم والصحة","عقوبات للأسر الفقيرة","تجاهل حاجات الأسر","رسوم تُفرض على الطلاب"],
+[4,1,"اكتشفت أن زميلك موهوب في الرسم. ماذا تفعل؟","أشجعه وأتيح له فرصة عرض أعماله","أسخر من رسمه","أطلب منه التوقف","أتجاهل موهبته"],
+[4,1,"ما الذي تحتاجه الموهبة لتنمو؟","التشجيع والتدريب والفرصة","الإهمال","السخرية","المنع"],
+[4,2,"كيف تدعم المدرسة الطلاب الموهوبين؟","بالأندية والمسابقات والورش التدريبية","بمنع الأنشطة","بالتركيز على الدرجات فقط","بتجاهل مواهبهم"],
+[4,2,"طفل موهوب لكن أسرته لا تملك المال لتدريبه. ما الحل المناسب؟","البحث عن منح وبرامج ترعى المواهب","إقناعه بترك موهبته","إخفاء موهبته","انتظار الصدفة وحدها"],
+[4,3,"لماذا تضيع مواهب أطفال كثيرين؟","لغياب التشجيع والفرص والدعم","لأن الموهبة لا تحتاج إلى رعاية","لأن الأطفال لا يملكون مواهب","لأن المواهب للأغنياء فقط"],
+[5,1,"من هو الطفل اللاجئ؟","طفل اضطر لمغادرة بلده بسبب الحرب أو الخطر","طفل يسافر للسياحة","طفل يرغب فقط بتغيير المدرسة","طفل يتغيب عن دراسته"],
+[5,1,"وصل إلى صفك طالب جديد لاجئ. كيف تستقبله؟","بابتسامة ومساعدة على التعرف على الصف","أتجنب الحديث معه","أسخر من لهجته","أطلب منه ترك المدرسة"],
+[5,2,"أي مما يلي من حقوق الطفل اللاجئ؟","الأمان والتعليم والرعاية الصحية","الحرمان من التعليم","العمل بدل الدراسة","العزلة عن الآخرين"],
+[5,2,"أي سلوك يُعد تنمرًا على الطفل اللاجئ؟","السخرية من لهجته أو أصله","مساعدته على الدراسة","دعوته للعب","التعرف على ثقافته باحترام"],
+[5,3,"ما معنى دمج الأطفال اللاجئين في المجتمع؟","مشاركتهم في التعليم والأنشطة مع احترام ثقافتهم","إجبارهم على نسيان هويتهم","عزلهم في أماكن بعيدة","منعهم من التعلم"]
+];
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function fmt(n){return n.toLocaleString("en-US")}
+
+/* ---------- صوت (يُنشأ عند أول لمسة) ---------- */
+var ctx=null,music=true,mt=null,mi=0;
+function unlock(){try{if(!ctx){var A=window.AudioContext||window.webkitAudioContext;if(A)ctx=new A()}if(ctx&&ctx.state!=="running")ctx.resume()}catch(e){}}
+function tone(f,t0,d,ty,v){if(!ctx)return;var o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime+t0;o.type=ty||"sine";o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v||.2,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+d+.05)}
+var sfx={
+ click:function(){tone(660,0,.12,"triangle",.2)},
+ lock:function(){tone(220,0,.5,"sawtooth",.12);tone(330,.1,.5,"sine",.15)},
+ ok:function(){[523,659,784,1047].forEach(function(f,k){tone(f,k*.1,.3,"triangle",.22)})},
+ bad:function(){tone(196,0,.5,"sawtooth",.22);tone(147,.25,.8,"sawtooth",.22)},
+ win:function(){[523,659,784,1047,784,1047,1319,1568].forEach(function(f,k){tone(f,k*.14,.4,"triangle",.24)})},
+ help:function(){tone(880,0,.1,"sine",.2);tone(1175,.1,.2,"sine",.2)}
+};
+var ARP=[262,330,392,523,392,330,294,370,440,587,440,370];
+function musicOn(){if(mt||!music||!ctx)return;mt=setInterval(function(){tone(ARP[mi++%ARP.length],0,.4,"sine",.05)},420)}
+function musicOff(){if(mt){clearInterval(mt);mt=null}}
+$("bMusic").addEventListener("click",function(){unlock();music=!music;this.setAttribute("aria-pressed",String(music));this.textContent="🎵 الموسيقى: "+(music?"تشغيل":"إيقاف");if(music)musicOn();else musicOff()});
+document.addEventListener("pointerdown",unlock,{passive:true});
+document.addEventListener("visibilitychange",function(){if(document.hidden)musicOff();else if(!$("play").classList.contains("hide"))musicOn()});
+
+/* ---------- اللعبة ---------- */
+var Q=[],i=0,locked=true,used={};
+function build(){
+ var out=[];
+ [1,2,3].forEach(function(tier){
+  shuf([0,1,2,3,4,5]).slice(0,5).forEach(function(c){
+   var pool=B.filter(function(x){return x[0]===c&&x[1]===tier});
+   var x=pool[Math.floor(Math.random()*pool.length)];
+   var o=shuf([{t:x[3],ok:true},{t:x[4]},{t:x[5]},{t:x[6]}]);
+   out.push({c:c,t:tier,q:x[2],o:o});
+  });
+ });
+ return out;
+}
+function show(id){["home","play","end"].forEach(function(s){$(s).classList.toggle("hide",s!==id)})}
+function ladder(){
+ var h="";for(var k=14;k>=0;k--){var cl=(k===4||k===9||k===14?"safe ":"")+(k<i?"done ":"")+(k===i?"cur":"");
+  h+='<li class="'+cl+'"><span>'+(k+1)+(k===4||k===9?" ⭐":"")+'</span><span>'+fmt(PR[k])+'</span></li>'}
+ $("ladder").innerHTML=h;
+}
+function render(){
+ var q=Q[i];locked=false;
+ $("cat").textContent=ICO[q.c]+" "+CAT[q.c];
+ $("lvl").textContent="السؤال "+(i+1)+" من 15 · "+fmt(PR[i])+" نقطة";
+ $("q").textContent=q.q;
+ var L=["أ","ب","ج","د"],o=$("opts");o.innerHTML="";
+ q.o.forEach(function(x,k){
+  var b=document.createElement("button");b.type="button";b.className="opt";b.innerHTML="<b>"+L[k]+"</b><span></span>";
+  b.lastChild.textContent=x.t;b.addEventListener("click",function(){pick(k)});o.appendChild(b);
+ });
+ $("info").classList.add("hide");
+ [["l50","fifty"],["lCall","call"],["lPoll","poll"]].forEach(function(p){var b=$(p[0]);b.disabled=!!used[p[1]];b.classList.toggle("used",!!used[p[1]])});
+ ladder();
+}
+function pick(k){
+ if(locked)return;locked=true;unlock();sfx.lock();
+ var btns=$("opts").children,q=Q[i];btns[k].classList.add("sel");
+ setTimeout(function(){
+  var right=q.o.findIndex(function(x){return x.ok});
+  btns[k].classList.remove("sel");btns[right].classList.add("ok");
+  if(k===right){sfx.ok();setTimeout(function(){if(i===14)end("win");else{i++;render()}},1700)}
+  else{btns[k].classList.add("bad");sfx.bad();setTimeout(function(){end("lose")},2200)}
+ },1300);
+}
+function visible(){var r=[];Q[i].o.forEach(function(x,k){if(!$("opts").children[k].classList.contains("gone"))r.push(k)});return r}
+function info(h){var e=$("info");e.innerHTML=h;e.classList.remove("hide")}
+$("l50").addEventListener("click",function(){
+ if(locked||used.fifty)return;used.fifty=1;sfx.help();
+ var w=[];Q[i].o.forEach(function(x,k){if(!x.ok)w.push(k)});
+ shuf(w).slice(0,2).forEach(function(k){$("opts").children[k].classList.add("gone")});
+ this.disabled=true;this.classList.add("used");
+});
+$("lCall").addEventListener("click",function(){
+ if(locked||used.call)return;used.call=1;sfx.help();this.disabled=true;this.classList.add("used");
+ var v=visible(),q=Q[i],right=q.o.findIndex(function(x){return x.ok}),acc=[.9,.7,.5][q.t-1];
+ var pickK=Math.random()<acc?right:shuf(v.filter(function(k){return k!==right}))[0];
+ info("📞 صديقك (مساعدة تقديرية، قد تخطئ): «أظن أن الإجابة الصحيحة هي <b>"+["أ","ب","ج","د"][pickK]+"</b> وأنا واثق بنسبة "+Math.round(acc*100-Math.random()*10)+"٪ تقريبًا».");
+});
+$("lPoll").addEventListener("click",function(){
+ if(locked||used.poll)return;used.poll=1;sfx.help();this.disabled=true;this.classList.add("used");
+ var v=visible(),q=Q[i],right=q.o.findIndex(function(x){return x.ok}),base=[70,55,40][q.t-1]+Math.random()*10,rest=100-base,h="👥 تصويت الجمهور (تقديري):";
+ var others=v.filter(function(k){return k!==right}),w=others.map(function(){return .2+Math.random()}),s=w.reduce(function(a,b){return a+b},0),res={};
+ res[right]=Math.round(base);others.forEach(function(k,n){res[k]=Math.round(rest*w[n]/s)});
+ v.forEach(function(k){h+='<div class="bar"><b>'+["أ","ب","ج","د"][k]+'</b><i style="width:'+res[k]*2+'px"></i>'+res[k]+"٪</div>"});
+ info(h);
+});
+$("bWalk").addEventListener("click",function(){if(locked)return;locked=true;end("walk")});
+function confetti(){
+ var e=["🎉","⭐","🌟","💎","🎊"];
+ for(var n=0;n<36;n++){var s=document.createElement("span");s.className="fly";s.textContent=e[n%5];s.style.left=Math.random()*100+"vw";s.style.top="-40px";s.style.setProperty("--dx",(Math.random()*120-60)+"px");s.style.animationDelay=Math.random()*1.2+"s";document.body.appendChild(s);(function(x){setTimeout(function(){x.remove()},3600)})(s)}
+}
+function end(type){
+ musicOff();var p=0,ico,tit,msg;
+ if(type==="win"){p=PR[14];ico="🏆";tit="مبروك! أنت مليونير الإنسانية";msg="أجبت عن الأسئلة الخمسة عشر كلها. بمعرفتك وتعاطفك نصنع معًا فرصًا أكبر لكل طفل.";sfx.win();confetti()}
+ else if(type==="walk"){p=i>0?PR[i-1]:0;ico="🤝";tit="قرار حكيم!";msg="انسحبت بجائزتك، وما تعلمته يبقى معك لتساعد به الآخرين.";sfx.ok()}
+ else{p=i>=10?PR[9]:i>=5?PR[4]:0;ico="💙";tit="حظ أوفر في المرة القادمة";msg="الإجابة الصحيحة تعلّمنا شيئًا جديدًا. حاول مرة أخرى وتعلم أكثر عن حقوق الأطفال.";}
+ $("eIco").textContent=ico;$("eTit").textContent=tit;$("ePts").textContent=fmt(p)+" نقطة";$("eMsg").textContent=msg;show("end");
+}
+function start(){unlock();sfx.click();Q=build();i=0;used={};show("play");render();musicOn()}
+$("bStart").addEventListener("click",start);
+$("bAgain").addEventListener("click",start);
+})();
+</script>
+</body>
+</html>

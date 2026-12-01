@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>رسائل لم يسمعها العالم - مبادرة معًا في كل خطوة</title>
+<style>
+  :root {
+    --bg-dark: #070b14;
+    --bg-panel: rgba(15, 23, 42, 0.88);
+    --gold: #f59e0b;
+    --gold-light: #fde68a;
+    --cyan: #38bdf8;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --border-light: rgba(255, 255, 255, 0.12);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, 'Arabic Typesetting', 'Traditional Arabic', Arial, sans-serif;
+  }
+
+  body {
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    user-select: none;
+  }
+
+  /* خلفية سينمائية متحركة */
+  .cinematic-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background: radial-gradient(circle at 50% 35%, #1e293b 0%, #060911 85%);
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .light-beam {
+    position: absolute;
+    top: -20%;
+    left: 20%;
+    width: 60%;
+    height: 140%;
+    background: radial-gradient(ellipse at center, rgba(245, 158, 11, 0.06) 0%, transparent 70%);
+    transform: rotate(-15deg);
+    animation: pulseBeam 8s ease-in-out infinite alternate;
+  }
+
+  @keyframes pulseBeam {
+    0% { opacity: 0.4; transform: rotate(-15deg) scale(1); }
+    100% { opacity: 0.9; transform: rotate(-10deg) scale(1.08); }
+  }
+
+  .particle {
+    position: absolute;
+    background: rgba(253, 230, 138, 0.45);
+    border-radius: 50%;
+    box-shadow: 0 0 8px rgba(245, 158, 11, 0.6);
+    animation: floatUp linear infinite;
+  }
+
+  @keyframes floatUp {
+    0% { transform: translateY(105vh) scale(0.3); opacity: 0; }
+    20% { opacity: 0.85; }
+    80% { opacity: 0.7; }
+    100% { transform: translateY(-10vh) scale(1.1); opacity: 0; }
+  }
+
+  /* الشريط العلوي */
+  header {
+    position: relative;
+    z-index: 20;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 36px;
+    background: rgba(7, 11, 20, 0.85);
+    border-bottom: 1px solid var(--border-light);
+    backdrop-filter: blur(12px);
+  }
+
+  .school-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .school-badge {
+    background: rgba(245, 158, 11, 0.15);
+    border: 1px solid rgba(245, 158, 11, 0.4);
+    color: var(--gold-light);
+    padding: 6px 16px;
+    border-radius: 30px;
+    font-size: 1.05rem;
+    font-weight: 700;
+  }
+
+  .initiative-badge {
+    font-size: 1.1rem;
+    color: #e2e8f0;
+    font-weight: 600;
+  }
+
+  .initiative-badge span {
+    color: var(--cyan);
+    font-weight: 800;
+  }
+
+  .controls-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .ctrl-btn {
+    background: rgba(30, 41, 59, 0.9);
+    border: 1px solid rgba(245, 158, 11, 0.5);
+    color: var(--gold-light);
+    padding: 8px 16px;
+    border-radius: 24px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    font-weight: 700;
+    transition: all 0.25s ease;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .ctrl-btn:hover {
+    background: var(--gold);
+    color: #000;
+    transform: translateY(-1px);
+  }
+
+  .ctrl-btn.active-audio {
+    background: rgba(16, 185, 129, 0.2);
+    border-color: #10b981;
+    color: #6ee7b7;
+  }
+
+  /* منطقة العرض الرئيسية */
+  main {
+    position: relative;
+    z-index: 10;
+    flex: 1;
+    display: flex;
+    align-items: safe center;
+    justify-content: center;
+    padding: 16px 40px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    min-height: 0;
+  }
+
+  .slide {
+    display: none;
+    width: 100%;
+    max-width: 1200px;
+    animation: sceneEnter 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  .slide.active {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  @keyframes sceneEnter {
+    0% { opacity: 0; transform: scale(0.95) translateY(20px); }
+    100% { opacity: 1; transform: scale(1) translateY(0); }
+  }
+
+  /* شاشة البداية */
+  .intro-card {
+    text-align: center;
+    background: var(--bg-panel);
+    border: 1px solid rgba(245, 158, 11, 0.25);
+    border-radius: 30px;
+    padding: 50px 60px;
+    max-width: 880px;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(16px);
+  }
+
+  .intro-subtitle {
+    font-size: 1.4rem;
+    color: var(--cyan);
+    font-weight: 700;
+    margin-bottom: 12px;
+    letter-spacing: 0.5px;
+  }
+
+  .intro-title {
+    font-size: 3.8rem;
+    font-weight: 900;
+    margin-bottom: 20px;
+    color: var(--gold-light);
+    text-shadow: 0 4px 25px rgba(245, 158, 11, 0.35);
+    line-height: 1.2;
+  }
+
+  .intro-desc {
+    font-size: 1.3rem;
+    color: #cbd5e1;
+    line-height: 1.85;
+    margin-bottom: 36px;
+  }
+
+  .start-btn {
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    color: #090d16;
+    font-size: 1.45rem;
+    font-weight: 900;
+    padding: 16px 48px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 10px 30px rgba(245, 158, 11, 0.45);
+    transition: all 0.3s ease;
+  }
+
+  .start-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 15px 40px rgba(245, 158, 11, 0.7);
+  }
+
+  /* بطاقة الشخصية التفاعلية */
+  .character-stage {
+    display: grid;
+    grid-template-columns: 330px 1fr;
+    gap: 32px;
+    background: var(--bg-panel);
+    border: 1px solid var(--border-light);
+    border-radius: 26px;
+    padding: 32px;
+    width: 100%;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(18px);
+  }
+
+  .avatar-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at center, rgba(56, 189, 248, 0.14) 0%, rgba(15, 23, 42, 0.85) 100%);
+    border-radius: 22px;
+    padding: 24px 16px;
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    position: relative;
+  }
+
+  .scene-number {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    background: rgba(255, 255, 255, 0.1);
+    color: #cbd5e1;
+    font-size: 0.85rem;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 12px;
+  }
+
+  .avatar-svg {
+    width: 210px;
+    height: 210px;
+    animation: avatarFloat 4s ease-in-out infinite;
+    filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.5));
+  }
+
+  @keyframes avatarFloat {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-7px); }
+  }
+
+  /* حركة الفم أثناء التحدث */
+  .speaking .mouth-anim {
+    animation: talkPulse 0.28s infinite alternate;
+    transform-origin: center;
+  }
+
+  @keyframes talkPulse {
+    0% { transform: scaleY(0.7); }
+    100% { transform: scaleY(1.45); }
+  }
+
+  .char-category-badge {
+    margin-top: 16px;
+    background: rgba(245, 158, 11, 0.18);
+    color: var(--gold-light);
+    padding: 7px 18px;
+    border-radius: 20px;
+    font-size: 1rem;
+    font-weight: 700;
+    border: 1px solid rgba(245, 158, 11, 0.45);
+    text-align: center;
+  }
+
+  .story-panel {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 18px;
+  }
+
+  .story-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    padding-bottom: 12px;
+  }
+
+  .char-title {
+    font-size: 2.1rem;
+    font-weight: 900;
+    color: var(--gold-light);
+  }
+
+  .voice-btn {
+    background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%);
+    color: #fff;
+    border: none;
+    padding: 10px 22px;
+    border-radius: 30px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 4px 15px rgba(56, 189, 248, 0.35);
+    transition: all 0.25s ease;
+  }
+
+  .voice-btn:hover {
+    transform: scale(1.04);
+    box-shadow: 0 6px 20px rgba(56, 189, 248, 0.55);
+  }
+
+  .monologue-box {
+    background: rgba(9, 13, 22, 0.72);
+    border-right: 5px solid var(--gold);
+    border-radius: 16px;
+    padding: 20px 24px;
+    font-size: 1.25rem;
+    line-height: 1.85;
+    color: #f1f5f9;
+    position: relative;
+  }
+
+  .pillars-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+
+  .pillar-card {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 14px;
+    padding: 15px;
+    transition: transform 0.25s ease, border-color 0.25s ease;
+  }
+
+  .pillar-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(245, 158, 11, 0.4);
+  }
+
+  .pillar-card h4 {
+    font-size: 1rem;
+    color: var(--gold);
+    margin-bottom: 6px;
+    font-weight: 800;
+  }
+
+  .pillar-card p {
+    font-size: 0.98rem;
+    color: #cbd5e1;
+    line-height: 1.55;
+  }
+
+  /* المشهد الختامي الجامع */
+  .finale-wrapper {
+    width: 100%;
+    text-align: center;
+    background: var(--bg-panel);
+    border: 1px solid rgba(245, 158, 11, 0.3);
+    border-radius: 28px;
+    padding: 30px 36px;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(18px);
+  }
+
+  .finale-heading {
+    font-size: 2.8rem;
+    font-weight: 900;
+    color: var(--gold-light);
+    margin-bottom: 8px;
+  }
+
+  .finale-sub {
+    font-size: 1.18rem;
+    color: #cbd5e1;
+    max-width: 820px;
+    margin: 0 auto 22px;
+    line-height: 1.6;
+  }
+
+  .unity-row {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+
+  .unity-card {
+    background: rgba(15, 23, 42, 0.85);
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    border-radius: 18px;
+    padding: 14px 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .unity-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--gold);
+    box-shadow: 0 10px 25px rgba(245, 158, 11, 0.25);
+  }
+
+  .unity-card svg {
+    width: 78px;
+    height: 78px;
+    margin-bottom: 6px;
+  }
+
+  .unity-card h5 {
+    font-size: 1.05rem;
+    color: #fff;
+    font-weight: 800;
+    margin-bottom: 3px;
+  }
+
+  .unity-card span {
+    font-size: 0.82rem;
+    color: var(--cyan);
+    display: block;
+    line-height: 1.3;
+  }
+
+  .closing-slogan {
+    background: linear-gradient(90deg, rgba(245, 158, 11, 0.08) 0%, rgba(245, 158, 11, 0.28) 50%, rgba(245, 158, 11, 0.08) 100%);
+    border-top: 2px solid var(--gold);
+    border-bottom: 2px solid var(--gold);
+    padding: 18px 24px;
+    border-radius: 12px;
+  }
+
+  .closing-slogan h2 {
+    font-size: 2.15rem;
+    font-weight: 900;
+    color: #ffffff;
+    text-shadow: 0 2px 15px rgba(245, 158, 11, 0.65);
+  }
+
+  /* الشريط السفلي للتنقل */
+  footer {
+    position: relative;
+    z-index: 20;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 40px;
+    background: rgba(7, 11, 20, 0.9);
+    border-top: 1px solid var(--border-light);
+  }
+
+  .nav-btn {
+    background: rgba(30, 41, 59, 0.95);
+    color: #f8fafc;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 10px 26px;
+    border-radius: 14px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.25s ease;
+  }
+
+  .nav-btn:hover:not(:disabled) {
+    background: var(--gold);
+    color: #090d16;
+    border-color: var(--gold);
+  }
+
+  .nav-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+
+  .progress-dots {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .dot {
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .dot.active {
+    background: var(--gold);
+    transform: scale(1.35);
+    box-shadow: 0 0 10px var(--gold);
+  }
+
+  .status-hint {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-right: 12px;
+  }
+
+  @media (max-width: 960px) {
+    .character-stage { grid-template-columns: 1fr; padding: 20px; }
+    .avatar-svg { width: 140px; height: 140px; }
+    .pillars-grid { grid-template-columns: 1fr; }
+    .unity-row { grid-template-columns: repeat(3, 1fr); }
+    .intro-title { font-size: 2.5rem; }
+  }
+
+  @media (max-width: 760px) {
+    body { height: auto; min-height: 100vh; overflow-x: hidden; overflow-y: auto; }
+    header { flex-direction: column; gap: 10px; padding: 12px 14px; }
+    .school-info { flex-wrap: wrap; justify-content: center; }
+    .controls-group { flex-wrap: wrap; justify-content: center; gap: 6px; }
+    .ctrl-btn { padding: 6px 12px; font-size: 0.85rem; }
+    main { padding: 14px 12px; align-items: flex-start; overflow: visible; }
+    .intro-card { padding: 28px 18px; }
+    .intro-title { font-size: 2rem; }
+    .intro-desc { font-size: 1.05rem; }
+    .start-btn { font-size: 1.15rem; padding: 14px 30px; }
+    .story-header { flex-direction: column; gap: 10px; align-items: flex-start; }
+    .char-title { font-size: 1.6rem; }
+    .monologue-box { font-size: 1.05rem; padding: 16px; }
+    .finale-wrapper { padding: 20px 14px; }
+    .finale-heading { font-size: 1.8rem; }
+    .unity-row { grid-template-columns: repeat(2, 1fr); }
+    .closing-slogan h2 { font-size: 1.35rem; }
+    footer { position: sticky; bottom: 0; padding: 10px 12px; gap: 6px; }
+    .nav-btn { padding: 8px 12px; font-size: 0.9rem; }
+    .progress-dots { gap: 6px; } .dot { width: 9px; height: 9px; }
+    .status-hint { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cinematic-bg" id="bg-layer">
+  <div class="light-beam"></div>
+</div>
+
+<header>
+  <div class="school-info">
+    <div class="school-badge">🏫 مدرسة جميل شاكر الثانوية للبنين</div>
+    <div class="initiative-badge">مبادرة: <span>معًا في كل خطوة</span></div>
+  </div>
+  <div class="controls-group">
+    <button class="ctrl-btn" id="musicToggleBtn" onclick="toggleMusic()">🎵 تشغيل الموسيقى المؤثرة</button>
+    <button class="ctrl-btn" id="autoSpeakBtn" onclick="toggleAutoSpeak()">🗣️ السرد التلقائي: مفعل</button>
+    <button class="ctrl-btn" onclick="stopAllSpeech()">🔇 إيقاف الصوت</button>
+    <button class="ctrl-btn" onclick="toggleFullScreen()">⛶ ملء الشاشة</button>
+  </div>
+</header>
+
+<main>
+  <!-- الشريحة 0: الافتتاحية -->
+  <section class="slide active" id="slide-0">
+    <div class="intro-card">
+      <div class="intro-subtitle">مبادرة «معًا في كل خطوة» — مدرسة جميل شاكر الثانوية للبنين</div>
+      <h1 class="intro-title">رسائل لم يسمعها العالم</h1>
+      <p class="intro-desc">
+        خلف كل مقعد دراسي، وخلف كل نظرة صامتة، تختبئ حكاية تنتظر من يصغي إليها بقلبه.<br>
+        اليوم نفتح الستار لستة أطفال يروون تحدياتهم، أحلامهم، وما يحتاجونه من مجتمعنا.
+      </p>
+      <button class="start-btn" onclick="beginPresentation()">ابدأ العرض السينمائي 🎬</button>
+      <p style="margin-top:22px;color:var(--cyan);font-weight:700;font-size:1.05rem">من عمل الطالب محمد موسى أبو غرفة · السابع ب</p>
+    </div>
+  </section>
+
+  <!-- الشرائح 1 إلى 6 يتم بناؤها برمجيًا بدقة -->
+  <div id="characters-slides-container" style="display: contents;"></div>
+
+  <!-- الشريحة 7: المشهد الختامي -->
+  <section class="slide" id="slide-7">
+    <div class="finale-wrapper">
+      <h1 class="finale-heading">معًا نصنع مستقبلًا أفضل</h1>
+      <p class="finale-sub">
+        اختلفت ظروفنا وتحدياتنا، لكننا نتشارك سماءً واحدة وحقًا واحدًا في الحياة الكريمة. اضغط على أي شخصية لاستعادة رسالتها، أو تذكر دائمًا أن يدك هي الجسر نحو الأمان.
+      </p>
+      <div class="unity-row" id="unity-cards-container"></div>
+      <div class="closing-slogan">
+        <h2>«كل طفل يستحق فرصة، وكل حلم يستحق الحياة»</h2>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <button class="nav-btn" id="prevBtn" onclick="navigate(-1)" disabled>◀ المشهد السابق</button>
+  <div style="display: flex; align-items: center;">
+    <div class="progress-dots" id="dotsContainer"></div>
+    <span class="status-hint" id="slideCounter">المقدمة (1 / 8)</span>
+  </div>
+  <button class="nav-btn" id="nextBtn" onclick="navigate(1)">المشهد التالي ▶</button>
+</footer>
+
+<script>
+// بيانات الشخصيات الست كاملة
+const storiesData = [
+  {
+    id: 1,
+    name: "سامي (14 عامًا)",
+    shortName: "سامي",
+    category: "طفل متضرر من المخدرات",
+    monologue: "لم أختر هذا الطريق بإرادتي، لكنني وجدت نفسي وحيدًا في بيئة قاسية أوقعتني في فخ السموم. ظننتها مهربًا من الألم، فإذا بها تسرق طفولتي وصحتي. أنا لست مجرمًا؛ أنا ضحية تبحث عن يد تنتشلها قبل فوات الأوان.",
+    dream: "أن أتعافى تمامًا، وأعود إلى مقعدي الدراسي لأصبح مرشدًا واعيًا يحمي الشباب من هذا الخطر.",
+    struggle: "نظرة الخوف والاتهام من المجتمع، وصعوبة البدء من جديد دون مساندة حقيقية.",
+    need: "الاحتواء والعلاج والدعم النفسي، لا الرفض والنبذ؛ أحتاج من يؤمن بقدرتي على التعافي.",
+    accent: "#38bdf8",
+    svg: `<svg viewBox="0 0 200 200" class="avatar-svg">
+      <defs>
+        <radialGradient id="bg1" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#1e3a8a"/>
+          <stop offset="100%" stop-color="#0f172a"/>
+        </radialGradient>
+      </defs>
+      <circle cx="100" cy="100" r="92" fill="url(#bg1)" stroke="#38bdf8" stroke-width="3.5"/>
+      <path d="M45 182 Q100 128 155 182" fill="#334155"/>
+      <path d="M85 135 L100 155 L115 135" fill="#94a3b8"/>
+      <circle cx="100" cy="86" r="39" fill="#fed7aa"/>
+      <path d="M61 78 Q100 32 139 78 Q132 48 100 48 Q68 48 61 78 Z" fill="#1e293b"/>
+      <circle cx="85" cy="86" r="4.5" fill="#0f172a"/>
+      <circle cx="115" cy="86" r="4.5" fill="#0f172a"/>
+      <path d="M77 77 L92 81 M123 77 L108 81" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+      <ellipse class="mouth-anim" cx="100" cy="106" rx="8" ry="3.5" fill="#9a3412"/>
+    </svg>`
+  },
+  {
+    id: 2,
+    name: "طارق (13 عامًا)",
+    shortName: "طارق",
+    category: "طفل من ذوي الإعاقة",
+    monologue: "كرسيّ المتحرك ليس قيدًا لعقلي ولا لطموحي. أرى نظرات الشفقة في عيون البعض، لكنني لا أبحث عن شفقة؛ أريد طريقًا ممهدًا، ومدرسة مهيأة، وفرصة عادلة لأثبت أن إرادتي أقوى من أي تحدٍ جسدي.",
+    dream: "أن أصبح مهندس برمجيات أبتكر تقنيات ذكية تسهل حياة الأشخاص ذوي الإعاقة.",
+    struggle: "الأبنية والمرافق غير المهيأة، والتنمر الصامت، واستبعادنا من الأنشطة المدرسية.",
+    need: "دمج حقيقي في المدارس والمجتمع، ومعاملتي كشريك قادر ومبدع لا كحالة خاصة.",
+    accent: "#f59e0b",
+    svg: `<svg viewBox="0 0 200 200" class="avatar-svg">
+      <defs>
+        <radialGradient id="bg2" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#78350f"/>
+          <stop offset="100%" stop-color="#0f172a"/>
+        </radialGradient>
+      </defs>
+      <circle cx="100" cy="100" r="92" fill="url(#bg2)" stroke="#f59e0b" stroke-width="3.5"/>
+      <circle cx="100" cy="148" r="28" fill="none" stroke="#cbd5e1" stroke-width="5"/>
+      <circle cx="100" cy="148" r="18" fill="none" stroke="#64748b" stroke-width="2" stroke-dasharray="6 4"/>
+      <path d="M58 162 Q100 120 142 162" fill="#0284c7"/>
+      <circle cx="100" cy="82" r="37" fill="#fde68a"/>
+      <path d="M63 72 Q100 30 137 72 Z" fill="#0f172a"/>
+      <circle cx="86" cy="82" r="4.5" fill="#0f172a"/>
+      <circle cx="114" cy="82" r="4.5" fill="#0f172a"/>
+      <path d="M86 98 Q100 110 114 98" class="mouth-anim" stroke="#0f172a" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+    </svg>`
+  },
+  {
+    id: 3,
+    name: "يوسف (12 عامًا)",
+    shortName: "يوسف",
+    category: "طفل يتيم يعيش في دار رعاية",
+    monologue: "في دار الرعاية نملك سقفًا وطعامًا، لكننا نفتقد دفء العائلة. في كل ليلة أتساءل: كيف يبدو شعور أن يناديك أحدهم يا بني؟ أشتاق لصوت يفخر بنجاحي، ويد حانية تمسح دمعتي عند الحزن.",
+    dream: "أن أكون طبيب أطفال لأمنح كل طفل الحنان والرعاية الصحية التي افتقدتها.",
+    struggle: "الشعور العميق بالوحدة، والقلق من المجهول بعد مغادرة الدار في سن الثامنة عشرة.",
+    need: "عائلة ممتدة من المجتمع تحتضننا نفسيًا وتوجهنا وتكون سندًا لنا في الحياة.",
+    accent: "#a855f7",
+    svg: `<svg viewBox="0 0 200 200" class="avatar-svg">
+      <defs>
+        <radialGradient id="bg3" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#581c87"/>
+          <stop offset="100%" stop-color="#0f172a"/>
+        </radialGradient>
+      </defs>
+      <circle cx="100" cy="100" r="92" fill="url(#bg3)" stroke="#a855f7" stroke-width="3.5"/>
+      <path d="M50 182 Q100 132 150 182" fill="#4f46e5"/>
+      <circle cx="100" cy="85" r="38" fill="#fed7aa"/>
+      <path d="M62 76 C65 38, 135 38, 138 76 Z" fill="#18181b"/>
+      <circle cx="86" cy="85" r="4.5" fill="#0f172a"/>
+      <circle cx="114" cy="85" r="4.5" fill="#0f172a"/>
+      <path d="M89 103 Q100 107 111 103" class="mouth-anim" stroke="#0f172a" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M100 156 L90 146 A6 6 0 0 1 100 138 A6 6 0 0 1 110 146 Z" fill="#f43f5e"/>
+    </svg>`
+  },
+  {
+    id: 4,
+    name: "عمر (15 عامًا)",
+    shortName: "عمر",
+    category: "طفل من أسرة فقيرة",
+    monologue: "أعمل بعد انتهاء الدوام المدرسي لأساعد أبي في توفير ثمن الخبز والدواء. أحيانًا أذهب إلى المدرسة بحذاء قديم ودفتر ممزق، فأخجل من نظرات زملائي. الفقر ليس عيبًا، لكنه يسرق مني وقت اللعب والمذاكرة.",
+    dream: "أن أكمل تعليمي الجامعي في الهندسة وأنتشل عائلتي من دائرة الحاجة والعوز.",
+    struggle: "الاضطرار للعمل في سن مبكرة، وعدم توفر المستلزمات الدراسية والإنترنت.",
+    need: "تكافؤ الفرص التعليمية، ودعم مجتمعي يحفظ كرامة أسرتي دون منّة أو إحراج.",
+    accent: "#10b981",
+    svg: `<svg viewBox="0 0 200 200" class="avatar-svg">
+      <defs>
+        <radialGradient id="bg4" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#064e3b"/>
+          <stop offset="100%" stop-color="#0f172a"/>
+        </radialGradient>
+      </defs>
+      <circle cx="100" cy="100" r="92" fill="url(#bg4)" stroke="#10b981" stroke-width="3.5"/>
+      <path d="M46 182 Q100 130 154 182" fill="#065f46"/>
+      <circle cx="100" cy="86" r="39" fill="#fdba74"/>
+      <path d="M61 74 Q100 36 139 74 Z" fill="#1c1917"/>
+      <circle cx="85" cy="86" r="4.5" fill="#0f172a"/>
+      <circle cx="115" cy="86" r="4.5" fill="#0f172a"/>
+      <path d="M88 104 Q100 110 112 104" class="mouth-anim" stroke="#0f172a" stroke-width="3" fill="none" stroke-linecap="round"/>
+    </svg>`
+  },
+  {
+    id: 5,
+    name: "زيد (14 عامًا)",
+    shortName: "زيد",
+    category: "طفل موهوب لا يجد التشجيع",
+    monologue: "أرسم وأبتكر نماذج علمية من أدوات بسيطة في غرفتي، لكنني أسمع دائمًا: هذا مضيعة للوقت، ركز على الحفظ فقط. أشعر أن موهبتي تذبل في الظلام لأن لا أحد يرى ما أستطيع تقديمه.",
+    dream: "أن أمثل مدرستي ووطني في مسابقات الابتكار العالمية وأصبح مخترعًا.",
+    struggle: "غياب الحاضنات الإبداعية، والاستهزاء بالأفكار الجديدة خارج المنهاج.",
+    need: "كلمة تشجيع صادقة، ومختبر صغير، ومعلم يؤمن بموهبتي ويرعاها.",
+    accent: "#eab308",
+    svg: `<svg viewBox="0 0 200 200" class="avatar-svg">
+      <defs>
+        <radialGradient id="bg5" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#713f12"/>
+          <stop offset="100%" stop-color="#0f172a"/>
+        </radialGradient>
+      </defs>
+      <circle cx="100" cy="100" r="92" fill="url(#bg5)" stroke="#eab308" stroke-width="3.5"/>
+      <path d="M48 182 Q100 130 152 182" fill="#b45309"/>
+      <circle cx="100" cy="86" r="38" fill="#fde68a"/>
+      <path d="M62 72 Q100 30 138 72 Z" fill="#0f172a"/>
+      <circle cx="86" cy="86" r="4.5" fill="#0f172a"/>
+      <circle cx="114" cy="86" r="4.5" fill="#0f172a"/>
+      <path d="M86 100 Q100 113 114 100" class="mouth-anim" stroke="#0f172a" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+      <circle cx="152" cy="52" r="14" fill="#facc15" opacity="0.9"/>
+      <path d="M147 66 L157 66 L155 72 L149 72 Z" fill="#94a3b8"/>
+    </svg>`
+  },
+  {
+    id: 6,
+    name: "كريم (13 عامًا)",
+    shortName: "كريم",
+    category: "طفل لاجئ أو مهاجر",
+    monologue: "تركت بيتي ومدرستي وأصدقائي بسبب الحرب. جئت إلى هنا أحمل حقيبة صغيرة وذكريات ثقيلة. أحيانًا أشعر أنني غريب، لكن ابتسامة زميل في الصف تجعلني أشعر أنني في وطني الثاني.",
+    dream: "أن يعم السلام في كل مكان، وأن أكون إعلاميًا ينقل قصص الأمل والإنسانية.",
+    struggle: "صدمات اللجوء، وصعوبة التأقلم مع محيط جديد، والخوف من عدم القبول.",
+    need: "صداقة صادقة، وبيئة مدرسية آمنة ترحب بي كأخ وصديق لا كغريب.",
+    accent: "#ec4899",
+    svg: `<svg viewBox="0 0 200 200" class="avatar-svg">
+      <defs>
+        <radialGradient id="bg6" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#831843"/>
+          <stop offset="100%" stop-color="#0f172a"/>
+        </radialGradient>
+      </defs>
+      <circle cx="100" cy="100" r="92" fill="url(#bg6)" stroke="#ec4899" stroke-width="3.5"/>
+      <path d="M48 182 Q100 130 152 182" fill="#be185d"/>
+      <circle cx="100" cy="86" r="38" fill="#fed7aa"/>
+      <path d="M62 75 Q100 36 138 75 Z" fill="#18181b"/>
+      <circle cx="86" cy="86" r="4.5" fill="#0f172a"/>
+      <circle cx="114" cy="86" r="4.5" fill="#0f172a"/>
+      <path d="M88 102 Q100 110 112 102" class="mouth-anim" stroke="#0f172a" stroke-width="3" fill="none" stroke-linecap="round"/>
+    </svg>`
+  }
+];
+
+let currentSlideIndex = 0;
+const totalSlidesCount = storiesData.length + 2; // 0 (مقدمة) + 6 شخصيات + 7 (خاتمة)
+let autoSpeakEnabled = true;
+let activeSpeakingCard = null;
+
+// تهيئة العرض وبناء الشرائح
+function buildPresentation() {
+  const slidesContainer = document.getElementById('characters-slides-container');
+  const unityContainer = document.getElementById('unity-cards-container');
+  const dotsContainer = document.getElementById('dotsContainer');
+
+  storiesData.forEach((item, idx) => {
+    const slideNumber = idx + 1;
+
+    // إنشاء شريحة الشخصية
+    const section = document.createElement('section');
+    section.className = 'slide';
+    section.id = `slide-${slideNumber}`;
+    section.innerHTML = `
+      <div class="character-stage" id="stage-${idx}">
+        <div class="avatar-panel" style="border-color: ${item.accent}44;">
+          <div class="scene-number">الرسالة ${slideNumber} من 6</div>
+          ${item.svg}
+          <div class="char-category-badge" style="border-color: ${item.accent}; color: #fff;">
+            ${item.category}
+          </div>
+        </div>
+        <div class="story-panel">
+          <div>
+            <div class="story-header">
+              <h2 class="char-title">${item.name}</h2>
+              <button class="voice-btn" onclick="narrateCharacter(${idx})">
+                <span>🔊</span> استمع لرسالته
+              </button>
+            </div>
+            <div class="monologue-box" style="border-right-color: ${item.accent};">
+              «${item.monologue}»
+            </div>
+          </div>
+          <div class="pillars-grid">
+            <div class="pillar-card">
+              <h4>🌟 حلمي وطموحي</h4>
+              <p>${item.dream}</p>
+            </div>
+            <div class="pillar-card">
+              <h4>💔 الصعوبات التي أواجهها</h4>
+              <p>${item.struggle}</p>
+            </div>
+            <div class="pillar-card">
+              <h4>🤝 ما أحتاجه من المجتمع</h4>
+              <p>${item.need}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+    slidesContainer.appendChild(section);
+
+    // إنشاء بطاقة مصغرة في المشهد الختامي
+    const uCard = document.createElement('div');
+    uCard.className = 'unity-card';
+    uCard.title = 'اضغط للانتقال إلى قصة ' + item.shortName;
+    uCard.onclick = () => goToSlide(slideNumber);
+    uCard.innerHTML = `
+      ${item.svg}
+      <h5>${item.shortName}</h5>
+      <span>${item.category}</span>
+    `;
+    unityContainer.appendChild(uCard);
+  });
+
+  // إنشاء نقاط التنقل السفلية
+  for (let i = 0; i < totalSlidesCount; i++) {
+    const dot = document.createElement('div');
+    dot.className = i === 0 ? 'dot active' : 'dot';
+    dot.onclick = () => goToSlide(i);
+    dotsContainer.appendChild(dot);
+  }
+
+  generateParticles();
+}
+
+// توليد جزيئات الإضاءة السينمائية
+function generateParticles() {
+  const bg = document.getElementById('bg-layer');
+  for (let i = 0; i < 28; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const size = Math.random() * 5 + 2;
+    p.style.width = size + 'px';
+    p.style.height = size + 'px';
+    p.style.left = (Math.random() * 100) + '%';
+    p.style.animationDuration = (Math.random() * 12 + 8) + 's';
+    p.style.animationDelay = (Math.random() * 6) + 's';
+    bg.appendChild(p);
+  }
+}
+
+// بدء العرض
+function beginPresentation() {
+  if (!isMusicPlaying) {
+    toggleMusic();
+  }
+  goToSlide(1);
+}
+
+// التنقل بين الشرائح
+function navigate(step) {
+  goToSlide(currentSlideIndex + step);
+}
+
+function goToSlide(targetIndex) {
+  if (targetIndex < 0 || targetIndex >= totalSlidesCount) return;
+
+  stopAllSpeech();
+
+  document.querySelectorAll('.slide').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.dot').forEach(el => el.classList.remove('active'));
+
+  const targetSlide = document.getElementById(`slide-${targetIndex}`);
+  if (targetSlide) targetSlide.classList.add('active');
+
+  const dots = document.querySelectorAll('.dot');
+  if (dots[targetIndex]) dots[targetIndex].classList.add('active');
+
+  currentSlideIndex = targetIndex;
+
+  // تحديث أزرار التنقل والعداد
+  document.getElementById('prevBtn').disabled = (currentSlideIndex === 0);
+  document.getElementById('nextBtn').disabled = (currentSlideIndex === totalSlidesCount - 1);
+
+  const counterLabel = document.getElementById('slideCounter');
+  if (currentSlideIndex === 0) {
+    counterLabel.textContent = `المقدمة (1 / ${totalSlidesCount})`;
+  } else if (currentSlideIndex === totalSlidesCount - 1) {
+    counterLabel.textContent = `المشهد الختامي (${totalSlidesCount} / ${totalSlidesCount})`;
+  } else {
+    counterLabel.textContent = `الشخصية ${currentSlideIndex} من 6 (${currentSlideIndex + 1} / ${totalSlidesCount})`;
+  }
+
+  // السرد الصوتي التلقائي عند الانتقال
+  if (autoSpeakEnabled) {
+    if (currentSlideIndex >= 1 && currentSlideIndex <= 6) {
+      setTimeout(() => narrateCharacter(currentSlideIndex - 1), 550);
+    } else if (currentSlideIndex === 7) {
+      setTimeout(() => {
+        speakArabicText("معًا نصنع مستقبلًا أفضل. كل طفل يستحق فرصة، وكل حلم يستحق الحياة.");
+      }, 550);
+    }
+  }
+}
+
+// التحكم في السرد الصوتي العربي
+function toggleAutoSpeak() {
+  autoSpeakEnabled = !autoSpeakEnabled;
+  const btn = document.getElementById('autoSpeakBtn');
+  if (autoSpeakEnabled) {
+    btn.textContent = "🗣️ السرد التلقائي: مفعل";
+    btn.classList.add('active-audio');
+  } else {
+    btn.textContent = "🗣️ السرد التلقائي: متوقف";
+    btn.classList.remove('active-audio');
+    stopAllSpeech();
+  }
+}
+
+function narrateCharacter(charIdx) {
+  const c = storiesData[charIdx];
+  if (!c) return;
+  const textToRead = `أنا ${c.name}. ${c.monologue} حلمي: ${c.dream} وما أحتاجه منكم: ${c.need}`;
+  speakArabicText(textToRead, `stage-${charIdx}`);
+}
+
+function speakArabicText(text, stageId = null) {
+  stopAllSpeech();
+  if (!('speechSynthesis' in window)) return;
+
+  const utterance = new SpeechSynthesisUtterance(text);
+  utterance.lang = 'ar-SA';
+  utterance.rate = 0.92;
+  utterance.pitch = 1.05;
+
+  // محاولة اختيار أفضل صوت عربي متوفر في النظام
+  const voices = window.speechSynthesis.getVoices();
+  const arabicVoice = voices.find(v => v.lang.includes('ar'));
+  if (arabicVoice) {
+    utterance.voice = arabicVoice;
+  }
+
+  utterance.onstart = () => {
+    if (stageId) {
+      const stageEl = document.getElementById(stageId);
+      if (stageEl) {
+        stageEl.classList.add('speaking');
+        activeSpeakingCard = stageEl;
+      }
+    }
+  };
+
+  utterance.onend = () => {
+    if (activeSpeakingCard) {
+      activeSpeakingCard.classList.remove('speaking');
+      activeSpeakingCard = null;
+    }
+  };
+
+  utterance.onerror = () => {
+    if (activeSpeakingCard) {
+      activeSpeakingCard.classList.remove('speaking');
+      activeSpeakingCard = null;
+    }
+  };
+
+  window.speechSynthesis.speak(utterance);
+}
+
+function stopAllSpeech() {
+  if ('speechSynthesis' in window) {
+    window.speechSynthesis.cancel();
+  }
+  if (activeSpeakingCard) {
+    activeSpeakingCard.classList.remove('speaking');
+    activeSpeakingCard = null;
+  }
+}
+
+// نظام الموسيقى التصويرية المؤثرة المدمج (Web Audio API)
+let audioContext = null;
+let isMusicPlaying = false;
+let chordTimer = null;
+let chordStep = 0;
+
+function toggleMusic() {
+  const btn = document.getElementById('musicToggleBtn');
+  if (isMusicPlaying) {
+    clearInterval(chordTimer);
+    if (audioContext && audioContext.state !== 'closed') {
+      audioContext.close();
+    }
+    isMusicPlaying = false;
+    btn.textContent = "🎵 تشغيل الموسيقى المؤثرة";
+    btn.classList.remove('active-audio');
+  } else {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    audioContext = new AudioCtx();
+    isMusicPlaying = true;
+    chordStep = 0;
+    btn.textContent = "⏸️ إيقاف الموسيقى";
+    btn.classList.add('active-audio');
+    playNextEmotionalChord();
+    chordTimer = setInterval(playNextEmotionalChord, 4200);
+  }
+}
+
+function playNextEmotionalChord() {
+  if (!isMusicPlaying || !audioContext) return;
+  if (audioContext.state === 'suspended') {
+    audioContext.resume();
+  }
+
+  // تآلفات بيانو عاطفية هادئة (Am - F - C - G)
+  const progression = [
+    [220.00, 261.63, 329.63, 440.00], // Am
+    [174.61, 220.00, 261.63, 349.23], // F
+    [130.81, 196.00, 261.63, 329.63], // C
+    [196.00, 246.94, 293.66, 392.00]  // G
+  ];
+
+  const currentChord = progression[chordStep % progression.length];
+  chordStep++;
+
+  const now = audioContext.currentTime;
+  currentChord.forEach((freq, index) => {
+    const osc = audioContext.createOscillator();
+    const gainNode = audioContext.createGain();
+
+    osc.type = 'sine';
+    const noteStart = now + (index * 0.25);
+    osc.frequency.setValueAtTime(freq, noteStart);
+
+    gainNode.gain.setValueAtTime(0.0001, noteStart);
+    gainNode.gain.exponentialRampToValueAtTime(0.035, noteStart + 0.9);
+    gainNode.gain.exponentialRampToValueAtTime(0.0001, noteStart + 4.0);
+
+    osc.connect(gainNode);
+    gainNode.connect(audioContext.destination);
+
+    osc.start(noteStart);
+    osc.stop(noteStart + 4.1);
+  });
+}
+
+// وضع ملء الشاشة للعرض أمام لجنة التحكيم
+function toggleFullScreen() {
+  if (!document.fullscreenElement) {
+    document.documentElement.requestFullscreen().catch(() => {});
+  } else {
+    if (document.exitFullscreen) {
+      document.exitFullscreen();
+    }
+  }
+}
+
+// دعم التنقل بلوحة المفاتيح (الأسهم)
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'ArrowLeft') {
+    navigate(1); // في الواجهة العربية السهم الأيسر ينتقل للمشهد التالي
+  } else if (event.key === 'ArrowRight') {
+    navigate(-1);
+  }
+});
+
+// تحميل الأصوات المسبق في المتصفح
+if ('speechSynthesis' in window) {
+  window.speechSynthesis.onvoiceschanged = () => {
+    window.speechSynthesis.getVoices();
+  };
+}
+
+// تشغيل التهيئة عند فتح الصفحة
+window.addEventListener('DOMContentLoaded', buildPresentation);
+</script>
+</body>
+</html>
