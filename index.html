@@ -774,7 +774,7 @@ const _fitRO=("ResizeObserver" in window)?new ResizeObserver(es=>es.forEach(x=>{
 function fitAll(root){ (root||document).querySelectorAll(".fit").forEach(e=>{ fitOne(e); if(_fitRO&&!e._fobs){ e._fobs=1; _fitRO.observe(e); } }); }
 let _fitT; window.addEventListener("resize",()=>{ clearTimeout(_fitT); _fitT=setTimeout(()=>fitAll(),150); });
 try{ document.fonts.ready.then(()=>fitAll()); document.fonts.addEventListener("loadingdone",()=>fitAll()); }catch(e){}
-function shortName(n){ const p=String(n||"").replace(/^الأستاذ\s+/,"").trim().split(/\s+/); return p.length>2?p[0]+" "+p[p.length-1]:p.join(" "); }
+function shortName(n){ const w=String(n||"").replace(/^الأستاذ\s+/,"").trim().split(/\s+/),p=[]; for(let i=0;i<w.length;i++){ if(/^(عبد|عبد ال|ابو|أبو)$/.test(w[i])&&i+1<w.length){p.push(w[i]+" "+w[++i]);continue;} if(/^(الله|الدين)$/.test(w[i])&&p.length>0){p[p.length-1]+=" "+w[i];continue;} p.push(w[i]); } return p.length>2?p[0]+" "+p[p.length-1]:p.join(" "); }
 function avInner(p){ const src=driveImg(p.photo); if(src) return el("img",{src,alt:p.name,loading:"lazy"}); return el("div",{},(p.name||"").replace(/^الأستاذ\s+/,"").trim().charAt(0)); }
 function spotlight(box,list,info,DUR){ DUR=DUR||3000; if(box._t) clearInterval(box._t); box.textContent=""; if(!list.length){ box.appendChild(el("div",{class:"empty"},"لا أعضاء هنا بعد.")); return; }
  box.className="spot"; const st=el("div",{class:"spot-stage"}); st.style.setProperty("--dur",DUR+"ms");
