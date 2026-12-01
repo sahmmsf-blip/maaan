@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>عجلة الحظ</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg1:#5b2a86;--bg2:#e83e8c;--card:rgba(255,255,255,.16);--text:#fff;--panel:#fff;--ptext:#2a1740;--ok:#1fb86b;--bad:#e5484d;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#1d1038;--bg2:#6a1f5c;--panel:#2a1a4a;--ptext:#fff}}
+:root[data-theme="dark"]{--bg1:#1d1038;--bg2:#6a1f5c;--panel:#2a1a4a;--ptext:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%}
+body{font-family:'Cairo',Tahoma,Arial,sans-serif;color:var(--text);background:linear-gradient(160deg,var(--bg1),var(--bg2)) fixed;display:flex;flex-direction:column;align-items:center;padding:14px 12px 24px;user-select:none}
+h1{margin:4px 0 10px;font-size:clamp(26px,7vw,40px);font-weight:800;text-shadow:0 3px 0 rgba(0,0,0,.25)}
+.bar{display:flex;gap:10px;width:min(92vw,420px);justify-content:space-between;margin-bottom:14px}
+.chip{flex:1;background:var(--card);border-radius:16px;padding:8px 12px;text-align:center;backdrop-filter:blur(6px);font-weight:600;font-size:14px}
+.chip b{display:block;font-size:24px;font-weight:800}
+.wrap{position:relative;width:min(92vw,420px);aspect-ratio:1}
+canvas{width:100%;height:100%;display:block;filter:drop-shadow(0 10px 18px rgba(0,0,0,.35))}
+.ptr{position:absolute;top:-6px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:16px solid transparent;border-right:16px solid transparent;border-top:34px solid #ffd43b;filter:drop-shadow(0 3px 2px rgba(0,0,0,.5));z-index:2}
+button{font-family:inherit;cursor:pointer;border:0;font-weight:800}
+.spin{margin-top:20px;font-size:22px;padding:14px 44px;border-radius:40px;color:#3b2200;background:linear-gradient(#ffe066,#ffa94d);box-shadow:0 6px 0 #c77a1c,0 10px 20px rgba(0,0,0,.3);transition:transform .1s}
+.spin:active{transform:translateY(4px);box-shadow:0 2px 0 #c77a1c}
+.spin:disabled{opacity:.6}
+.reset{margin-top:14px;background:var(--card);color:var(--text);padding:9px 22px;border-radius:30px;font-size:15px}
+.ov{position:fixed;inset:0;background:rgba(10,0,25,.65);display:none;align-items:center;justify-content:center;padding:16px;z-index:5}
+.ov.on{display:flex}
+.box{background:var(--panel);color:var(--ptext);border-radius:24px;width:min(94vw,440px);padding:22px 18px;text-align:center;animation:pop .25s ease;max-height:92vh;overflow:auto}
+@keyframes pop{from{transform:scale(.85);opacity:0}to{transform:none;opacity:1}}
+.tag{display:inline-block;padding:4px 16px;border-radius:20px;color:#fff;font-weight:800;margin-bottom:10px}
+.q{font-size:20px;font-weight:800;margin:6px 0 14px;line-height:1.6}
+.opt{display:block;width:100%;margin:8px 0;padding:12px;border-radius:14px;font-size:17px;background:rgba(127,90,200,.15);color:var(--ptext);border:2px solid transparent}
+.opt.ok{background:var(--ok);color:#fff}.opt.bad{background:var(--bad);color:#fff}
+.row{display:flex;gap:10px}.row button{flex:1;padding:12px;border-radius:14px;font-size:17px;color:#fff}
+.go{background:var(--ok)}.skip{background:#7a6a94}
+.msg{margin-top:10px;font-weight:800;font-size:18px;min-height:26px}
+.next{margin-top:10px;padding:11px 32px;border-radius:14px;background:#6c3fc5;color:#fff;font-size:17px}
+</style>
+</head>
+<body>
+<h1>🎡 عجلة الحظ</h1>
+<div class="bar"><div class="chip">النقاط<b id="score">0</b></div><div class="chip">الجولات<b id="rounds">0</b></div></div>
+<div class="wrap"><div class="ptr"></div><canvas id="c"></canvas></div>
+<button class="spin" id="spin">أدِر العجلة</button>
+<button class="reset" id="reset">↻ إعادة اللعب</button>
+<p style="margin:16px 0 0;font-weight:700;font-size:14px;opacity:.95">مبادرة «معًا في كل خطوة» · من عمل الطالب محمد موسى أبو غرفة · السابع ب</p>
+<div class="ov" id="ov"><div class="box" id="box"></div></div>
+
+<script>
+// ===== عدّل الفئات والأسئلة هنا =====
+// سؤال: [النص، [الخيارات], رقم الإجابة الصحيحة]   |   تحدٍّ: نص فقط
+var CATS=[
+{n:'المتضررون من المخدرات',s:'المخدرات',c:'#e03131',q:[['ما أفضل خطوة لمن يعاني من الإدمان؟',['طلب المساعدة من مختص','إخفاء الأمر','الانتظار حتى يزول وحده'],0],['الإدمان يُعد في الأساس:',['مرضاً يحتاج إلى علاج','عيباً لا علاج له','ضعف شخصية فقط'],0],['كيف ندعم شخصاً يتعافى من الإدمان؟',['بالتفهّم والتشجيع','باللوم والوصم','بتجاهله'],0],'اذكر طريقة تقول بها «لا» بثقة لمن يعرض عليك مادة مخدرة.']},
+{n:'الأطفال في دور الرعاية',s:'الرعاية',c:'#f08c00',q:[['ما أهم احتياج للطفل في الرعاية البديلة؟',['الأمان والمحبة','الألعاب فقط','لا شيء'],0],['ما البيئة الأفضل للطفل المحروم من رعاية أسرته متى أمكن؟',['بيئة أسرية دافئة','العزلة','تركه دون متابعة'],0],['الطفل في دار الرعاية له الحق في:',['التعليم والصحة مثل غيره','التعليم للمتفوقين فقط','لا حقوق له'],0],'اكتب رسالة تشجيع قصيرة لطفل يعيش في دار رعاية.']},
+{n:'الأطفال ذوو الإعاقة',s:'الإعاقة',c:'#1c7ed6',q:[['ما التعبير الأنسب احتراماً؟',['شخص ذو إعاقة','عاجز','معاق'],0],['الدمج التعليمي يعني:',['تعليم الطفل ذي الإعاقة مع أقرانه مع دعم مناسب','عزله دائماً في مدرسة خاصة','منعه من المدرسة'],0],['لغة الإشارة وسيلة تواصل لـ:',['الصم وضعاف السمع','المكفوفين','الجميع بلا استثناء'],0],'اذكر طريقتين لجعل الصف أو الملعب مناسباً لطفل يستخدم كرسياً متحركاً.']},
+{n:'الأطفال الأيتام',s:'الأيتام',c:'#9c36b5',q:[['كيف نتعامل مع الطفل اليتيم؟',['بالاحترام والمساواة','بالشفقة والتمييز','بالتجاهل'],0],['ما أكثر ما يحتاجه اليتيم إلى جانب المال؟',['الحنان والاهتمام','العزلة','لا شيء'],0],['كفالة اليتيم تعني:',['رعايته ودعمه وتوفير احتياجاته','التخلي عنه','زيارته مرة واحدة فقط'],0],'اذكر فكرة تُدخل الفرح إلى قلب طفل يتيم في العيد.']},
+{n:'الموهوبون الذين لا يجدون تحفيزاً',s:'الموهوبون',c:'#0ca678',q:[['ما أفضل طريقة لرعاية طفل موهوب غير محفَّز؟',['إثراء المنهج بتحديات مناسبة','تجاهله','معاقبته على الملل'],0],['قد يشعر الموهوب بالملل لأن:',['المنهج أقل من قدراته','هو كسول دائماً','لا يحب التعلم'],0],['أي مما يحفّز الموهوب أكثر؟',['مشاريع تتحدى تفكيره','تكرار الدروس نفسها','منعه من طرح الأسئلة'],0],'اقترح مشروعاً صغيراً يتحدى طفلاً موهوباً في العلوم أو الفن.']},
+{n:'اللاجئون والمهاجرون',s:'اللاجئون',c:'#e8590c',q:[['اللاجئ هو من:',['اضطر لمغادرة بلده بسبب خطر الحرب أو الاضطهاد','سافر للسياحة','انتقل للعمل فقط'],0],['ما أهم حق للطفل اللاجئ؟',['التعليم والحماية','العمل مبكراً','لا حق له'],0],['كيف نساعد طفلاً لاجئاً جديداً في الصف؟',['بالترحيب وصداقته','بالابتعاد عنه','بالسخرية من لهجته'],0],'قل جملة ترحيب بطفل جديد وصل إلى مدرستك.']},
+{n:'الأطفال ذوو الأسر فقيرة الدخل',s:'الأسر الفقيرة',c:'#d6336c',q:[['ما الحق الذي لا يجوز أن يُحرم منه طفل بسبب فقر أسرته؟',['التعليم','السفر','الترفيه الفاخر'],0],['كيف نساعد دون جرح كرامة الطفل؟',['بسرية واحترام','بالتشهير','بالمنّة'],0],['من أسباب تسرّب أطفال الأسر الفقيرة من المدرسة:',['الحاجة للعمل وصعوبة تكاليف الدراسة','حب الإجازات','كثرة الألعاب'],0],'اذكر طريقة للتبرع بأدوات مدرسية تحفظ كرامة الطفل.']}
+];
+var $=function(i){return document.getElementById(i)};
+var cv=$('c'),ctx=cv.getContext('2d'),N=CATS.length,A=Math.PI*2/N;
+var rot=0,busy=false,score=0,rounds=0,used={};
+function size(){var r=cv.getBoundingClientRect(),d=window.devicePixelRatio||1;cv.width=r.width*d;cv.height=r.height*d;draw()}
+function draw(){
+ var W=cv.width,R=W/2-6*(W/420);ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,W,W);
+ ctx.translate(W/2,W/2);
+ for(var i=0;i<N;i++){
+  var a0=rot+i*A,a1=a0+A;
+  ctx.beginPath();ctx.moveTo(0,0);ctx.arc(0,0,R,a0,a1);ctx.closePath();
+  ctx.fillStyle=CATS[i].c;ctx.fill();ctx.lineWidth=W/100;ctx.strokeStyle='#fff';ctx.stroke();
+  ctx.save();ctx.rotate(a0+A/2);ctx.textAlign='right';ctx.textBaseline='middle';
+  ctx.fillStyle='#fff';var fs=W/30;ctx.font='800 '+fs+'px Cairo,Tahoma,Arial';var mw=W*0.30,ws=CATS[i].n.split(' '),ls=[],cur='';ws.forEach(function(w){var t=cur?cur+' '+w:w;if(cur&&ctx.measureText(t).width>mw){ls.push(cur);cur=w}else cur=t});ls.push(cur);ls.forEach(function(l,k){ctx.fillText(l,R-W*0.05,(k-(ls.length-1)/2)*fs*1.25)});ctx.restore();
+ }
+ ctx.beginPath();ctx.arc(0,0,R,0,Math.PI*2);ctx.lineWidth=W/45;ctx.strokeStyle='#ffd43b';ctx.stroke();
+ ctx.beginPath();ctx.arc(0,0,W/13,0,Math.PI*2);ctx.fillStyle='#fff';ctx.fill();
+ ctx.fillStyle='#e83e8c';ctx.font=(W/16)+'px Arial';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('★',0,2);
+}
+function spin(){
+ if(busy)return;busy=true;$('spin').disabled=true;
+ var idx=Math.floor(Math.random()*N),jit=(Math.random()-.5)*A*.7;
+ var need=-Math.PI/2-(idx+.5)*A+jit,TWO=Math.PI*2;
+ var delta=(((need-rot)%TWO)+TWO)%TWO+TWO*(5+Math.floor(Math.random()*3));
+ var start=rot,t0=performance.now(),dur=4200;
+ function step(t){
+  var p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,4);
+  rot=start+delta*e;draw();
+  if(p<1)requestAnimationFrame(step);else{rot=rot%TWO;draw();setTimeout(function(){ask(idx)},350)}
+ }
+ requestAnimationFrame(step);
+}
+function pick(i){
+ var c=CATS[i],u=used[i]||(used[i]=[]);
+ if(u.length>=c.q.length)u.length=0;
+ var k;do{k=Math.floor(Math.random()*c.q.length)}while(u.indexOf(k)>-1);
+ u.push(k);return c.q[k];
+}
+function close(){$('ov').classList.remove('on');busy=false;$('spin').disabled=false;
+ $('score').textContent=score;$('rounds').textContent=rounds}
+function ask(i){
+ var c=CATS[i],q=pick(i),b=$('box');rounds++;
+ var h='<span class="tag" style="background:'+c.c+'">'+c.n+'</span>';
+ if(typeof q==='string'){
+  h+='<div class="q">🎯 تحدٍّ: '+q+'</div><div class="row"><button class="go" id="g">أنجزته! +5</button><button class="skip" id="s">تخطّي</button></div>';
+  b.innerHTML=h;
+  $('g').onclick=function(){score+=5;close()};$('s').onclick=close;
+ }else{
+  h+='<div class="q">'+q[0]+'</div>';
+  var ord=q[1].map(function(_,k){return k}).sort(function(){return Math.random()-.5}),ci=ord.indexOf(q[2]);ord.forEach(function(k,j){h+='<button class="opt" data-j="'+j+'">'+q[1][k]+'</button>'});
+  h+='<div class="msg" id="m"></div>';b.innerHTML=h;
+  var done=false;
+  [].forEach.call(b.querySelectorAll('.opt'),function(btn){btn.onclick=function(){
+   if(done)return;done=true;var j=+btn.dataset.j,all=b.querySelectorAll('.opt');
+   all[ci].classList.add('ok');
+   if(j===ci){score+=10;$('m').textContent='🎉 إجابة صحيحة! +10'}
+   else{btn.classList.add('bad');$('m').textContent='😅 حظ أوفر المرة القادمة'}
+   $('score').textContent=score;$('rounds').textContent=rounds;
+   var n=document.createElement('button');n.className='next';n.textContent='متابعة';n.onclick=close;b.appendChild(n);
+  }});
+ }
+ $('ov').classList.add('on');
+}
+$('spin').onclick=spin;
+$('reset').onclick=function(){if(busy)return;score=0;rounds=0;used={};$('score').textContent=0;$('rounds').textContent=0}
+window.addEventListener('resize',size);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
+size();
+</script>
+</body>
+</html>

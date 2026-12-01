@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>فرصة للجميع</title>
+<style>
+:root{--bg:#f3f6fb;--card:#fff;--ink:#16233a;--mute:#5b6b85;--line:#dfe6f1;--pri:#2a6df4;--pri2:#7a4df0;--good:#12a36b;--goodbg:#e4f7ee;--mid:#d98a00;--midbg:#fff4de;--bad:#d6404f;--badbg:#fde8ea;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1524;--card:#18223a;--ink:#eaf0fb;--mute:#9db0cf;--line:#2a3a5c;--goodbg:#10382b;--midbg:#3d2f0e;--badbg:#401a21;color-scheme:dark}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:Tahoma,"Segoe UI",Arial,sans-serif;line-height:1.7;min-height:100vh}
+.wrap{max-width:680px;margin:0 auto;padding:16px}
+.hero{background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;border-radius:22px;padding:26px 20px;text-align:center;box-shadow:0 10px 30px rgba(42,109,244,.25)}
+.hero h1{margin:6px 0;font-size:2rem}
+.hero p{margin:6px 0 0;opacity:.95}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;margin-top:14px;box-shadow:0 4px 16px rgba(0,0,0,.05)}
+.cats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0}
+.cat{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 4px;text-align:center;font-size:.85rem}
+.cat b{display:block;font-size:1.6rem}
+button{font-family:inherit;cursor:pointer}
+.btn{background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;border:0;border-radius:14px;padding:13px 26px;font-size:1.1rem;font-weight:700;width:100%}
+.btn:active{transform:scale(.98)}
+.hidden{display:none!important}
+.stats{display:flex;gap:8px;justify-content:space-between;font-weight:700}
+.pill{flex:1;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px;text-align:center;font-size:.95rem}
+.bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:12px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pri),var(--pri2));transition:width .4s}
+.badge{display:inline-block;background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:3px 12px;font-size:.85rem;color:var(--mute)}
+.q{font-size:1.2rem;font-weight:700;margin:12px 0 14px}
+.opt{display:block;width:100%;text-align:right;background:var(--bg);color:var(--ink);border:2px solid var(--line);border-radius:14px;padding:13px 14px;margin-top:10px;font-size:1rem;transition:border-color .15s,transform .1s}
+.opt:hover:not(:disabled){border-color:var(--pri)}
+.opt:active:not(:disabled){transform:scale(.99)}
+.opt:disabled{cursor:default}
+.opt.good{background:var(--goodbg);border-color:var(--good)}
+.opt.mid{background:var(--midbg);border-color:var(--mid)}
+.opt.bad{background:var(--badbg);border-color:var(--bad)}
+.opt.dim{opacity:.55}
+.fb{margin-top:14px;border-radius:14px;padding:12px 14px;font-size:.98rem}
+.fb.good{background:var(--goodbg)}.fb.mid{background:var(--midbg)}.fb.bad{background:var(--badbg)}
+.fb strong{display:block;margin-bottom:2px}
+.end{text-align:center}
+.rank{font-size:3.4rem;margin:0}
+.big{font-size:2.4rem;font-weight:800;color:var(--pri)}
+.rows{text-align:right;margin:14px 0}
+.row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed var(--line)}
+.pop{animation:pop .35s ease}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <div style="font-size:2.6rem">🤝</div>
+    <h1>فرصة للجميع</h1>
+    <p>كل إنسان يستحق فرصة. اختر موقفك بحكمة واصنع الفرق!</p>
+    <p style="font-size:.9rem;font-weight:700">من عمل الطالب محمد موسى أبو غرفة · السابع ب</p>
+  </div>
+
+  <div id="start" class="card pop">
+    <p>ستواجه <b>١٠ مواقف</b> من الحياة اليومية. كل قرار تتخذه يمنحك نقاطاً بحسب أثره في دعم الآخرين. هدفك أن تكون «صانع فرصة».</p>
+    <div class="cats">
+      <div class="cat"><b>♿</b>ذوو الإعاقة</div>
+      <div class="cat"><b>🌱</b>المتعافون من المخدرات</div>
+      <div class="cat"><b>⭐</b>المواهب المنسية</div>
+    </div>
+    <button class="btn" id="startBtn" type="button">ابدأ اللعبة</button>
+  </div>
+
+  <div id="game" class="hidden">
+    <div class="stats" style="margin-top:14px">
+      <div class="pill">⭐ النقاط: <span id="score">0</span></div>
+      <div class="pill">📍 الموقف: <span id="num">1</span>/١٠</div>
+      <div class="pill">🔥 تتابع: <span id="streak">0</span></div>
+    </div>
+    <div class="bar"><i id="prog"></i></div>
+    <div class="card pop" id="qcard">
+      <span class="badge" id="cat"></span>
+      <div class="q" id="q"></div>
+      <div id="opts"></div>
+      <div id="fb" class="fb hidden"></div>
+      <button class="btn hidden" id="next" type="button" style="margin-top:14px">التالي ←</button>
+    </div>
+  </div>
+
+  <div id="end" class="card end hidden pop">
+    <p class="rank" id="emoji"></p>
+    <h2 id="title" style="margin:4px 0"></h2>
+    <div class="big"><span id="final">0</span> / <span id="max">100</span></div>
+    <p id="msg" style="color:var(--mute)"></p>
+    <div class="rows" id="rows"></div>
+    <button class="btn" id="again" type="button">العب مرة أخرى 🔄</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  var CATS={d:["♿ ذوو الإعاقة"],r:["🌱 التعافي من المخدرات"],t:["⭐ المواهب"]};
+  var DATA=[
+    {c:"d",q:"زميلك في الفصل يستخدم كرسياً متحركاً، والنشاط الجماعي سيُقام في طابق لا يصله إلا الدرج. ماذا تفعل؟",
+     o:[["أقترح نقل النشاط إلى مكان يصل إليه الجميع",10,"أحسنت! إزالة العائق أفضل من استبعاد الشخص."],["أتركه يحضر لاحقاً عندما ننتهي",0,"هذا يعزله. المشكلة في المكان وليست فيه."],["أترك القرار كله للمعلم وأنتظر",5,"خطوة مقبولة، لكن المبادرة منك كانت أقوى."]]},
+    {c:"r",q:"صديق قديم تعافى من الإدمان ويبحث عن عمل. تملك متجراً صغيراً ويحتاج إلى عامل. ماذا تفعل؟",
+     o:[["أمنحه فترة تجريبية مع تشجيع ودعم",10,"رائع! الثقة والعمل من أقوى عوامل الثبات في التعافي."],["أرفضه فوراً بسبب ماضيه",0,"الوصمة تغلق الباب أمام من يحاول البدء من جديد."],["أطلب أولاً تقريراً من مركز العلاج ثم أقرر",5,"حذر معقول، لكن الدعم الإنساني مهم أيضاً."]]},
+    {c:"t",q:"طفلة في الحي ترسم لوحات جميلة، لكن أسرتها ترى الرسم مضيعة للوقت. ماذا تفعل؟",
+     o:[["أعرض لوحاتها في معرض المدرسة وأحدّث أسرتها بلطف",10,"ممتاز! الاعتراف العلني بالموهبة يقنع الأسرة ويقوّي الطفلة."],["أمدحها سراً دون أي خطوة أخرى",5,"المديح جميل، لكنه يحتاج إلى فرصة لتظهر الموهبة."],["أنصحها بترك الرسم لإرضاء أسرتها",0,"هكذا تضيع المواهب. التشجيع أولى من الإحباط."]]},
+    {c:"d",q:"شخص أصم يسأل موظف البنك عن خدمة، والموظف لا يعرف لغة الإشارة. ماذا يفعل الموظف؟",
+     o:[["يكتب له على ورقة أو هاتف ويرتب مترجماً لاحقاً",10,"مثالي! التواصل بوسيلة بديلة يحفظ كرامته."],["يرفع صوته أكثر",0,"رفع الصوت لا يفيد، فالمشكلة في وسيلة التواصل."],["يطلب منه إحضار شخص يساعده",5,"قد يفيد، لكنه يحرمه من الاستقلالية."]]},
+    {c:"r",q:"أمٌّ تخبرك بخجل أن ابنها يتعاطى المخدرات، وتخاف من نظرة الناس. بماذا تردّ؟",
+     o:[["أطمئنها وأدلّها على جهة علاج سرية وداعمة",10,"أحسنت! الإدمان مرض يُعالج، والدعم المبكر ينقذ حياة."],["أستمع فقط ولا أقترح شيئاً",5,"الاستماع مهم، لكن الدلالة على المساعدة أهم."],["أقول إن هذا بسبب تقصيرها في التربية",0,"اللوم يزيد الخجل ويؤخر طلب المساعدة."]]},
+    {c:"t",q:"شاب يبرمج تطبيقات مبهرة لكنه لا يملك حاسوباً حديثاً ولا مرشداً. ماذا تفعل؟",
+     o:[["أبحث معه عن مسابقة أو منحة وأعرّفه على مرشد",10,"رائع! الموهبة تحتاج إلى أدوات وطريق."],["أكتفي بكلمة تشجيع",5,"التشجيع جيد، لكن الفرص الفعلية أفضل."],["أقول له إن الموهبة وحدها تكفي",0,"الموهبة بلا دعم قد تضيع."]]},
+    {c:"d",q:"تتقدم لوظيفة مكتبية امرأة ذات إعاقة بصرية وهي مؤهلة جداً. ماذا تفعل كصاحب عمل؟",
+     o:[["أقابلها وأوفّر برنامج قارئ شاشة",10,"ممتاز! التقنية تتيح لها العمل بكفاءة."],["أقبلها لكن بوظيفة أقل من مؤهلاتها",5,"أنت تعطيها فرصة، لكن دون تقدير حقيقي لكفاءتها."],["أرفضها خوفاً من التكلفة",0,"التكلفة صغيرة أمام الكفاءة التي تخسرها."]]},
+    {c:"r",q:"صديقك المتعافي انتكس مرة واحدة وهو يشعر بالعار ويتجنبك. ماذا تفعل؟",
+     o:[["أبقى بجانبه وأذكّره أن الانتكاسة ليست النهاية وأرافقه للعلاج",10,"جميل! كثير من المتعافين يمرون بانتكاسة ثم يكملون الطريق."],["أنصحه بقوة بالعودة للعلاج ثم أبتعد",5,"النصيحة صحيحة، لكنه يحتاج إلى وجودك."],["أقاطعه حتى يتغير",0,"المقاطعة تعمّق العزلة وتزيد الخطر."]]},
+    {c:"t",q:"معلم يلاحظ طالباً خجولاً يكتب شعراً جميلاً في دفتره. ماذا يفعل؟",
+     o:[["يشجعه ويمنحه فرصة القراءة أمام الفصل إن رغب",10,"أحسنت! الاختيار الحر يبني الثقة."],["يمدحه ثم ينسى الموضوع",5,"المديح يكفي ليوم، لكن الاستمرار يصنع الفرق."],["يطلب منه التركيز على المواد الدراسية فقط",0,"هكذا تنطفئ المواهب الصغيرة."]]},
+    {c:"d",q:"صديق لديه إعاقة ذهنية خفيفة يريد الانضمام إلى فريق كرة الحي. ماذا تقترح؟",
+     o:[["نعدّل بعض القواعد البسيطة ليلعب معنا",10,"رائع! الدمج يستفيد منه الجميع."],["نجعله مشجعاً فقط",5,"هذا أفضل من لا شيء، لكنه يريد اللعب فعلاً."],["نقول له إن اللعبة لا تناسبه",0,"لا تحكم عنه، فاسأله وجرّبه."]]}
+  ];
+  var N=DATA.length, MAXP=N*10;
+  var $=function(id){return document.getElementById(id)};
+  var order,i,score,streak,done,byCat;
+
+  function shuffle(a){a=a.slice();for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1));var t=a[k];a[k]=a[j];a[j]=t}return a}
+  function cls(p){return p>=10?"good":(p>=5?"mid":"bad")}
+  function ar(n){return String(n).replace(/\d/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[d]})}
+
+  function start(){
+    order=shuffle(DATA);i=0;score=0;streak=0;byCat={d:0,r:0,t:0};
+    $("start").classList.add("hidden");$("end").classList.add("hidden");$("game").classList.remove("hidden");
+    show();
+  }
+  function show(){
+    done=false;
+    var s=order[i];
+    $("cat").textContent=CATS[s.c][0];
+    $("q").textContent=s.q;
+    $("num").textContent=ar(i+1);
+    $("score").textContent=ar(score);
+    $("streak").textContent=ar(streak);
+    $("prog").style.width=(i/N*100)+"%";
+    $("fb").className="fb hidden";
+    $("next").classList.add("hidden");
+    var box=$("opts");box.innerHTML="";
+    shuffle(s.o).forEach(function(o){
+      var b=document.createElement("button");
+      b.type="button";b.className="opt";b.textContent=o[0];
+      b.addEventListener("click",function(){pick(b,o)});
+      box.appendChild(b);
+    });
+    var c=$("qcard");c.classList.remove("pop");void c.offsetWidth;c.classList.add("pop");
+  }
+  function pick(btn,o){
+    if(done)return;done=true;
+    var p=o[1],k=cls(p),s=order[i];
+    score+=p;byCat[s.c]+=p;
+    streak=p>=10?streak+1:0;
+    $("score").textContent=ar(score);$("streak").textContent=ar(streak);
+    var all=$("opts").children;
+    for(var x=0;x<all.length;x++){all[x].disabled=true;if(all[x]!==btn)all[x].classList.add("dim")}
+    btn.classList.add(k);
+    var fb=$("fb");fb.className="fb "+k;
+    var head=p>=10?"✅ قرار ممتاز! +١٠ نقاط":(p>=5?"⚠️ قرار مقبول. +٥ نقاط":"❌ يمكن أن تفعل أفضل. +٠ نقاط");
+    fb.innerHTML="";
+    var st=document.createElement("strong");st.textContent=head;
+    var tx=document.createElement("span");tx.textContent=o[2];
+    fb.appendChild(st);fb.appendChild(tx);
+    $("next").textContent=(i===N-1)?"اعرض النتيجة 🏆":"التالي ←";
+    $("next").classList.remove("hidden");
+    $("prog").style.width=((i+1)/N*100)+"%";
+  }
+  function finish(){
+    $("game").classList.add("hidden");$("end").classList.remove("hidden");
+    var pc=score/MAXP*100,e,t,m;
+    if(pc>=85){e="🏆";t="صانع فرصة";m="قراراتك تفتح الأبواب للجميع. استمر وانقل هذه الروح إلى من حولك!"}
+    else if(pc>=60){e="🌟";t="سند حقيقي";m="أنت قريب جداً. القليل من المبادرة يجعلك صانع فرصة."}
+    else if(pc>=35){e="🌱";t="على الطريق";m="بدأت تفهم، وكل موقف جديد فرصة لتتعلم أكثر."}
+    else{e="📘";t="تحتاج إلى التعلم";m="لا بأس! أعد المحاولة وانتبه إلى أثر كل قرار على كرامة الآخرين."}
+    $("emoji").textContent=e;$("title").textContent=t;$("final").textContent=ar(score);$("max").textContent=ar(MAXP);$("msg").textContent=m;
+    var cnt={d:0,r:0,t:0};DATA.forEach(function(s){cnt[s.c]++});
+    var rows=$("rows");rows.innerHTML="";
+    ["d","r","t"].forEach(function(c){
+      var r=document.createElement("div");r.className="row";
+      var a=document.createElement("span");a.textContent=CATS[c][0];
+      var b=document.createElement("b");b.textContent=ar(byCat[c])+" / "+ar(cnt[c]*10);
+      r.appendChild(a);r.appendChild(b);rows.appendChild(r);
+    });
+  }
+  $("startBtn").addEventListener("click",start);
+  $("again").addEventListener("click",start);
+  $("next").addEventListener("click",function(){
+    if(!done)return;
+    if(i>=N-1){finish()}else{i++;show()}
+  });
+})();
+</script>
+</body>
+</html>
