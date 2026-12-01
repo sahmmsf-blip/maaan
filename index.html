@@ -857,7 +857,7 @@ function renderWorkCats(){
  const box=$("#workCatsIn"); if(!box) return; box.textContent="";
  const mk=(k,label,n,icon)=>{ const b=el("button",{class:"wcat"+(WORK_CAT===k?" on":"")+(n?"":" off"),type:"button","aria-pressed":String(WORK_CAT===k),title:k?CATS.find(c=>c.k===k).t:"كل الأعمال"}); const ic=el("span",{class:"ic"}); ic.appendChild(icon); ic.appendChild(el("span",{class:"ct"},String(n))); b.append(ic,el("span",{class:"lb"},label)); b.onclick=()=>{ WORK_CAT=(WORK_CAT===k?"":k); renderWorks(); const t=$("#workCats"); if(t&&t.classList.contains("stuck")) window.scrollTo({top:t.parentElement.getBoundingClientRect().top+scrollY-(parseInt(getComputedStyle(document.documentElement).getPropertyValue("--tbh"))||64)-8,behavior:"smooth"}); }; return b; };
  const all=el("span",{class:"all"},"✦"); box.appendChild(mk("","الكل",WORKS.length,all));
- CATS.forEach(c=>{ const n=WORKS.filter(w=>(w.cats||[]).includes(c.k)).length; const im=el("img",{src:IMG[c.k],alt:"",loading:"lazy"}); box.appendChild(mk(c.k,CAT_SHORT[c.k]||c.t,n,im)); });
+ const base=WORKS.filter(w=>WORK_FILTER==="الكل"||w.type===WORK_FILTER); CATS.forEach(c=>{ const n=base.filter(w=>(w.cats||[]).includes(c.k)).length; const im=el("img",{src:IMG[c.k],alt:"",loading:"lazy"}); box.appendChild(mk(c.k,CAT_SHORT[c.k]||c.t,n,im)); });
  const on=box.querySelector(".wcat.on"); if(on&&box.scrollWidth>box.clientWidth){ const br=box.getBoundingClientRect(), r=on.getBoundingClientRect(); box.scrollLeft+= (r.left+r.width/2)-(br.left+br.width/2); }
 }
 (function(){ const set=()=>{ const t=document.querySelector(".topbar"); if(t) document.documentElement.style.setProperty("--tbh",t.offsetHeight+"px"); }; set(); addEventListener("resize",set);
