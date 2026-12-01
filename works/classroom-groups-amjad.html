@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>معاً في كل خطوة</title>
+<style>
+/* ===== الأساسيات ===== */
+:root{--b:#3b6fd4;--g:#2fb07a;--y:#ffd23f;--p:#7b4fd0;--ink:#1d2540}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;background:#16213f;font-family:Tahoma,"Segoe UI",Arial,sans-serif;color:#fff}
+button{font:inherit;cursor:pointer;border:0;color:inherit}
+/* ===== المشهد ثلاثي الأبعاد ===== */
+#stage{position:fixed;inset:0;perspective:900px;overflow:hidden;background:linear-gradient(#2a3a68,#16213f)}
+#room{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .4s ease-out;will-change:transform}
+#room>*{position:absolute;backface-visibility:hidden}
+.wall{left:-20%;top:-20%;width:140%;height:90%;transform:translateZ(-350px);transform-style:preserve-3d;background:linear-gradient(#f4e9d2,#e6d6b0 70%,#b79c6a 71%,#8d7347 100%);box-shadow:inset 0 0 200px rgba(60,40,10,.35)}
+.wall>*{position:absolute}
+/* الأرضية: مستوى أفقي حقيقي (rotateX 90) تتلاقى خطوط بلاطه عند السبورة */
+.floor{left:-50%;top:50%;width:200%;height:1000px;transform-origin:50% 0;transform:translateY(20vh) translateZ(-350px) rotateX(90deg);background:linear-gradient(rgba(40,25,10,.55),transparent 30%),repeating-linear-gradient(90deg,transparent 0 119px,rgba(0,0,0,.2) 119px 120px),repeating-linear-gradient(0deg,transparent 0 119px,rgba(0,0,0,.2) 119px 120px),#c9b48a}
+.floor::before{content:"";position:absolute;left:22%;top:4%;width:22%;height:45%;background:radial-gradient(ellipse,rgba(255,245,180,.55),transparent 70%);transform:skewX(-28deg)}
+/* إضاءة الشمس من النافذة + تعتيم الأطراف */
+.sun{left:0;top:0;width:65%;height:100%;background:radial-gradient(ellipse at 22% 38%,rgba(255,243,170,.65),rgba(255,250,225,.2) 42%,transparent 70%);z-index:1}
+#stage::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:4;background:radial-gradient(ellipse at 14% 28%,rgba(255,240,170,.22),transparent 50%),radial-gradient(ellipse at 50% 45%,transparent 55%,rgba(5,8,25,.5))}
+/* السبورة */
+#brd{left:23%;top:22%;width:54%;height:56%;border-radius:8px;border:10px solid;border-image:linear-gradient(135deg,#b88445,#6d451d 40%,#a8743a 70%,#7a4f22) 1;background:radial-gradient(ellipse at 25% 20%,rgba(255,255,255,.11),transparent 50%),radial-gradient(ellipse at 80% 85%,rgba(255,255,255,.07),transparent 40%),repeating-linear-gradient(115deg,rgba(255,255,255,.025) 0 2px,transparent 2px 7px),repeating-linear-gradient(25deg,rgba(255,255,255,.02) 0 1px,transparent 1px 5px),linear-gradient(#2f6b50,#1f4d3a);box-shadow:inset 0 0 30px rgba(0,0,0,.45),0 0 40px rgba(120,255,190,.3),0 28px 30px -8px rgba(0,0,0,.5);padding:2.5% 5%;text-align:center;cursor:pointer;overflow:hidden;transition:opacity .3s ease-out,transform .3s ease-out,filter .3s ease-out;will-change:transform,opacity}
+#brd.sw{opacity:0;transform:rotateY(12deg) scale(.96);filter:blur(4px)}
+#be{font-size:clamp(24px,4vw,56px)}#bt{color:var(--y);font-weight:bold;font-size:clamp(16px,2.6vw,34px);text-shadow:0 0 3px rgba(255,255,255,.4)}
+#bx{font-size:clamp(13px,2.1vw,28px);line-height:1.7;margin-top:1.5%;padding:0 2%;text-shadow:0 0 2px rgba(255,255,255,.35)}
+.tray{left:22.5%;top:78.5%;width:55%;height:2.2%;background:linear-gradient(#b88445,#6d451d);border-radius:3px;box-shadow:0 8px 10px rgba(0,0,0,.4)}
+/* النافذة والستائر */
+.wn{left:3%;top:20%;width:15%;height:48%;transform-origin:100% 50%;transform:rotateY(22deg)}
+.wn>*{position:absolute}
+.win{left:22.9%;top:8.3%;width:51.4%;height:75%;background:linear-gradient(#9fd8ff,#e9f7ff);border:7px solid #fff;box-shadow:0 0 0 3px #8d6b3a,inset 0 0 25px rgba(255,255,255,.8)}
+.win::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 48%,#fff 48% 52%,transparent 52%),linear-gradient(transparent 48%,#fff 48% 52%,transparent 52%)}
+.rod{left:-3%;top:2%;width:106%;height:2.5%;background:linear-gradient(#a8743a,#5a3a18);border-radius:4px;box-shadow:0 3px 4px rgba(0,0,0,.4);z-index:3}
+.cur{left:2.9%;top:4%;width:24%;height:92%;z-index:2;background:linear-gradient(rgba(0,0,0,.28),transparent 30%,rgba(0,0,0,.18)),repeating-linear-gradient(90deg,#8e2a40 0 5px,#d0566b 5px 10px,#a3344b 10px 16px);clip-path:polygon(0 0,100% 0,100% 94%,85% 100%,70% 95%,50% 100%,30% 95%,15% 100%,0 94%)}
+.cur.r{left:72%}
+.rays{left:6%;top:24%;width:26%;height:75%;background:linear-gradient(115deg,rgba(255,244,190,.5),transparent 70%);clip-path:polygon(0 0,30% 0,100% 100%,40% 100%);animation:ray 6s ease-in-out infinite;will-change:opacity;z-index:2}
+@keyframes ray{50%{opacity:.45}}
+/* ساعة وخريطة وملصق */
+.clock{left:47.5%;top:3.5%;width:5%;aspect-ratio:1;border-radius:50%;border:4px solid #4a3418;background:radial-gradient(circle,#fff 68%,transparent 70%),repeating-conic-gradient(#333 0 2deg,#fff 2deg 30deg);box-shadow:0 4px 8px rgba(0,0,0,.45)}
+.clock i{position:absolute;left:50%;bottom:50%;width:2px;background:#222;transform-origin:50% 100%;animation:spin 60s linear infinite}
+.clock i:first-child{height:36%;animation-duration:720s;width:3px}.clock i:last-child{height:42%}
+@keyframes spin{to{transform:rotate(360deg)}}
+.map{left:87%;top:11%;width:8.5%;height:18%;border:4px solid #7a5a2e;background:radial-gradient(ellipse 30% 26% at 30% 38%,#7fc47a 97%,transparent),radial-gradient(ellipse 22% 34% at 64% 58%,#d9c27a 97%,transparent),radial-gradient(ellipse 16% 14% at 76% 24%,#7fc47a 97%,transparent),radial-gradient(ellipse 14% 10% at 22% 78%,#d9c27a 97%,transparent),#6bb6e0;box-shadow:4px 6px 10px rgba(0,0,0,.4)}
+.pst{left:87.5%;top:33%;width:6.5%;height:11%;background:linear-gradient(135deg,var(--p),var(--b));border:3px solid #fff;display:grid;place-items:center;font-size:clamp(14px,3vw,32px);transform:rotate(-3deg);box-shadow:3px 5px 8px rgba(0,0,0,.4)}
+/* الرف ثلاثي الأبعاد (أعمق ومائل للداخل) */
+.shelf{left:87%;top:47%;width:9%;height:22%;transform-style:preserve-3d;transform-origin:0 50%;transform:rotateY(-20deg)}
+.shelf>*{position:absolute}
+.sb{inset:0;background:linear-gradient(#5a3a18,#7a5424);box-shadow:5px 8px 14px rgba(0,0,0,.45)}
+.ss{left:0;top:0;width:46px;height:100%;transform-origin:0 50%;transform:rotateY(-90deg);background:linear-gradient(90deg,#4a2f12,#7a5424)}
+.sp{left:0;width:100%;height:46px;transform-origin:50% 0;transform:rotateX(90deg);background:linear-gradient(#a8743a,#6d451d)}
+.bks{left:4%;right:4%;height:42%;display:flex;align-items:flex-end;gap:2%;transform-style:preserve-3d}
+.bks b{display:block;width:12%;border-radius:2px;border-right:3px solid #efe6d0;transform:translateZ(20px) rotateY(-16deg);box-shadow:3px 0 0 rgba(0,0,0,.3),inset -3px 0 3px rgba(0,0,0,.3),inset 2px 0 2px rgba(255,255,255,.3)}
+.bks b:nth-child(even){transform:translateZ(20px) rotateY(10deg)}
+.bks b.t{transform:translateZ(20px) rotate(14deg) rotateY(-10deg);transform-origin:0 100%}
+.gl{width:15%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#9fe0ff,#2b5ea7 70%);box-shadow:0 5px 5px rgba(0,0,0,.35);transform:translateZ(20px);margin-inline-start:6%}
+/* الأستاذ */
+#teacher{left:-6%;bottom:33%;width:20vh;height:42vh;transform:translateZ(-150px);will-change:transform}
+#teacher *{position:absolute}
+.tsh{left:-8%;bottom:-3%;width:116%;height:8%;background:radial-gradient(ellipse,rgba(0,0,0,.65),transparent 70%)}
+.tall{inset:0;animation:breathe 3.5s ease-in-out infinite;transform-origin:50% 100%;will-change:transform}
+@keyframes breathe{50%{transform:scaleY(1.02)}}
+.leg{top:62%;width:23%;height:36%;background:linear-gradient(90deg,#262a3c,#454a63 50%,#2b2f44);border-radius:6px 6px 3px 3px}
+.leg i{left:-8%;bottom:-3%;width:120%;height:9%;background:#17120f;border-radius:50% 50% 10% 10%}
+.tb{left:17%;top:20%;width:66%;height:46%;overflow:hidden;border-radius:42% 42% 8% 8%/20% 20% 5% 5%;background:repeating-linear-gradient(100deg,transparent 0 12%,rgba(0,0,0,.09) 12% 13%),linear-gradient(90deg,#27489a,#4a7be0 50%,#27489a);box-shadow:inset 0 -12px 14px rgba(0,0,0,.25)}
+.tb::after{content:"";position:absolute;left:48.5%;top:58%;width:3%;height:34%;background:radial-gradient(circle,#e8eaf5 45%,transparent 50%) 0 0/100% 33%}
+.sv{left:32%;top:0;width:36%;height:58%;background:#f4f6fb;clip-path:polygon(0 0,100% 0,50% 100%)}
+.cl{top:0;width:22%;height:16%;background:#fff;box-shadow:0 2px 3px rgba(0,0,0,.3);z-index:1}
+.cl.a{left:28%;clip-path:polygon(0 0,100% 0,70% 100%)}.cl.b{right:28%;clip-path:polygon(0 0,100% 0,30% 100%)}
+.tie{left:46%;top:10%;width:8%;height:46%;background:linear-gradient(90deg,#9e2f45,#d0566b,#9e2f45);clip-path:polygon(0 0,100% 0,100% 20%,70% 100%,30% 100%,0 20%);z-index:1}
+/* الذراع: عضد مثبّت عند الكتف + ساعد يدور عند المرفق + كف دائري */
+.arm{top:20.5%;width:14%;height:21%;background:linear-gradient(90deg,#1f3b82,#4a7be0 50%,#243f8c);border-radius:45% 45% 40% 40%/30% 30% 25% 25%;transform-origin:50% 12%;transition:transform .4s ease-out;will-change:transform;z-index:2}
+.arm::before{content:"";position:absolute;left:-6%;top:-10%;width:112%;height:34%;border-radius:50%;background:linear-gradient(90deg,#1f3b82,#4a7be0 50%,#243f8c)}
+.arm.l{left:9%;transform:rotate(5deg)}.arm.r{right:9%;transform:rotate(-5deg)}
+.fa{left:0;top:90%;width:100%;height:100%;background:linear-gradient(90deg,#1f3b82,#4a7be0 50%,#243f8c);border-radius:40% 40% 45% 45%/20% 20% 20% 20%;transform-origin:50% 6%;transition:transform .4s ease-out;will-change:transform}
+.arm.l .fa{transform:rotate(-5deg)}.arm.r .fa{transform:rotate(5deg)}
+.fa::before{content:"";position:absolute;left:-4%;bottom:8%;width:108%;height:7%;background:#fff;border-radius:4px}
+.fa::after{content:"";position:absolute;left:6%;bottom:-22%;width:88%;aspect-ratio:1;background:radial-gradient(circle at 40% 35%,#f6d2a8,#e0aa78);border-radius:50%}
+.talk .arm.r{transform:rotate(-14deg)}.talk .arm.r .fa{transform:rotate(80deg)}
+.nk{left:43%;top:15.5%;width:14%;height:7%;background:linear-gradient(90deg,#d9a877,#f1c79a 50%,#d9a877);z-index:2;border-radius:0 0 30% 30%}
+/* الرأس والملامح */
+.th{left:34%;top:1%;width:32%;height:17.5%;background:radial-gradient(ellipse at 50% 40%,#f6d2a8,#e8b886);border-radius:50% 50% 46% 46%/58% 58% 42% 42%;animation:sway 5s ease-in-out infinite;will-change:transform;z-index:3;box-shadow:inset -4px -6px 8px rgba(120,60,20,.2)}
+@keyframes sway{30%{transform:rotate(3deg)}70%{transform:rotate(-3deg)}}
+.ea{top:42%;width:12%;height:22%;background:#e2ac7c;border-radius:50%;z-index:-1}
+.hr{left:-3%;top:-8%;width:106%;height:55%;background:linear-gradient(120deg,#3a281c,#1c120c);clip-path:polygon(0 52%,3% 20%,20% 4%,50% 0,80% 4%,97% 20%,100% 52%,90% 38%,70% 24%,40% 22%,16% 34%)}
+.eb{top:29%;width:26%;height:6%;background:#2a1d14;border-radius:50%}
+.eb:nth-of-type(1){left:12%;transform:rotate(-5deg)}
+.ey{top:40%;width:24%;height:12%;border-radius:50%/60%;background:radial-gradient(circle closest-side,#0b0b0b 0 24%,#5a3b28 26% 100%) 50% 50%/55% 100% no-repeat,#fff;box-shadow:inset 0 2px 0 rgba(60,30,10,.6),0 1px 1px rgba(0,0,0,.25);animation:blink 4s infinite}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.ck{top:62%;width:22%;height:12%;background:radial-gradient(ellipse,rgba(240,130,120,.32),transparent 70%)}
+.ns{left:44%;top:52%;width:12%;height:18%;background:linear-gradient(90deg,transparent,rgba(150,80,35,.38));border-radius:40% 40% 50% 50%}
+.mo{left:34%;top:78%;width:32%;height:8%;background:linear-gradient(#a8353a 0 48%,#6e1b22 48% 52%,#c4524f 52%);border-radius:40% 40% 55% 55%;transform-origin:50% 0}
+.talk .mo{animation:tk .25s infinite alternate}
+@keyframes tk{to{transform:scaleY(2)}}
+/* طاولات وأغراض على الأرض مع ظلالها (قواعدها على مستوى الأرضية) */
+.dk{width:15vh;height:5vh;background:linear-gradient(#c9964a,#7a5424);border-radius:6px;bottom:38%;transform:translateZ(-40px)}
+.dk::before{content:"";position:absolute;left:8%;right:8%;top:100%;height:140%;background:linear-gradient(90deg,#444 0 4%,transparent 4% 96%,#444 96%)}
+.dk::after{content:"";position:absolute;left:-10%;right:-10%;top:215%;height:60%;background:radial-gradient(ellipse,rgba(0,0,0,.5),transparent 70%)}
+.vase{left:28%;bottom:31.5%;width:5vh;height:8vh;background:radial-gradient(circle at 35% 30%,#7bb7e8,#2b5ea7);border-radius:35% 35% 45% 45%/30% 30% 60% 60%;transform:translateZ(-60px)}
+.vase::before{content:"🌿";position:absolute;bottom:88%;left:8%;font-size:5vh;line-height:1}
+.vase::after{content:"";position:absolute;left:-25%;width:150%;top:88%;height:25%;background:radial-gradient(ellipse,rgba(0,0,0,.5),transparent 70%)}
+.bag{left:56%;bottom:30%;width:7vh;height:6vh;background:linear-gradient(rgba(0,0,0,.18),rgba(0,0,0,.18)) 50% 85%/70% 38% no-repeat,linear-gradient(#e0603a,#b3401f);border-radius:30% 30% 12% 12%;transform:translateZ(-10px)}
+.bag::before{content:"";position:absolute;left:25%;right:25%;bottom:92%;height:30%;border:3px solid #7a2a12;border-bottom:0;border-radius:50% 50% 0 0}
+.bag::after{content:"";position:absolute;left:-15%;width:130%;top:88%;height:25%;background:radial-gradient(ellipse,rgba(0,0,0,.5),transparent 70%)}
+/* الطالب من الخلف: طبقة أمامية خارج المشهد ثلاثي الأبعاد (حتى لا تقطعه الأرضية) */
+#stu{left:50%;bottom:0;width:30vh;height:26vh;margin-left:-15vh;z-index:3}
+#stu,#stu *{position:absolute}
+.ssh{left:-12%;bottom:-4%;width:124%;height:16%;background:radial-gradient(ellipse,rgba(0,0,0,.55),transparent 70%)}
+.nkS{left:41%;top:30%;width:18%;height:20%;background:linear-gradient(90deg,#c9976a,#dba97a 50%,#c9976a);border-radius:0 0 30% 30%;z-index:1}
+.bd{left:8%;top:44%;width:84%;height:56%;z-index:2;clip-path:polygon(24% 0,76% 0,94% 16%,100% 100%,0 100%,6% 16%);background:linear-gradient(90deg,rgba(0,0,0,.28),transparent 30%,transparent 70%,rgba(0,0,0,.28)),linear-gradient(transparent 50%,rgba(0,0,0,.25)),linear-gradient(90deg,transparent 49.3%,rgba(0,0,0,.25) 49.5% 50.5%,transparent 50.7%),#2fb07a}
+.sc{top:44%;width:34%;height:24%;background:radial-gradient(ellipse at 40% 30%,#4fd09a,#1d7a55);border-radius:50%;z-index:2}
+.hs{left:28%;top:40%;width:44%;height:16%;background:radial-gradient(ellipse,rgba(0,0,0,.4),transparent 70%);z-index:3}
+.co{left:33%;top:43%;width:34%;height:10%;background:linear-gradient(#6fe0ae,#2fb07a);clip-path:polygon(0 20%,12% 0,88% 0,100% 20%,88% 100%,12% 100%);z-index:3}
+.sd{left:33%;top:0;width:34%;height:40%;background:radial-gradient(ellipse at 50% 28%,#6a4a36,#2a1d14 70%);border-radius:50% 50% 46% 46%/58% 58% 42% 42%;z-index:4;box-shadow:inset 0 -8px 12px rgba(0,0,0,.5)}
+.sd .ea{top:52%;width:12%;height:18%;background:#dba97a}
+.nape{left:24%;bottom:-2%;width:52%;height:18%;background:#c9976a;clip-path:polygon(0 30%,20% 0,50% 25%,80% 0,100% 30%,80% 100%,20% 100%)}
+#hand{left:76%;bottom:28%;width:11%;height:50%;background:linear-gradient(90deg,#1b6e4c,#2fb07a 50%,#1b6e4c);border-radius:48%;transform-origin:50% 100%;transform:translateY(75%);transition:transform .45s ease-out;will-change:transform;z-index:1}
+#hand::after{content:"";position:absolute;left:5%;top:-14%;width:90%;aspect-ratio:1;background:radial-gradient(circle at 40% 35%,#f6d2a8,#e0aa78);border-radius:50%}
+#hand.up{transform:translateY(-8%) rotate(6deg)}
+.desk{left:-25%;bottom:-3%;width:150%;height:12%;background:linear-gradient(#c9964a,#8a5e26);border-radius:10px 10px 0 0;z-index:5;box-shadow:0 -10px 25px rgba(0,0,0,.4)}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:6}
+/* واجهة اللعب */
+#hud{position:fixed;top:0;left:0;right:0;margin:8px auto;width:min(96vw,1000px);z-index:10;display:flex;gap:6px;align-items:center;padding:6px 10px;background:rgba(20,30,70,.45);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.25);border-radius:18px;box-shadow:0 8px 24px rgba(0,0,0,.35);font-size:clamp(12px,1.8vw,17px)}
+#hud .bar{flex:1;height:9px;border-radius:9px;background:rgba(255,255,255,.2);overflow:hidden;margin:0 6px}
+#pb{height:100%;width:100%;background:linear-gradient(90deg,var(--g),var(--y));transform-origin:100% 50%;transform:scaleX(0);transition:transform .4s ease-out;will-change:transform}
+.ib{background:rgba(255,255,255,.18);border-radius:20px;padding:6px 12px;transition:transform .25s ease-out,background .25s}.ib:hover{transform:scale(1.06)}
+#hud .ib{background:transparent;border-radius:12px;padding:4px 10px}#hud .ib:hover{background:rgba(255,255,255,.15)}
+#hud button.ib,#hud #hs{border-inline-start:1px solid rgba(255,255,255,.22)}
+#bub{position:fixed;z-index:9;top:15vh;left:1%;max-width:18vw;background:#fff;color:var(--ink);padding:10px 14px;border-radius:16px;font-size:clamp(12px,1.5vw,16px);line-height:1.6;box-shadow:0 8px 20px rgba(0,0,0,.4);opacity:0;transform:translateY(8px);transition:opacity .3s ease-out,transform .3s ease-out}
+#bub::after{content:"";position:absolute;left:30%;top:100%;border:9px solid transparent;border-top-color:#fff}
+#bub.on{opacity:1;transform:none}
+#dock{position:fixed;z-index:9;left:0;right:0;bottom:0;padding:10px;display:flex;flex-direction:column;align-items:center;gap:8px;background:linear-gradient(transparent,rgba(10,15,35,.85) 40%);max-height:55vh;overflow:auto}
+#qp{width:min(1100px,100%);background:rgba(25,35,75,.92);border:2px solid rgba(255,255,255,.25);border-radius:20px;padding:12px 16px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.tag{color:var(--y);font-size:13px;margin-bottom:4px}.qt{font-size:clamp(15px,2.2vw,21px);font-weight:bold;margin-bottom:8px}
+.tm{height:8px;background:#ffffff30;border-radius:8px;overflow:hidden;margin-bottom:8px}.tm i{display:block;height:100%;background:#ff6b6b;transform-origin:100% 50%;animation:tmr 10s linear forwards;will-change:transform}
+@keyframes tmr{to{transform:scaleX(0)}}
+.opt{display:block;width:100%;margin:6px 0;padding:11px 14px;border-radius:14px;background:linear-gradient(135deg,var(--b),var(--p));font-size:clamp(13px,1.9vw,18px);text-align:right;min-height:44px;box-shadow:0 4px 10px rgba(0,0,0,.3);transition:transform .25s ease-out;will-change:transform}
+.opt:hover:not(:disabled){animation:pls .5s ease-out}.opt:focus-visible,.btn:focus-visible{outline:3px solid var(--y)}
+@keyframes pls{50%{transform:scale(1.03)}}
+.opt.ok{background:linear-gradient(135deg,#1fa86a,#0e7d4c)}.opt.bad{background:#c0392b;animation:shk .4s}.opt:disabled{cursor:default}
+@keyframes shk{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.btn{padding:12px 28px;border-radius:30px;background:linear-gradient(135deg,var(--y),#ff9f1c);color:var(--ink);font-weight:bold;font-size:clamp(14px,2vw,19px);box-shadow:0 6px 16px rgba(0,0,0,.4);transition:transform .25s ease-out}.btn:hover{transform:scale(1.06)}
+.scr{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:16px;background:rgba(15,22,50,.72);backdrop-filter:blur(4px);transition:opacity .4s ease-out,visibility .4s;overflow:auto}
+.scr.off{opacity:0;visibility:hidden;pointer-events:none}
+.scr h1{font-size:clamp(22px,4.5vw,46px);background:linear-gradient(90deg,var(--y),#8ef0c0);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1.5}
+.scr input{padding:12px 18px;border-radius:25px;border:3px solid var(--y);font:inherit;font-size:18px;text-align:center;width:min(300px,80vw)}
+#cert{width:min(560px,94vw);padding:22px;border:6px double var(--y);border-radius:18px;background:radial-gradient(circle,#2c3c80,#1a2552);box-shadow:0 0 40px rgba(255,210,63,.5)}
+#cert p{margin:7px 0;font-size:clamp(14px,2.2vw,19px)}.seal{font-size:54px}
+#ask .lst{width:min(520px,94vw);max-height:60vh;overflow:auto}
+#opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:8px}#opts .opt{margin:0;display:flex;align-items:center}
+.joy .arm.l{transform:rotate(14deg)}.joy .arm.l .fa{transform:rotate(-80deg)}.joy .arm.r{transform:rotate(-14deg)}.joy .arm.r .fa{transform:rotate(80deg)}.joy .tall{animation:hop .6s ease-out}@keyframes hop{40%{transform:translateY(-5%)}}
+.gs{top:33%;width:36%;height:26%;border:2.5px solid #1c120c;border-radius:50%;background:rgba(190,225,255,.2);z-index:2}.gb{left:44%;top:44%;width:12%;height:2.5px;background:#1c120c;z-index:2}
+.mo{height:9%;border-radius:10% 10% 60% 60%/10% 10% 90% 90%}
+.bdg{left:68%;top:46%;width:17%;height:12%;background:linear-gradient(var(--y) 0 24%,#fff 24%);border-radius:2px;box-shadow:0 1px 2px rgba(0,0,0,.4);z-index:2}.pen{left:16%;top:34%;width:3.5%;height:15%;background:#d0566b;border-radius:2px;z-index:2}
+#bs{margin:0}
+@media(max-width:640px){#bub{top:60px;max-width:26vw;font-size:11px;padding:6px 8px}#brd{padding:2% 3%}#hud{font-size:12px}#hud .ib{padding:3px 6px}}
+</style></head><body>
+<!-- المشهد -->
+<div id="stage"><div id="room">
+ <div class="wall">
+  <div class="sun"></div><div class="wn"><div class="rod"></div><div class="cur"></div><div class="win"></div><div class="cur r"></div></div><div class="rays"></div>
+  <div id="brd" data-a="skip"><div id="be">🏫</div><div id="bt"></div><div id="bx"></div></div><div class="tray"></div>
+  <div class="clock"><i></i><i></i></div><div class="map"></div><div class="pst">🤝</div>
+  <div class="shelf"><div class="sb"></div><div class="ss"></div><div class="sp" style="top:48%"></div><div class="sp" style="top:96%"></div>
+   <div class="bks" style="top:3%"><b style="height:80%;background:#c0455b"></b><b style="height:95%;background:#3b6fd4"></b><b style="height:70%;background:#ffd23f"></b><b style="height:88%;background:#2fb07a"></b><b style="height:60%;background:#7b4fd0" class="t"></b><span class="gl"></span></div><div class="bks" style="top:51%"><b style="height:90%;background:#2fb07a"></b><b style="height:75%;background:#c0455b"></b><b style="height:98%;background:#ffd23f"></b><b style="height:82%;background:#3b6fd4"></b><b style="height:92%;background:#7b4fd0"></b><b style="height:55%;background:#c0455b" class="t"></b></div></div>
+ </div>
+ <div class="floor"></div>
+ <div class="dk" style="left:6%"></div><div class="dk" style="left:78%"></div><div class="dk" style="left:62%;bottom:39%;transform:translateZ(-120px)"></div>
+ <div class="vase"></div><div class="bag"></div>
+ <div id="teacher"><div class="tsh"></div><div class="tall">
+  <div class="leg" style="left:27%"><i></i></div><div class="leg" style="right:27%"><i></i></div>
+  <div class="arm l"><div class="fa"></div></div>
+  <div class="tb"><div class="sv"></div><div class="cl a"></div><div class="cl b"></div><div class="tie"></div><div class="bdg"></div><div class="pen"></div></div>
+  <div class="arm r"><div class="fa"></div></div><div class="nk"></div>
+  <div class="th"><div class="ea" style="left:-7%"></div><div class="ea" style="right:-7%"></div><div class="hr"></div>
+   <div class="ck" style="left:8%"></div><div class="ck" style="right:8%"></div>
+   <div class="eb" style="left:12%;transform:rotate(-5deg)"></div><div class="eb" style="right:12%;transform:rotate(5deg)"></div>
+   <div class="ey" style="left:15%"></div><div class="ey" style="right:15%"></div><div class="gs" style="left:9%"></div><div class="gs" style="right:9%"></div><div class="gb"></div><div class="ns"></div><div class="mo"></div></div>
+ </div></div>
+</div>
+<div id="stu"><div class="ssh"></div><div id="hand"></div><div class="nkS"></div><div class="bd"></div>
+ <div class="sc" style="left:6%"></div><div class="sc" style="right:6%"></div><div class="hs"></div><div class="co"></div>
+ <div class="sd"><div class="ea" style="left:-6%"></div><div class="ea" style="right:-6%"></div><div class="nape"></div></div><div class="desk"></div></div>
+<canvas id="fx"></canvas></div>
+<!-- الواجهة -->
+<div id="hud"><span id="hg" class="ib"></span><div class="bar"><div id="pb"></div></div><span id="hs" class="ib">⭐ ٠</span>
+ <button class="ib" data-a="ask">🙋 اسأل الأستاذ</button><button class="ib" data-a="fs" id="fsb">⛶</button><button class="ib" data-a="mute" id="mu">🔊</button></div>
+<div id="bub"></div>
+<div id="dock"><div id="qp" hidden></div><button id="nx" class="btn" data-a="next" hidden></button></div>
+<div id="ask" class="scr off"><div class="lst" id="al"></div><button class="btn" data-a="close">إغلاق ✕</button></div>
+<div id="start" class="scr"><h1>معاً في كل خطوة<br>الفئات العشر المهمشة في المجتمع</h1>
+ <p style="margin:0;color:#8ef0c0;font-size:clamp(13px,2vw,18px);font-weight:bold">من عمل الطالب أمجد مؤيد عطا الله · السابع ب</p>
+ <p id="bs" hidden style="color:var(--y);font-size:clamp(14px,2.2vw,20px)"></p><input id="nm" maxlength="20" placeholder="اكتب اسمك هنا"><button class="btn" data-a="start">ابدأ الحصة 🎓</button>
+ <button class="ib" data-a="mute" id="mu2">🔊 الصوت</button></div>
+<div id="end" class="scr off"><div id="cert"><div class="seal">🏅</div><h1>شهادة تقدير</h1><p>تُمنح للطالب/ة</p><h2 id="cn" style="color:var(--y)"></h2>
+ <p id="cs"></p><p id="cd"></p><p id="cr" style="font-weight:bold;font-size:24px"></p>
+ <p>الفئات المهمشة جزء من المجتمع، ودمجها واحترامها واجبنا. «معاً في كل خطوة» تعني ألا نترك أحداً خلفنا.</p></div>
+ <button class="btn" data-a="again">العب مرة أخرى 🔄</button></div>
+
+<script>
+/* ===== بيانات الفئات: الإجابة الصحيحة دائماً أولاً ثم تُخلط عند العرض ===== */
+const INTRO='فئات موجودة بيننا لكن المجتمع أحياناً يتجاهلها أو ينظر لها بدونية. مهمتنا اليوم أن نتعرف عليها ونعرف كيف نتعامل معها باحترام وندمجها.';
+const GROUPS=[
+{n:'الأيتام',e:'👦',t:'أطفال فقدوا أباهم أو أمهم أو كليهما، وأحياناً يُنظر لهم بشفقة. يحتاجون الحب والأمان، وأن نعاملهم بشكل طبيعي دون تذكير دائم بفقدانهم.',q:[
+ {q:'ما أفضل تصرف مع زميل فقد والده؟',a:['نعامله بشكل طبيعي ونقف معه وقت الحاجة','نتجنبه حتى لا يزعل','نذكّره دائماً أنه يتيم']},
+ {q:'ماذا يحتاج الطفل اليتيم أكثر من أي شيء؟',a:['الحب والأمان والاحترام','الشفقة والتذكير الدائم بفقدانه','الابتعاد عنه']},
+ {q:'عندما يخطئ زميل يتيم في الصف، ما الأنسب؟',a:['نتعامل معه كأي طالب آخر بتوجيه لطيف','نعاتبه بشدة لأنه يتيم','نتجاهل خطأه خوفاً من زعله']}]},
+{n:'الأشخاص ذوو الإعاقة',e:'♿',t:'لديهم تحدٍّ جسدي أو حسي أو ذهني، وكثيراً ما يُهمَّشون بسبب عدم تهيئة المكان أو نظرة الناس. لديهم قدرات ومواهب كثيرة، والمطلوب تكافؤ الفرص لا الشفقة.',q:[
+ {q:'زميلك يستخدم كرسياً متحركاً، ما التصرف الصحيح؟',a:['نسأله إن كان يحتاج مساعدة ونراعي احتياجاته في الصف','نقرر عنه ما يحتاجه دون سؤاله','نبتعد عنه لأنه مختلف']},
+ {q:'كيف ندمج زميلاً من ذوي الإعاقة في اللعب؟',a:['نكيّف اللعبة لتناسبه ونشاركه','نتركه يشاهد فقط','نختار له ألعاباً سهلة جداً دون سؤاله']},
+ {q:'ما الفرق بين الشفقة والاحترام؟',a:['الشفقة تنظر من فوق، والاحترام يعامل الجميع كمتساوين','لا فرق بينهما','الشفقة أفضل من الاحترام']}]},
+{n:'كبار السن',e:'👴',t:'أصحاب خبرة وحكمة، لكن أحياناً يتم تهميشهم وعزلهم. يحتاجون الاحترام والرعاية والرفقة، وليس الاستغناء عنهم.',q:[
+ {q:'كيف نتعامل مع الجد والجدة؟',a:['نستمع لحكاياتهم ونساعدهم ونزورهم','نتركهم في غرفتهم حتى لا يزعجونا','نرفع صوتنا عليهم إذا أبطأوا']},
+ {q:'ماذا نستفيد من كبار السن في المجتمع؟',a:['خبرتهم وحكمتهم وتجاربهم','لا شيء، هم عبء','فقط الطبخ والتنظيف']},
+ {q:'جدي ينسى أشياء كثيرة، ما التصرف الصحيح؟',a:['نتعامل معه بصبر ولطف ونساعده','نضحك عليه أمام الناس','نتجنب الحديث معه']}]},
+{n:'الأسر المحتاجة',e:'🤝',t:'أسر دخلها لا يكفي لحياة كريمة، وأحياناً تُحرج عند مساعدتها. الدعم ليس مالاً فقط، بل فرص عمل وتعليم وتمكين، وبسرية تحفظ كرامتهم.',q:[
+ {q:'كيف نساعد زميلاً أسرته محتاجة دون إحراجه؟',a:['نساعده بسرية عن طريق المدرسة','نتحدث عن حالته أمام الصف','نجمع له مالاً ونصوره وننشر الفيديو']},
+ {q:'ما أفضل نوع من الدعم للأسر المحتاجة؟',a:['التمكين: تعليم وفرص عمل ودعم مستمر بكرامة','إعطاؤهم مالاً مرة واحدة فقط','نشر قصصهم لجمع التبرعات']},
+ {q:'صديقك محتاج ولا يستطيع شراء كتاب المدرسة، ماذا تفعل؟',a:['أشارك كتابي معه أو أساعده بسرية','أخبر كل الصف بحالته','لا أهتم لأنها ليست مشكلتي']}]},
+{n:'المرضى',e:'🏥',t:'يحتاجون العلاج والدعم النفسي والزيارة والاطمئنان، وأحياناً يُنسَون أو يُتجنَّبون بسبب مرضهم. الكلام الطيب يخفف عنهم الكثير.',q:[
+ {q:'صديقك في المستشفى، ما أفضل شيء تفعله؟',a:['تتصل به أو تزوره وترسل له رسالة تشجيع','تنتظر حتى يشفى تماماً ثم تزوره','تخبره أن حالته خطيرة']},
+ {q:'ما أثر الكلمة الطيبة على المريض؟',a:['تخفف عنه وتقوّي معنوياته','لا تأثير لها','تجعله يتعب أكثر']},
+ {q:'إذا كان مرض شخص معدياً، ما التصرف الصحيح؟',a:['نطمئن عليه من بعيد (هاتف/رسالة) دون قطع العلاقة','نقطع كل تواصل معه','نتحدث عنه بسوء']}]},
+{n:'الأرامل والمطلقات',e:'👩',t:'نساء يتحملن مسؤولية الأسرة وحدهن، وكثيراً ما يتعرضن للكلام الجارح والتهميش. يحتجن الاحترام والدعم بالتعليم والعمل.',q:[
+ {q:'ما التصرف الصحيح تجاه أم تعيل أطفالها وحدها؟',a:['نحترمها وندعمها ولا نتكلم عنها بسوء','نتحدث عنها في المجالس','نتجاهلها']},
+ {q:'ماذا تحتاج المرأة المعيلة للأسرة؟',a:['الاحترام وفرص العمل والدعم','الشفقة والتحدث عنها','أن يبتعد الناس عنها']},
+ {q:'سمعت شخصاً يتحدث بسوء عن أم صديقك المطلقة، ماذا تفعل؟',a:['أدافع عنها وأرفض الكلام السيئ','أشارك في الحديث','أبقى صامتاً']}]},
+{n:'أبناء الشهداء',e:'🎖️',t:'فقدوا أحد والديهم دفاعاً عن الوطن. يستحقون التقدير والرعاية والاحترام وتكريم ذكرى والدهم، لا التهميش أو التجنب.',q:[
+ {q:'كيف نتعامل مع ابن شهيد في صفنا؟',a:['نفتخر به ونحترمه ونقف معه','نتجنب الحديث معه تماماً','نذكّره بفقدان والده دائماً']},
+ {q:'ماذا نقدم لأبناء الشهداء؟',a:['التقدير والرعاية والاحترام','الشفقة فقط','لا شيء']},
+ {q:'ما معنى «الشهيد»؟',a:['من يضحي بحياته دفاعاً عن وطنه وشعبه','أي شخص','شخص عادي']}]},
+{n:'اللاجئون والنازحون',e:'🧳',t:'تركوا بلادهم بسبب الحروب والظروف الصعبة، وأحياناً يُهمَّشون في المجتمع الجديد. يحتاجون الأمان والاندماج والصداقة، وأغلبهم أطفال مثلنا.',q:[
+ {q:'زميلك الجديد لاجئ في صفك، ما أفضل تصرف؟',a:['نرحب به ونصادقه ونساعده على الاندماج','نتجاهله لأنه غريب','نناديه بألقاب بلده']},
+ {q:'لماذا يترك اللاجئ بلده؟',a:['بسبب الحروب والظروف الصعبة والبحث عن الأمان','لأنه يحب السفر','لأنه لا يحب بلده']},
+ {q:'كيف ندمج زميلاً لاجئاً في الصف؟',a:['نعلّمه عاداتنا ونتعلم منه ونتعاون','نطلب منه أن ينسى ثقافته','نتركه وحده']}]},
+{n:'المشردون (بلا مأوى)',e:'🏠',t:'لا يجدون مأوى ولا طعاماً، وهم من أكثر الفئات تهميشاً. يحتاجون الحماية والكرامة والمساعدة، وأحياناً كلمة طيبة وابتسامة تكفي.',q:[
+ {q:'رأيت شخصاً بلا مأوى في الشارع، ما التصرف الأنسب؟',a:['نساعده بما نقدر أو نبلغ من يستطيع مساعدته، باحترام','نمر بسرعة ونتجاهله','نسخر منه']},
+ {q:'ما أهم شيء يحتاجه المشرد؟',a:['الكرامة والاحترام إلى جانب المساعدة','المال فقط','الابتعاد عن الناس']},
+ {q:'لماذا يعيش بعض الناس بلا مأوى؟',a:['لظروف قاسية خارجة عن إرادتهم','لأنهم كسالى','لأنهم لا يستحقون السكن']}]},
+{n:'العاملون ذوو الدخل المحدود',e:'🛠️',t:'يعملون بشقاء لتأمين حياتهم، وأحياناً يُنظر لهم بدونية بسبب عملهم أو دخلهم. لهم حقوق: أجر عادل واحترام ومعاملة إنسانية، ولا يجوز احتقار أي عمل شريف.',q:[
+ {q:'كيف نتعامل مع العاملين في مدرستنا وحيّنا؟',a:['نشكرهم ونحترمهم ونحافظ على نظافة المكان','نرفع أصواتنا عليهم','لا نلقي لهم سلاماً']},
+ {q:'هل أي عمل شريف يستحق الاحترام؟',a:['نعم، كل عمل شريف يستحق الاحترام','لا، بعض الأعمال محقرة','فقط الأعمال المكتبية']},
+ {q:'عامل النظافة في مدرستك، ما واجبك تجاهه؟',a:['أشكره وأحترمه وأحافظ على نظافة المدرسة','أتجنبه','أترك له كل شيء دون مساعدة']}]}
+];
+/* أسئلة التحدي السريع (بعد كل 3 فئات) */
+const CH=[
+ {q:'أي عبارة تعبّر عن روح مبادرة «معاً في كل خطوة»؟',a:['لا نترك أحداً خلفنا','كل واحد لنفسه','نهتم بالأقوياء فقط']},
+ {q:'ما أفضل ردة فعل عندما ترى زميلاً يُستبعد من اللعب؟',a:['أدعوه للمشاركة معنا','أتجاهل الأمر','أضحك معهم']},
+ {q:'ماذا يعني دمج الفئات المهمشة؟',a:['إشراكهم في الحياة بكرامة وحقوق متساوية','إبعادهم عن الناس','إعطاؤهم مالاً فقط']}];
+/* بنك «اسأل الأستاذ» */
+const ASK=[
+ ['شو يعني فئة مهمشة؟','فئة موجودة في المجتمع لكن الناس أحياناً يتجاهلوها أو ينظروا لها بدونية، فتصير معزولة عن المشاركة الكاملة في الحياة.'],
+ ['ليش لازم نهتم بهذه الفئات؟','لأنهم جزء من المجتمع ولهم حقوق، ومجتمعنا يقوى بكل أفراده، وكل إنسان مهم.'],
+ ['كيف أقدر أساعد وأنا طالب؟','بأشياء صغيرة: احترام، مساعدة زميل، مشاركة، تطوع، وعدم التنمر. الأفعال الصغيرة تصنع فرقاً كبيراً.'],
+ ['شو الفرق بين الشفقة والاحترام؟','الشفقة تنظر للشخص من فوق، أما الاحترام فيعامل الجميع كمتساوين في الكرامة والحقوق.'],
+ ['هل المساعدة بالفلوس بس؟','لا، أحياناً تكون بالوقت والكلمة الطيبة والصداقة والاستماع، وأحياناً بالدفاع عن الشخص أمام الآخرين.'],
+ ['كيف أتعامل مع زميل يتعرض للتنمر؟','أوقف المتنمر بأمان، أبلّغ المعلم، وأقف مع الزميل. الوقوف معه أهم من السكوت.'],
+ ['هل التهميش يأثر على نفسية الشخص؟','نعم، يمكن أن يسبب حزناً ووحدة وضعف ثقة. لذلك الدمج والاحترام مهمّان جداً لصحة الشخص النفسية.']];
+const PRAISE=['أحسنت! إجابة رائعة 👏','ممتاز! أنت تفهم معنى الاحترام 🌟','برافو! هذا هو التصرف الصحيح 🎉','عمل رائع، استمر! 💪'];
+
+/* ===== أسئلة إضافية ===== */
+const MORE=[
+[{q:'ماذا نفعل في يوم الأم أو الأب بوجود زميل يتيم؟',a:['نراعي مشاعره ونشركه دون إحراجه','نطلب منه أن يتحدث عن والديه أمام الجميع','نمنعه من المشاركة في الاحتفال']},{q:'ما معنى كفالة اليتيم؟',a:['رعايته والإنفاق عليه وتربيته بمحبة','أخذ ماله','تركه يدبّر أمره وحده']}],
+[{q:'ما الأسلوب الأنسب للحديث مع شخص من ذوي الإعاقة؟',a:['نخاطبه باحترام ونتحدث معه مباشرة','نتحدث عنه وكأنه غير موجود','نناديه بألقاب مسيئة']},{q:'ما معنى «تكافؤ الفرص»؟',a:['أن يحصل الجميع على الفرصة نفسها مع توفير ما يلزمهم','أن نعطي الفرص للأقوياء فقط','أن نتجاهل احتياجات الأفراد']}],
+[{q:'جدتك تحتاج مساعدة في حمل الأغراض، ماذا تفعل؟',a:['أساعدها بلطف وأبتسم لها','أنتظر حتى تطلب بصوت عالٍ','أتجاهلها لأنني مشغول']},{q:'كيف نُشعر كبار السن بأنهم جزء من العائلة؟',a:['نشركهم في الحوار والمناسبات ونسأل عن رأيهم','نبعدهم عن المناسبات','نقاطع حديثهم دائماً']}],
+[{q:'ما معنى أن نحافظ على «كرامة» المحتاج؟',a:['أن نساعده دون جرح مشاعره أو التشهير به','أن نعلن مساعدتنا له أمام الناس','أن نمنّ عليه بما قدّمناه']},{q:'أي تصرف مفيد لأسرة فقدت مصدر دخلها؟',a:['مساعدتها على إيجاد عمل ودعمها في الأثناء','لومها على وضعها','تجنب الحديث معها']}],
+[{q:'ماذا تقول لزميل غاب عن المدرسة بسبب مرضه؟',a:['اشتقنا لك، نتمنى لك الشفاء العاجل','أنت متأخر عن الدروس كثيراً','لا أقول شيئاً']},{q:'كيف نساعد زميلاً مريضاً بعد عودته للمدرسة؟',a:['نشاركه الدروس التي فاتته ونتفهّم تعبه','نعاتبه على غيابه','نبتعد عنه كي لا يتعبنا']}],
+[{q:'عندما تعمل امرأة لتعيل أسرتها، كيف ننظر إلى ذلك؟',a:['باحترام وتقدير لجهدها','بسخرية','بتجاهل']},{q:'ما الذي يساعد الأرملة على تأمين مستقبل أولادها؟',a:['التعليم والتدريب وفرص العمل المناسبة','أن نلومها على وضعها','أن نتجنبها']}],
+[{q:'كيف نكرّم ذكرى الشهداء مع احترام مشاعر أبنائهم؟',a:['بالتقدير والرعاية والمشاركة معهم في المناسبات الوطنية','بتذكيرهم بفقدهم في كل مناسبة','بتجاهل الموضوع تماماً']},{q:'طالب من أبناء الشهداء متفوق في دراسته، ما التصرف الجميل؟',a:['نشجعه ونفرح بنجاحه','نحسده','نقلل من إنجازه']}],
+[{q:'ما الذي يحتاجه الطفل النازح في أيامه الأولى بمدرسة جديدة؟',a:['صديق يرحّب به ويرافقه','أن يُترك وحيداً','أن يُعامل كغريب']},{q:'زميل نازح يتحدث بلهجة مختلفة عنا، كيف نتصرف؟',a:['نحترم لهجته ونتعلم منه كلمات جديدة','نسخر من طريقة كلامه','نطلب منه أن يتوقف عن الكلام']}],
+[{q:'أي جهة يمكن أن تساعد من لا مأوى له؟',a:['الجمعيات الخيرية ودور الإيواء والجهات المختصة','لا أحد يستطيع المساعدة','لا جهة أبداً']},{q:'ما أبسط ما نقدمه لشخص بلا مأوى؟',a:['كلمة طيبة ومعاملة محترمة مع ما نستطيع من مساعدة','النظرة المتعالية','الابتعاد بسرعة']}],
+[{q:'ماذا يعني «الأجر العادل»؟',a:['أن يُدفع للعامل مقابل جهده وفي وقته','أن نؤخر راتبه','أن ننقص حقه']},{q:'سائق الباص أوصلك بأمان، ما التصرف اللطيف؟',a:['أشكره وأبتسم له','أتجاهله','أنتقده أمام الجميع']}]];
+MORE.forEach((m,i)=>GROUPS[i].q.push(...m));
+CH.push(
+ {q:'متى تكون المساعدة أجمل؟',a:['عندما تحفظ كرامة من نساعده','عندما نعلنها أمام الجميع','عندما ننتظر مقابلاً']},
+ {q:'ما أول خطوة لمحاربة التهميش؟',a:['أن نحترم كل إنسان ونستمع إليه','أن نتجاهل المشكلة','أن نلوم الفئات المهمشة']},
+ {q:'سمعت زميلاً يسخر من شخص بسبب ظروفه، ماذا تفعل؟',a:['أطلب منه التوقف وأقف مع زميلي','أضحك معه','أبقى ساكتاً']});
+/* ===== أدوات ===== */
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
+const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+let S={i:0,score:0,ok:0,ans:true},steps=[],busy=false,tw=0,tm=0,bt=0,muted=false,name='',AC=null,handT=0;
+const T=$('#teacher');
+
+/* ===== الصوت (Web Audio) ===== */
+function tone(f,d,t,ty){if(muted)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain(),s=AC.currentTime+(t||0);o.type=ty||'sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,s);g.gain.exponentialRampToValueAtTime(.25,s+.02);g.gain.exponentialRampToValueAtTime(.0001,s+d);o.connect(g);g.connect(AC.destination);o.start(s);o.stop(s+d+.05)}catch(e){}}
+const sOk=()=>[523,659,784].forEach((f,i)=>tone(f,.3,i*.12));
+const sBad=()=>{tone(330,.25,0,'triangle');tone(247,.35,.2,'triangle')};
+
+/* ===== جزيئات النجوم (حلقة شرطية) ===== */
+const cv=$('#fx'),cx=cv.getContext('2d');let P=[],raf=0;
+function burst(){try{if(cv.width!==innerWidth||cv.height!==innerHeight){cv.width=innerWidth;cv.height=innerHeight}
+ const n=Math.min(40,60-P.length);for(let i=0;i<n;i++)P.push({x:cv.width/2,y:cv.height*.55,vx:(Math.random()-.5)*12,vy:-Math.random()*11-2,l:1,r:10+Math.random()*14});
+ if(!raf)raf=requestAnimationFrame(loop)}catch(e){}}
+function loop(){cx.clearRect(0,0,cv.width,cv.height);P=P.filter(p=>p.l>0);
+ P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.28;p.l-=.017;cx.globalAlpha=p.l;cx.font=p.r+'px serif';cx.fillStyle='#ffd23f';cx.fillText('★',p.x,p.y)});
+ if(P.length)raf=requestAnimationFrame(loop);else{raf=0;P=[];cx.clearRect(0,0,cv.width,cv.height)}}
+
+/* ===== بارالاكس (≈30 مرة/ثانية) ===== */
+let lt=0;addEventListener('mousemove',e=>{const n=Date.now();if(n-lt<33)return;lt=n;const r=$('#room');
+ r.style.setProperty('--ry',((e.clientX/innerWidth-.5)*4).toFixed(2)+'deg');r.style.setProperty('--rx',(-(e.clientY/innerHeight-.5)*3).toFixed(2)+'deg')});
+
+/* ===== الكتابة التدريجية والفقاعة ===== */
+let skipT=null;
+function type(txt,done){clearInterval(tw);const el=$('#bx');let i=0;T.classList.add('talk');
+ const f2=()=>{clearInterval(tw);skipT=null;el.textContent=txt;T.classList.remove('talk');done&&done()};skipT=f2;
+ tw=setInterval(()=>{i+=2;el.textContent=txt.slice(0,i);if(i>=txt.length)f2()},35)}
+function say(t){const b=$('#bub');b.textContent=t;b.classList.add('on');clearTimeout(bt);bt=setTimeout(()=>b.classList.remove('on'),9000)}
+
+/* ===== مسار اللعبة ===== */
+function build(){steps=[{t:'intro'}];GROUPS.forEach((g,gi)=>{steps.push({t:'ex',g:gi});g.q.forEach((_,qi)=>steps.push({t:'q',g:gi,i:qi}));if((gi+1)%3===0){const c=gi/3|0;steps.push({t:'ch',k:c*2,g:gi},{t:'ch',k:c*2+1,g:gi})}})}
+function hud(){const s=steps[S.i]||{g:9,k:2};const g=s.t==='intro'?0:s.g+1;
+ $('#hg').textContent=g?'الفئة '+ar(g)+' من ١٠':'مقدمة';$('#hs').textContent='⭐ '+ar(S.score);$('#pb').style.transform='scaleX('+Math.min(S.i/steps.length,1)+')'}
+function fit(txt){const b=$('#brd'),el=$('#bx');el.style.fontSize='';el.textContent=txt;let fs=parseFloat(getComputedStyle(el).fontSize);while(b.scrollHeight>b.clientHeight+1&&fs>9){fs-=1;el.style.fontSize=fs+'px'}el.textContent=''}
+function board(e,t,x,btn){$('#be').textContent=e;$('#bt').textContent=t;$('#bx').textContent='';$('#qp').hidden=true;$('#nx').hidden=true;
+ fit(x);type(x,()=>{$('#nx').textContent=btn;$('#nx').hidden=false})}
+function render(){const s=steps[S.i];if(!s)return end();hud();$('#nx').hidden=true;
+ if(s.t==='intro'){say('أهلاً '+name+'! هيا نبدأ حصتنا 👋');board('🏫','ما هي الفئات المهمشة؟',INTRO,'التالي ◀')}
+ else if(s.t==='ex'){const g=GROUPS[s.g];say('لنتعرّف على فئة: '+g.n);board(g.e,g.n,g.t,'ابدأ الأسئلة ◀')}
+ else showQ(s)}
+function showQ(s){const ch=s.t==='ch',q=ch?CH[s.k]:GROUPS[s.g].q[s.i];
+ if(ch){$('#be').textContent='⚡';$('#bt').textContent='تحدٍّ سريع!';$('#bx').textContent='10 ثوانٍ ونقاط مضاعفة!'}
+ const o=shuf(q.a.map((t,i)=>({t,c:i===0})));
+ $('#qp').innerHTML=(ch?'<div class="tag">⚡ تحدٍّ سريع — ٢٠ نقطة</div><div class="tm"><i></i></div>':'<div class="tag">سؤال '+ar(s.i+1)+' من '+ar(GROUPS[s.g].q.length)+'</div>')+
+  '<div class="qt">'+q.q+'</div><div id="opts">'+o.map(x=>'<button class="opt" data-a="ans" data-c="'+(x.c?1:0)+'">'+x.t+'</button>').join('')+'</div>';
+ $('#qp').hidden=false;$('#nx').hidden=true;S.ans=false;S.cor=q.a[0];S.ch=ch;
+ clearTimeout(tm);if(ch)tm=setTimeout(()=>fin(false,null,true),10000)}
+function fin(right,btn,timeout){if(S.ans)return;S.ans=true;clearTimeout(tm);
+ $$('#opts .opt').forEach(b=>{b.disabled=true;if(b.dataset.c==='1')b.classList.add('ok')});
+ if(btn&&!right)btn.classList.add('bad');
+ if(right){S.score+=S.ch?20:10;S.ok++;S.st=(S.st|0)+1;sOk();burst();T.classList.add('joy');setTimeout(()=>T.classList.remove('joy'),1500);say(S.st>=3?'🔥 '+ar(S.st)+' إجابات صحيحة متتالية! أنت بطل':PRAISE[Math.random()*4|0])}
+ else{S.st=0;sBad();say((timeout?'انتهى الوقت! ':'')+'الإجابة الصحيحة: '+S.cor+'. لا بأس، المحاولة تعلّمنا! 💙')}
+ hud();const last=S.i===steps.length-1;$('#nx').textContent=last?'عرض الشهادة 🏆':'التالي ◀';$('#nx').hidden=false}
+function next(){if(busy)return;busy=true;skipT=null;clearInterval(tw);T.classList.remove('talk');const b=$('#brd');b.classList.add('sw');
+ setTimeout(()=>{S.i++;render();b.classList.remove('sw');busy=false},300)}
+function end(){clearTimeout(tm);hud();$('#pb').style.transform='scaleX(1)';$('#qp').hidden=true;$('#nx').hidden=true;
+ const nq=GROUPS.reduce((a,g)=>a+g.q.length,0),tot=nq+CH.length,max=nq*10+CH.length*20,p=S.ok/tot;
+ $('#cn').textContent=name;$('#cs').textContent='النقاط: '+ar(S.score)+' من '+ar(max)+' — الإجابات الصحيحة: '+ar(S.ok)+' من '+ar(tot);
+ $('#cr').textContent=p>=.9?'ممتاز 🌟':p>=.75?'جيد جداً 👍':p>=.55?'جيد 🙂':'حاول مرة أخرى 💪';
+ try{const bst=+localStorage.getItem('mbs')||0;if(S.score>bst)localStorage.setItem('mbs',S.score)}catch(x){}
+ try{$('#cd').textContent='⭐'.repeat(p>=.9?3:p>=.6?2:1)+'  '+new Date().toLocaleDateString('ar')}catch(x){}
+ $('#end').classList.remove('off');sOk();burst();setTimeout(burst,500);setTimeout(burst,1000)}
+function start(){name=$('#nm').value.trim()||'الطالب';build();S={i:0,score:0,ok:0,ans:true};busy=false;$('#start').classList.add('off');$('#end').classList.add('off');render();T.classList.add('joy');setTimeout(()=>T.classList.remove('joy'),1500)}
+function again(){clearTimeout(tm);clearInterval(tw);skipT=null;$('#end').classList.add('off');$('#start').classList.remove('off');$('#bub').classList.remove('on');$('#qp').hidden=true;$('#nx').hidden=true;$('#bx').textContent='';$('#bt').textContent='';$('#be').textContent='🏫';S={i:0,score:0,ok:0,ans:true};hud();showBest();}
+function showBest(){try{const v=+localStorage.getItem('mbs')||0,el=$('#bs');if(v){el.textContent='🏆 أفضل نتيجة: '+ar(v)+' نقطة';el.hidden=false}}catch(x){}}
+function openAsk(){$('#hand').classList.add('up');$('#al').innerHTML=ASK.map((a,i)=>'<button class="opt" data-a="aq" data-i="'+i+'">'+a[0]+'</button>').join('');$('#ask').classList.remove('off')}
+function closeAsk(){$('#ask').classList.add('off');clearTimeout(handT);handT=setTimeout(()=>$('#hand').classList.remove('up'),600)}
+
+/* ===== تفويض الأحداث (مستمع واحد) ===== */
+document.addEventListener('click',e=>{try{const b=e.target.closest('[data-a]');if(!b)return;
+ if(AC&&AC.state==='suspended')AC.resume();
+ switch(b.dataset.a){
+  case 'start':start();break;case 'next':next();break;case 'again':again();break;
+  case 'ans':fin(b.dataset.c==='1',b);break;
+  case 'ask':openAsk();break;case 'close':closeAsk();break;
+  case 'aq':say(ASK[+b.dataset.i][1]);closeAsk();T.classList.add('talk');setTimeout(()=>T.classList.remove('talk'),2000);break;
+  case 'skip':skipT&&skipT();break;
+  case 'fs':{const d=document,e=d.documentElement;if(d.fullscreenElement)d.exitFullscreen();else if(e.requestFullscreen)e.requestFullscreen().then(()=>{try{screen.orientation.lock('landscape').catch(()=>{})}catch(x){}}).catch(()=>{});break}
+  case 'mute':muted=!muted;$('#mu').textContent=$('#mu2').textContent=muted?'🔇':'🔊';break}
+ }catch(err){console.error(err)}});
+hud();
+</script>
+<script>
+/* إصلاح الارتفاع داخل الماسنجر/الواتساب (بدون إطلاق حدث resize لتفادي حلقة لا نهائية) */
+(function(){
+ function fixH(){var h=window.innerHeight+'px';document.documentElement.style.height=h;document.body.style.height=h}
+ showBest();
+ addEventListener('keydown',function(ev){var st=document.getElementById('start');if(ev.key==='Enter'&&!st.classList.contains('off')){start();return}
+  if(!document.getElementById('ask').classList.contains('off'))return;
+  var n=ev.key>='1'&&ev.key<='3'?+ev.key:0;
+  if(n){var o=document.querySelectorAll('#opts .opt')[n-1];if(o&&!o.disabled)o.click()}
+  else if(ev.key==='Enter'||ev.key===' '){var t=document.activeElement.tagName,nx=document.getElementById('nx');if(!nx.hidden&&t!=='INPUT'&&t!=='BUTTON'){ev.preventDefault();nx.click()}}});
+ if(!document.fullscreenEnabled)document.getElementById('fsb').hidden=true;fixH();addEventListener('resize',fixH);addEventListener('orientationchange',fixH);setTimeout(fixH,1000);
+})();
+</script></body></html>
