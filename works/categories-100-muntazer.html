@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>فئات الأطفال المهمّشين في التعليم: 10 فئات و100 فئة فرعية</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FBF3E4;--card:#fff;--ink:#1D2B3A;--mut:#46535F;--acc:#C24A25;--line:#EADFC8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14110d;--card:#201b15;--ink:#F3E9D8;--mut:#C9BCA6;--acc:#F08A61;--line:#3a3128}}
+:root[data-theme="dark"]{--bg:#14110d;--card:#201b15;--ink:#F3E9D8;--mut:#C9BCA6;--acc:#F08A61;--line:#3a3128}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Tajawal',Tahoma,Arial,sans-serif;line-height:1.6}
+main{max-width:720px;margin:0 auto;padding:28px 18px 48px}
+h1{font-size:30px;line-height:1.25;margin:0 0 8px;font-weight:800}
+.lead{color:var(--mut);margin:0 0 24px}
+section{background:var(--card);border-radius:18px;padding:18px 18px 8px;margin-bottom:16px}
+.head{display:flex;gap:12px;align-items:flex-start}
+.n{flex:none;width:38px;height:38px;border-radius:50%;background:var(--acc);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+h2{margin:0;font-size:20px;line-height:1.35;font-weight:800}
+ol{margin:12px 0 0;padding:0;list-style:none;counter-reset:c}
+li{counter-increment:c;display:flex;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:17px}
+li::before{content:counter(c);flex:none;width:24px;color:var(--acc);font-weight:800;text-align:center}
+.by{display:inline-block;max-width:100%;margin:-10px 0 22px;padding:3px 14px;border-radius:99px;border:2px solid var(--acc);color:var(--acc);font-weight:800;font-size:clamp(13px,3.6vw,16px);overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<main>
+<h1>الأطفال المهمّشون في التعليم</h1>
+<p class="lead">عشر فئات رئيسية، وتحت كل فئة عشر فئات فرعية.</p><p class="by">من عمل الطالب منتظر حسام الدين إسماعيل · السابع ب</p>
+<div id="list"></div>
+</main>
+<script>
+var D=[["أطفال الأسر فقيرة الدخل", ["أسر تحت خط الفقر", "أسر كثيرة العدد", "أسر المعيل فيها عاطل عن العمل", "أسر تعيلها أم وحدها", "سكان العشوائيات", "سكان الأرياف النائية", "أسر مثقلة بالديون", "متضررو الأزمات الاقتصادية", "أبناء عمال المياومة", "أسر بلا سكن ثابت"]], ["المنتمون لأقليات عرقية أو لغوية أو اجتماعية", ["أقليات عرقية", "أقليات لغوية", "أقليات دينية", "شعوب أصلية", "البدو والرُّحَّل", "طبقات اجتماعية مهمّشة", "مجتمعات الغجر والنَّوَر", "ناطقون بلهجات غير معتمدة في التعليم", "أبناء الجاليات المهاجرة", "مجتمعات معزولة جغرافيًا"]], ["اللاجئون والعائدون وغير المسجلين", ["لاجئون في المخيمات", "لاجئون في المدن", "نازحون داخليًا", "عائدون إلى بلدهم", "عديمو الجنسية", "أطفال بلا وثائق ثبوتية", "أطفال غير مصحوبين بذويهم", "أطفال منفصلون عن أسرهم", "أطفال طالبو لجوء", "أبناء مهاجرين غير نظاميين"]], ["الأطفال في دور الرعاية والتأهيل والمقيدون في حركتهم", ["أطفال دور الإيواء", "أطفال مراكز الأحداث", "مرضى المستشفيات طويلو الإقامة", "أطفال مراكز التأهيل", "أطفال دور الرعاية الاجتماعية", "أطفال مراكز الحماية من العنف", "أطفال محتجزون", "مقيدون في منازلهم لعجز حركي", "أطفال مناطق الحصار والحواجز", "أطفال الأسر البديلة والحاضنة"]], ["الأطفال ذوو الإعاقة", ["إعاقة حركية", "إعاقة بصرية", "إعاقة سمعية", "إعاقة ذهنية", "اضطراب طيف التوحد", "صعوبات التعلم", "فرط الحركة وتشتت الانتباه", "اضطرابات النطق واللغة", "إعاقات متعددة", "أمراض مزمنة مسببة للعجز"]], ["غير الملتحقين بالمدرسة والأطفال العاملون", ["عمالة في الزراعة", "عمالة في الورش والمصانع", "التسول وبيع الأرصفة", "العمل المنزلي", "العمل في المحاجر والبناء", "أطفال الشوارع", "متسربون من المدرسة", "أطفال لم يلتحقوا أصلًا", "أطفال مستغلّون أو مجنّدون", "أطفال منقطعون لفترات طويلة"]], ["من يعانون عدم المساواة في النوع الاجتماعي", ["بنات محرومات من الدراسة", "فتيات متزوجات مبكرًا", "فتيات حوامل أو أمهات", "فتيات مكلّفات برعاية الأسرة", "أولاد مدفوعون لسوق العمل", "طالبات في مدارس غير آمنة", "فتيات بعيدات عن المدرسة", "ضحايا عنف مدرسي قائم على النوع", "طلبة محرومون من تخصصات بسبب جنسهم", "مناهج وكتب متحيزة"]], ["الموهوبون والجيل الأول من المتعلمين ومن لا يجدون تحفيزًا", ["موهوبون عقليًا", "موهوبون في الفنون", "موهوبون في الرياضة", "متفوقون في العلوم", "الجيل الأول من المتعلمين", "أبناء الأميين", "أسر لا تحفّز على الدراسة", "متسربون لفقدان الدافعية", "متفوقون محبَطون", "موهوبون من أسر فقيرة"]], ["المتضررون من المخدرات في محيطهم", ["أبناء متعاطين", "أطفال في أحياء الترويج", "أطفال معرّضون للإغراء بالتعاطي", "أطفال متعاطون", "أبناء مسجونين في قضايا المخدرات", "ضحايا عنف من متعاطٍ", "أطفال مستغَلّون في الترويج", "أطفال تأثروا بالتعاطي أثناء الحمل", "أسر مفككة بسبب الإدمان", "أطفال بحاجة لدعم نفسي بسبب محيطهم"]], ["الأيتام وفاقدو السند الأسري ومن يعانون التجاهل", ["يتيم الأب", "يتيمة الأم أو يتيمها", "يتيم الأبوين", "مجهولو النسب", "أبناء الطلاق المتروكون", "أبناء المسجونين", "أبناء المفقودين", "أطفال تخلّى عنهم ذووهم", "أطفال معرّضون للإهمال", "أطفال عند أقارب غير قادرين على رعايتهم"]]];
+var el=document.getElementById('list');
+D.forEach(function(d,i){
+ var s=document.createElement('section');
+ var h='<div class="head"><div class="n">'+(i+1)+'</div><h2>'+d[0]+'</h2></div><ol>';
+ d[1].forEach(function(x){h+='<li>'+x+'</li>'});
+ s.innerHTML=h+'</ol>';el.appendChild(s);
+});
+</script>
+</body>
+</html>
