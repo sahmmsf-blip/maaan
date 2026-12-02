@@ -1,0 +1,3799 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ماذا ستفعل؟ — دليل المواقف والقرارات الإنسانية في المدرسة</title>
+  <style>
+    :root {
+      --bg-page: #f8fafc;
+      --bg-soft: #f1f5f9;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --ink-muted: #475569;
+      --ink-subtle: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+
+      --brand: #0f766e;
+      --brand-dark: #115e59;
+      --brand-soft: #f0fdfa;
+      --brand-border: #99f6e4;
+
+      --accent-blue: #1d4ed8;
+      --accent-blue-soft: #eff6ff;
+      --accent-amber: #b45309;
+      --accent-amber-soft: #fffbeb;
+      --accent-rose: #be123c;
+      --accent-rose-soft: #fff1f2;
+      --accent-emerald: #15803d;
+      --accent-emerald-soft: #f0fdf4;
+
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-xl: 24px;
+
+      --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-sm: 0 4px 12px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 10px 24px rgba(15, 23, 42, 0.07);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', 'Tajawal', 'Segoe UI', Tahoma, Arial, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--ink);
+      line-height: 1.7;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    @media (min-width: 640px) {
+      .container {
+        padding: 0 24px;
+      }
+    }
+
+    /* الشريط العلوي للتطبيق */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-xs);
+    }
+
+    .header-inner {
+      min-height: 68px;
+      padding: 10px 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius-md);
+      background: var(--brand-soft);
+      border: 1px solid var(--brand-border);
+      color: var(--brand);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    .brand-subtitle {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    .nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-item {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-muted);
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .nav-item:hover {
+      background: var(--bg-soft);
+      color: var(--ink);
+    }
+
+    .nav-item.active {
+      background: var(--brand-soft);
+      color: var(--brand-dark);
+      border-color: var(--brand-border);
+    }
+
+    .header-tools {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .quiet-counter {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      color: var(--ink-muted);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .btn-icon-quiet {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-muted);
+      padding: 6px 11px;
+      border-radius: var(--radius-sm);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background-color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .btn-icon-quiet:hover {
+      background: var(--bg-soft);
+      border-color: var(--border-strong);
+      color: var(--ink);
+    }
+
+    /* المحتوى الرئيسي */
+    main.page-content {
+      flex: 1;
+      padding: 28px 0 52px;
+    }
+
+    .view-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      animation: fadeSlide 0.24s ease;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @keyframes fadeSlide {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* البطاقات والأزرار الأساسية */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn {
+      border: 1px solid transparent;
+      border-radius: var(--radius-md);
+      padding: 10px 18px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.12s ease;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--brand);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--brand-dark);
+    }
+
+    .btn-secondary {
+      background: var(--bg-soft);
+      color: var(--ink);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      background: #e2e8f0;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--ink-muted);
+      border-color: var(--border);
+    }
+
+    .btn-ghost:hover {
+      background: var(--bg-soft);
+      color: var(--ink);
+    }
+
+    /* قسم الرئيسية */
+    .hero-panel {
+      padding: 28px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    @media (min-width: 860px) {
+      .hero-panel {
+        padding: 36px;
+        grid-template-columns: 1.35fr 0.95fr;
+      }
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--brand-soft);
+      color: var(--brand-dark);
+      border: 1px solid var(--brand-border);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .hero-title {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.35;
+      margin-bottom: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .hero-title {
+        font-size: 2rem;
+      }
+    }
+
+    .hero-desc {
+      font-size: 0.98rem;
+      color: var(--ink-muted);
+      margin-bottom: 20px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .stat-box {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+    }
+
+    .stat-num {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--brand-dark);
+      line-height: 1.2;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      font-weight: 600;
+      margin-top: 4px;
+    }
+
+    .section-heading {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .section-heading h2 {
+      font-size: 1.22rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .section-heading p {
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+    }
+
+    .preview-10-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 12px;
+    }
+
+    .mini-cat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      cursor: pointer;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .mini-cat-card:hover {
+      border-color: var(--brand);
+      box-shadow: var(--shadow-xs);
+    }
+
+    .mini-cat-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--ink-subtle);
+    }
+
+    .mini-cat-title {
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    /* قسم المواقف العشرة: شبكة الفئات */
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .category-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: var(--shadow-xs);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.18s ease;
+      cursor: pointer;
+    }
+
+    .category-card:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+
+    .cat-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .cat-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      border: 1px solid transparent;
+    }
+
+    .cat-status {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      background: var(--bg-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .cat-status.done {
+      background: var(--accent-emerald-soft);
+      color: var(--accent-emerald);
+    }
+
+    .cat-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .cat-desc {
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: var(--bg-soft);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--brand);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    /* عرض تفاصيل الفئة والمواقف الثلاثة */
+    .stage-workspace {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .workspace-topbar {
+      padding: 16px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .scenario-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .scenario-tab {
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--ink-muted);
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.18s ease;
+    }
+
+    .scenario-tab.active {
+      background: var(--brand);
+      color: #ffffff;
+      border-color: var(--brand);
+    }
+
+    .scenario-tab.reviewed:not(.active) {
+      background: var(--accent-emerald-soft);
+      color: var(--accent-emerald);
+      border-color: #bbf7d0;
+    }
+
+    .case-card {
+      padding: 24px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (min-width: 900px) {
+      .case-card {
+        padding: 28px;
+        grid-template-columns: 340px 1fr;
+      }
+    }
+
+    .visual-column {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .canvas-2d-frame {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .canvas-2d-frame canvas {
+      display: block;
+      width: 100%;
+      height: 220px;
+    }
+
+    .visual-caption {
+      padding: 10px 14px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .context-note {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+    }
+
+    .decision-column {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .case-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .case-title {
+      font-size: 1.24rem;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.4;
+    }
+
+    .story-box {
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-right: 4px solid var(--brand);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      font-size: 0.96rem;
+      color: var(--ink);
+    }
+
+    .question-heading {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-card {
+      width: 100%;
+      text-align: right;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 13px 16px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      transition: border-color 0.18s ease, background-color 0.18s ease;
+    }
+
+    .option-card:hover {
+      background: var(--bg-soft);
+      border-color: var(--brand);
+    }
+
+    .option-card.selected {
+      background: var(--brand-soft);
+      border-color: var(--brand);
+      font-weight: 700;
+    }
+
+    .option-card.eval-recommended {
+      background: var(--accent-emerald-soft);
+      border-color: #86efac;
+    }
+
+    .option-card.eval-partial {
+      background: var(--accent-amber-soft);
+      border-color: #fde68a;
+    }
+
+    .option-card.eval-unhelpful {
+      background: var(--accent-rose-soft);
+      border-color: #fecdd3;
+    }
+
+    .option-key {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      color: var(--ink-muted);
+      font-size: 0.8rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .option-card.selected .option-key {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: #ffffff;
+    }
+
+    /* تحليل الموقف والأثر التربوي */
+    .analysis-panel {
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      animation: fadeSlide 0.22s ease;
+    }
+
+    .analysis-panel.tone-recommended {
+      background: var(--accent-emerald-soft);
+      border-color: #86efac;
+    }
+
+    .analysis-panel.tone-partial {
+      background: var(--accent-amber-soft);
+      border-color: #fde68a;
+    }
+
+    .analysis-panel.tone-unhelpful {
+      background: var(--accent-rose-soft);
+      border-color: #fecdd3;
+    }
+
+    .analysis-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .analysis-body {
+      font-size: 0.92rem;
+      color: var(--ink);
+    }
+
+    .impact-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .impact-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .impact-box {
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+    }
+
+    .impact-box strong {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+    }
+
+    .impact-box span {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .practical-step-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .workspace-nav-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* ملخص الفئة */
+    .summary-card {
+      padding: 24px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .summary-points {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+    }
+
+    .summary-point-item {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      font-size: 0.88rem;
+      color: var(--ink);
+    }
+
+    /* قسم إنجازاتي */
+    .metrics-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+    }
+
+    .metric-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .metric-val {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--brand-dark);
+    }
+
+    .metric-lbl {
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .two-col-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 900px) {
+      .two-col-grid {
+        grid-template-columns: 1fr 1.15fr;
+      }
+    }
+
+    .panel-pad {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-label {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .field-input,
+    .field-select,
+    .field-textarea {
+      width: 100%;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 0.9rem;
+      background: var(--surface);
+    }
+
+    .field-input:focus,
+    .field-select:focus,
+    .field-textarea:focus {
+      outline: 2px solid rgba(15, 118, 110, 0.22);
+      border-color: var(--brand);
+    }
+
+    .notes-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .note-item {
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .note-item.applied {
+      background: var(--accent-emerald-soft);
+      border-color: #bbf7d0;
+    }
+
+    .note-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .note-cat-tag {
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: var(--brand-soft);
+      color: var(--brand-dark);
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+
+    /* قسم المعرفة */
+    .knowledge-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 16px;
+    }
+
+    .guide-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .guide-card h3 {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .guide-list {
+      padding-right: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+    }
+
+    /* تذييل هادئ وإشعار خفيف */
+    .app-footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 16px 0;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .notice-banner {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      z-index: 50;
+      background: var(--ink);
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: var(--radius-md);
+      font-size: 0.84rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      pointer-events: none;
+    }
+
+    .notice-banner.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- الشريط العلوي للتطبيق -->
+  <header class="app-header">
+    <div class="container header-inner">
+      <div class="brand-group" id="brand-home-btn" role="button" tabindex="0" aria-label="العودة إلى الرئيسية">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">ماذا ستفعل؟</div>
+          <div class="brand-subtitle">دليل المواقف والقرارات الإنسانية في المدرسة</div>
+        </div>
+      </div>
+
+      <nav class="nav-bar" aria-label="الأقسام الرئيسية">
+        <button type="button" class="nav-item active" data-nav="home">الرئيسية</button>
+        <button type="button" class="nav-item" data-nav="categories">المواقف العشرة</button>
+        <button type="button" class="nav-item" data-nav="my-progress">إنجازاتي</button>
+        <button type="button" class="nav-item" data-nav="knowledge">المعرفة</button>
+      </nav>
+
+      <div class="header-tools">
+        <span class="quiet-counter" id="header-progress-badge">0 / 30 موقفاً</span>
+        <button type="button" id="quiet-sound-btn" class="btn-icon-quiet" aria-pressed="false" title="صوت تنبيه ناعم اختياري">
+          <span>صوت ناعم: متوقف</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- المحتوى الرئيسي -->
+  <main class="page-content">
+    <div class="container">
+
+      <!-- 1. قسم الرئيسية -->
+      <section id="view-home" class="view-panel">
+        <div class="card hero-panel">
+          <div>
+            <span class="eyebrow">تطبيق تعليمي ومجتمعي • 2D • يعمل دون إنترنت</span>
+            <h1 class="hero-title">مساحة هادئة لفهم المواقف المدرسية وبناء قرارات داعمة للجميع</h1>
+            <p class="hero-desc">
+              يستعرض هذا الدليل التفاعلي <strong>عشر فئات</strong> في المجتمع المدرسي عبر <strong>ثلاثين موقفاً واقعياً</strong>. يهدف كل موقف إلى التوقف والتأمل: ما أثر تصرفنا على شعور الزميل وثقته؟ وكيف نبني بيئة مدرسية تراعي الاختلاف بكرامة واحترام؟
+            </p>
+            <p style="margin:6px 0 14px;font-weight:700;color:#1f6f5c">من عمل الطالب أمجد مؤيد صالح عطا الله · السابع ب</p>
+            <div class="hero-actions">
+              <button type="button" id="home-start-btn" class="btn btn-primary">بدء استعراض المواقف</button>
+              <button type="button" id="home-continue-btn" class="btn btn-secondary">متابعة آخر موقف</button>
+              <button type="button" id="home-guide-btn" class="btn btn-ghost">دليل المعرفة والدمج</button>
+            </div>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-box">
+              <div class="stat-num" id="home-reviewed-count">0 / 30</div>
+              <div class="stat-label">مواقف تم تأمل قراراتها</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num" id="home-categories-count">0 / 10</div>
+              <div class="stat-label">فئات تم استكشافها</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num" id="home-recommended-count">0</div>
+              <div class="stat-label">قرارات داعمة تم اختيارها</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num" id="home-notes-count">0</div>
+              <div class="stat-label">خطوات عملية وملاحظات</div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="section-heading">
+            <div>
+              <h2>نظرة سريعة على الفئات العشر</h2>
+              <p>اختر أي فئة للانتقال مباشرة إلى مواقفها الثلاثة ومشهدها التوضيحي ثنائي الأبعاد</p>
+            </div>
+            <button type="button" id="home-all-cats-btn" class="btn btn-ghost">عرض جميع الفئات</button>
+          </div>
+          <div id="home-categories-preview" class="preview-10-strip"></div>
+        </div>
+      </section>
+
+      <!-- 2. قسم المواقف العشرة -->
+      <section id="view-categories" class="view-panel hidden">
+        <div id="categories-list-view">
+          <div class="section-heading">
+            <div>
+              <h2>المواقف العشرة في المجتمع المدرسي</h2>
+              <p>كل فئة تضم ثلاثة مواقف مدرسية واقعية مع مشهد توضيحي 2D وتحليل تربوي لكل خيار</p>
+            </div>
+            <span class="quiet-counter" id="categories-summary-badge">إجمالي الاستكشاف: 0%</span>
+          </div>
+          <div id="categories-grid" class="categories-grid"></div>
+        </div>
+
+        <div id="category-workspace-view" class="stage-workspace hidden">
+          <div class="card workspace-topbar">
+            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+              <button type="button" id="back-to-categories-btn" class="btn btn-secondary">→ جميع الفئات</button>
+              <div>
+                <div id="workspace-category-title" style="font-size:1.1rem; font-weight:800; color:var(--ink);"></div>
+                <div id="workspace-category-subtitle" style="font-size:0.82rem; color:var(--ink-muted);"></div>
+              </div>
+            </div>
+
+            <div class="scenario-tabs" id="scenario-tabs-bar" role="tablist"></div>
+          </div>
+
+          <div id="case-card-container" class="card case-card"></div>
+
+          <div id="category-summary-panel" class="card summary-card hidden"></div>
+        </div>
+      </section>
+
+      <!-- 3. قسم إنجازاتي -->
+      <section id="view-my-progress" class="view-panel hidden">
+        <div class="section-heading">
+          <div>
+            <h2>إنجازاتي وسجل التأملات العملية</h2>
+            <p>متابعة هادئة لما تم استعراضه من مواقف، وتدوين الخطوات العملية المخطط تطبيقها في المدرسة</p>
+          </div>
+          <button type="button" id="reset-local-data-btn" class="btn btn-ghost">إعادة ضبط السجل المحلي</button>
+        </div>
+
+        <div class="metrics-row">
+          <div class="metric-card">
+            <div class="metric-val" id="prog-reviewed-ratio">0 / 30</div>
+            <div class="metric-lbl">المواقف التي تم اتخاذ قرار فيها</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val" id="prog-completion-pct">0%</div>
+            <div class="metric-lbl">نسبة إكمال المواقف الثلاثين</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val" id="prog-categories-done">0 / 10</div>
+            <div class="metric-lbl">فئات مكتملة (3 من 3 مواقف)</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val" id="prog-applied-steps">0</div>
+            <div class="metric-lbl">خطوات عملية محددة كمنفّذة</div>
+          </div>
+        </div>
+
+        <div class="two-col-grid">
+          <div class="card panel-pad">
+            <div>
+              <h3 style="font-size:1.05rem; font-weight:800;">إضافة خطوة عملية أو تأمل شخصي</h3>
+              <p style="font-size:0.84rem; color:var(--ink-muted);">اكتب خطوة بسيطة يمكنك تطبيقها في الصف أو الساحة أو الممرات، وتُحفظ تلقائياً دون إنترنت.</p>
+            </div>
+
+            <form id="practical-note-form" style="display:flex; flex-direction:column; gap:14px;">
+              <div class="field-group">
+                <label class="field-label" for="note-category-select">الفئة المدرسية المرتبطة</label>
+                <select id="note-category-select" class="field-select"></select>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="note-text-input">الخطوة العملية أو الملاحظة</label>
+                <textarea id="note-text-input" rows="3" class="field-textarea" placeholder="مثال: مشاركة الأدوات مع الزملاء بلباقة أو دعوة زميل يجلس وحيداً للمشاركة في النشاط..."></textarea>
+              </div>
+
+              <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                <button type="submit" class="btn btn-primary">حفظ الخطوة في سجلي</button>
+                <button type="button" id="copy-notes-btn" class="btn btn-secondary">نسخ ملخص الخطوات</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="card panel-pad">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+              <h3 style="font-size:1.05rem; font-weight:800;">قائمة الخطوات والتأملات المحفوظة</h3>
+              <span class="quiet-counter" id="notes-total-badge">0 عنصر</span>
+            </div>
+            <div id="notes-list-container" class="notes-list"></div>
+          </div>
+        </div>
+
+        <div class="card panel-pad">
+          <h3 style="font-size:1.05rem; font-weight:800;">حالة الاستكشاف حسب الفئات العشر</h3>
+          <div id="categories-breakdown-list" class="preview-10-strip"></div>
+        </div>
+      </section>
+
+      <!-- 4. قسم المعرفة -->
+      <section id="view-knowledge" class="view-panel hidden">
+        <div class="section-heading">
+          <div>
+            <h2>دليل المعرفة: الدمج المدرسي وآداب المساندة</h2>
+            <p>مبادئ عملية للتعامل اليومي المحترم مع كل فئة، وحفظ الكرامة دون شفقة أو إحراج، ومتى نطلب إسناد المعلم أو المرشد</p>
+          </div>
+        </div>
+
+        <div class="card panel-pad">
+          <h3 style="font-size:1.06rem; font-weight:800; color:var(--brand-dark);">قواعد عامة للمساندة المحترمة ومتى نشرك المختصين</h3>
+          <div class="summary-points">
+            <div class="summary-point-item">
+              <strong>الاستئذان والاحترام أولاً:</strong> اسأل الزميل قبل تقديم مساعدة مادية أو جسدية، واحترم رغبته في الاستقلالية أو طريقته الخاصة في إنجاز المهام.
+            </div>
+            <div class="summary-point-item">
+              <strong>تجنّب الإحراج والشفقة:</strong> المساندة الحقيقية تحفظ خصوصية الزميل وعزة نفسه؛ فلا نلفت الانتباه العلني إلى احتياجه أو ظرفه.
+            </div>
+            <div class="summary-point-item">
+              <strong>متى نُشرك المعلم أو المرشد؟</strong> في حالات التنمر المستمر أو الإيذاء، أو الحواجز التي تتطلب تعديلاً تنظيمياً، أو الضغوط النفسية والظروف الصعبة التي تتجاوز قدرة الزملاء.
+            </div>
+          </div>
+        </div>
+
+        <div id="knowledge-cards-grid" class="knowledge-grid"></div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="app-footer">
+    <div class="container footer-inner">
+      <span><strong>ماذا ستفعل؟</strong> — دليل المواقف والقرارات الإنسانية في المدرسة (يعمل بالكامل دون إنترنت)</span>
+      <span>يُحفظ التقدم والملاحظات محلياً على جهازك</span>
+    </div>
+  </footer>
+
+  <div id="notice-banner" class="notice-banner" role="status" aria-live="polite"></div>
+
+  <script>
+    /* =========================================================================
+       1. مؤثرات صوتية ناعمة جداً (اختيارية ومُدارة عبر Web Audio API)
+       ========================================================================= */
+    const SoftAudio = {
+      enabled: false,
+      ctx: null,
+      ensureContext() {
+        if (!this.ctx && (window.AudioContext || window.webkitAudioContext)) {
+          this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume();
+        }
+      },
+      playSoft(freq = 540, duration = 0.09) {
+        if (!this.enabled) return;
+        try {
+          this.ensureContext();
+          if (!this.ctx) return;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, this.ctx.currentTime);
+          gain.gain.setValueAtTime(0.035, this.ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.0008, this.ctx.currentTime + duration);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start();
+          osc.stop(this.ctx.currentTime + duration);
+        } catch (err) {
+          // تجاهل بهدوء في حال عدم دعم الصوت
+        }
+      }
+    };
+
+    /* =========================================================================
+       2. قاعدة بيانات الفئات العشر (10 فئات × 3 مواقف = 30 موقفاً واقعياً)
+       ========================================================================= */
+    const CATEGORIES_DATA = [
+      {
+        id: 'mobility',
+        num: '01',
+        title: 'الإعاقة الحركية',
+        theme: { bg: '#eff6ff', text: '#1d4ed8', border: '#bfdbfe', canvasSky: '#f0f9ff', accent: '#2563eb' },
+        sceneKind: 'stairs',
+        sceneLabel: 'الدرج ومدخل المبنى المدرسي',
+        summary: 'تيسير التنقل واحترام استقلالية الطلبة ذوي الإعاقة الحركية في الممرات والأنشطة.',
+        etiquetteTips: [
+          'استأذن قبل لمس الكرسي المتحرك أو دفعه؛ فهو امتداد لمساحة الشخص الخاصة.',
+          'تحدّث في مستوى عينيه عند الحوار الودي، وتجنب إبقاء الممرات والمنحدرات مغلقة.',
+          'أشركه في الأنشطة الجماعية والرياضية عبر تعديل الأدوار بعدالة لا عبر الاستبعاد.'
+        ],
+        scenarios: [
+          {
+            title: 'عائق عند المنحدر المؤدي لقاعة النشاط',
+            context: 'عند مدخل المبنى • قبل حصة النشاط',
+            story: 'يقف زميلك الذي يستخدم كرسياً متحركاً أمام الدرج المؤدي لقاعة النشاط، بينما يبدو المنحدر الجانبي مغلقاً بصناديق كرتونية وُضعت مؤقتاً.',
+            options: [
+              {
+                text: 'أستأذنه بلطف، وأساعد في إبعاد الصناديق عن المنحدر ليمر بأمان وراحة.',
+                quality: 'recommended',
+                label: 'قرار داعم ومُيسّر',
+                analysis: 'إزالة العائق بعد الاستئذان تحفظ استقلالية الزميل وتمنحه وصولاً آمناً دون إحراج أو تدخل مفروض.',
+                feelingImpact: 'يشعر بالأمان والاحترام كعضو طبيعي في المجموعة دون شعور بالعبء.',
+                schoolImpact: 'يعزز ثقافة مراعاة الممرات والمنحدرات وإبقائها سالكة للجميع.',
+                practicalStep: 'التأكد من خلو الممرات والمنحدرات من الحقائب أو الصناديق قبل الأنشطة.'
+              },
+              {
+                text: 'أندفع لرفع كرسيه فوق الدرج فوراً دون سؤاله أو التنسيق معه.',
+                quality: 'partial',
+                label: 'نية طيبة تحتاج للتمهل والاستئذان',
+                analysis: 'الرغبة في المساعدة إيجابية، لكن رفع الكرسي أو تحريكه دون استئذان قد يسبب خوفاً أو خطراً على السلامة.',
+                feelingImpact: 'قد يشعر بالتوتر أو فقدان السيطرة على حركته رغم نيتك الطيبة.',
+                schoolImpact: 'يُبرز أهمية معرفة آداب المساندة الآمنة بدلاً من الاندفاع غير المدروس.',
+                practicalStep: 'السؤال دائماً: "هل تحب أن أساعدك في فتح الطريق أو مرافقتك؟"'
+              },
+              {
+                text: 'أمرّ من جانبه مسرعاً لأنني أخشى التأخر عن بداية الحصة.',
+                quality: 'unhelpful',
+                label: 'تجاهل يعمّق العزلة',
+                analysis: 'المرور دون التفات يترك الزميل أمام عائق مادي وشعور بأن مشاركته غير ذات أولوية.',
+                feelingImpact: 'يزيد من الإحساس بالاستبعاد وصعوبة الوصول للمرافق.',
+                schoolImpact: 'يضعف روح التضامن والانتماء داخل المجتمع المدرسي.',
+                practicalStep: 'تخصيص دقيقة واحدة للتعاون وإبلاغ المعلم أو المشرف إن وُجد عائق دائم.'
+              },
+              {
+                text: 'أقترح عليه البقاء في الساحة بدلاً من الذهاب إلى قاعة النشاط.',
+                quality: 'unhelpful',
+                label: 'إقصاء غير مبرر',
+                analysis: 'استبعاد الزميل من النشاط المدرسي يحرمه من حقه في التعلم والمشاركة الاجتماعية.',
+                feelingImpact: 'يُشعره بأنه مهمّش خارج دائرة زملائه.',
+                schoolImpact: 'يتعارض مع مبدأ المدرسة الشاملة التي تتيح المشاركة للجميع.',
+                practicalStep: 'البحث عن طريقة تتيح مشاركته في النشاط بدلاً من اقتراح الانسحاب.'
+              }
+            ]
+          },
+          {
+            title: 'توزيع الأدوار في لعبة جماعية بالساحة',
+            context: 'ساحة الأنشطة • وقت الاستراحة',
+            story: 'يستعد فريقكم لبدء لعبة جماعية في الساحة، ويجلس زميلكم ذو الإعاقة الحركية على مقعد قريب متردداً في الانضمام.',
+            options: [
+              {
+                text: 'أدعوه للانضمام ونختار معاً دوراً مناسباً وممتعاً داخل اللعبة ليشارك معنا.',
+                quality: 'recommended',
+                label: 'دمج عملي محترم',
+                analysis: 'الدعوة الصادقة وتكييف الدور يجعلان المشاركة حقيقية وممتعة للطرفين.',
+                feelingImpact: 'يشعر بالترحيب والانتماء وأنه جزء فاعل من فريق الأصدقاء.',
+                schoolImpact: 'ينمي روح الابتكار والمرونة في إشراك الجميع داخل الأنشطة.',
+                practicalStep: 'تعديل قواعد اللعب البسيطة في الساحة لتناسب قدرات جميع المشاركين.'
+              },
+              {
+                text: 'ألوّح له بيدي من بعيد وأبدأ اللعب مع الفريق.',
+                quality: 'partial',
+                label: 'تحية ودية دون إشراك فعلي',
+                analysis: 'التحية لطيفة، لكنها تبقي الزميل متفرجاً خارج دائرة التفاعل.',
+                feelingImpact: 'يقدّر الود، لكنه قد يظل يشعر بالمسافة بينه وبين اللعب.',
+                schoolImpact: 'فرصة فائتة لتعزيز الاندماج الفعلي في أوقات الفراغ.',
+                practicalStep: 'توجيه دعوة مباشرة وواضحة للانضمام إلى المجموعة.'
+              },
+              {
+                text: 'أقول له إن هذه اللعبة لا تناسب وضعك.',
+                quality: 'unhelpful',
+                label: 'حكم مسبق جارح',
+                analysis: 'إصدار حكم مسبق يغلق باب المشاركة ويكسر الثقة بالنفس.',
+                feelingImpact: 'يسبب إحباطاً وشعوراً بعدم القبول.',
+                schoolImpact: 'يكرّس الصور النمطية المحدودة حول القدرات.',
+                practicalStep: 'التفكير في كيفية إشراك الزميل بدل افتراض عدم قدرته.'
+              },
+              {
+                text: 'أتجاهل جلوسه وأركز على اختيار اللاعبين فقط.',
+                quality: 'unhelpful',
+                label: 'إغفال مؤلم',
+                analysis: 'تجاهل وجود زميل يراقب اللعبة يترك أثراً سلبياً واضحاً على انتمائه.',
+                feelingImpact: 'يشعر بأنه غير مرئي أمام زملائه.',
+                schoolImpact: 'يضعف الحس المجتمعي والانتباه لمن هم على الأطراف.',
+                practicalStep: 'النظر حولنا دائماً قبل بدء أي نشاط جماعي للتأكد من عدم بقاء أحد وحيداً.'
+              }
+            ]
+          },
+          {
+            title: 'الازدحام في الممر بعد قرع الجرس',
+            context: 'الممر الرئيسي • نهاية الحصة',
+            story: 'بعد قرع الجرس يتدافع بعض الطلاب في الممر، ويجد زميلك صعوبة في المناورة بكرسيه المتحرك وسط الحركة السريعة.',
+            options: [
+              {
+                text: 'أتمهل، وأفسح له مساحة مريحة، وأطلب من الزملاء من حولنا التمهل قليلاً.',
+                quality: 'recommended',
+                label: 'مسؤولية وسلامة للجميع',
+                analysis: 'تهدئة الاندفاع وتوفير مساحة آمنة يحميان الجميع من التصادم ويجعلان الخروج منظماً.',
+                feelingImpact: 'يشعر بالاطمئنان والاحترام في بيئة مزدحمة.',
+                schoolImpact: 'يرفع مستوى السلامة والنظام في الممرات المدرسية.',
+                practicalStep: 'الالتزام بالهدوء والنظام في الممرات خاصة عند تغيّر الحصص.'
+              },
+              {
+                text: 'أقف في مكاني دون أن أتحرك أو أساعد في تنظيم المرور.',
+                quality: 'partial',
+                label: 'حياد سلبي',
+                analysis: 'عدم التدافع أمر جيد، لكن كلمة هادئة لتنظيم المساحة حوله تساعد أكثر.',
+                feelingImpact: 'قد يستمر في مواجهة صعوبة وسط حركة الآخرين.',
+                schoolImpact: 'يقلل من أثر التعاون الجماعي في الحالات اليومية.',
+                practicalStep: 'المبادرة بإفساح المجال وإشراك من حولنا بلطف.'
+              },
+              {
+                text: 'أعبر من أمامه بسرعة لتجاوز الزحام أولاً.',
+                quality: 'unhelpful',
+                label: 'اندفاع يعرّض الآخرين للخطر',
+                analysis: 'الاندفاع السريع في الممرات الضيقة قد يسبب اصطداماً أو سقوطاً.',
+                feelingImpact: 'يثير القلق وعدم الأمان لدى الزميل.',
+                schoolImpact: 'يزيد من احتمالية الحوادث في الممرات المدرسية.',
+                practicalStep: 'جعل سلامة الزملاء أولوية تسبق الاستعجال.'
+              },
+              {
+                text: 'أتذمر بصوت عالٍ من بطء الحركة في الممر.',
+                quality: 'unhelpful',
+                label: 'تذمر يفتقر للتعاطف',
+                analysis: 'الشكوى من بطء الحركة تحمّل الزميل ذنباً لا علاقة له به.',
+                feelingImpact: 'يسبب حرجاً وضغطاً نفسياً للزميل.',
+                schoolImpact: 'يخلق توتراً غير ضروري في الممرات.',
+                practicalStep: 'التحلي بالصبر وتقدير اختلاف سرعات التنقل في المدرسة.'
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'vision',
+        num: '02',
+        title: 'الإعاقة البصرية',
+        theme: { bg: '#eef2ff', text: '#4338ca', border: '#c7d2fe', canvasSky: '#f5f7ff', accent: '#4f46e5' },
+        sceneKind: 'corridor',
+        sceneLabel: 'ممر الفصول الدراسية',
+        summary: 'التواصل اللفظي الواضح والوصف الدقيق للاتجاهات مع الطلبة المكفوفين وضعاف البصر.',
+        etiquetteTips: [
+          'عرّف عن نفسك بالاسم فور الاقتراب حتى يعرف المتحدث من يخاطبه.',
+          'استخدم وصفاً واضحاً للمكان (أمامك، على يمينك، بعد خطوتين) بدلاً من الإشارة الصامتة.',
+          'عند المرافقة، دع الشخص يمسك ذراعك أو مرفقك ولا تسحبه من يده أو عصاه.'
+        ],
+        scenarios: [
+          {
+            title: 'البحث عن رقم الفصل في الممر',
+            context: 'ممر الطابق الأول • بداية اليوم الدراسي',
+            story: 'تقف طالبة كفيفة في الممر وتتحسس لوحة إرشادية محاولة الوصول إلى فصلها الجديد وسط حركة الطلاب.',
+            options: [
+              {
+                text: 'أقترب، أعرّفها باسمي، وأسألها إن كانت تود وصف الطريق أو مرافقتها إلى باب الفصل.',
+                quality: 'recommended',
+                label: 'تواصل واضح ومحترم',
+                analysis: 'التعريف بالنفس وعرض الخيار يحترمان استقلاليتها ويوفران توجيهاً دقيقاً.',
+                feelingImpact: 'تشعر بالثقة والترحيب في بيئة جديدة عليها.',
+                schoolImpact: 'يساعد على استقبال الطلبة ذوي الإعاقة البصرية بسهولة وسلاسة.',
+                practicalStep: 'البدء دائماً بالاسم والتحية الواضحة قبل تقديم المساعدة.'
+              },
+              {
+                text: 'أمسك يدها فجأة وأسحبها نحو الفصل دون أن أتكلم.',
+                quality: 'partial',
+                label: 'مساعدة سريعة لكنها تربك دون تعريف',
+                analysis: 'الرغبة في إيصالها موجودة، لكن الحركة المفاجئة دون تعريف صوتي قد تسبب ارتباكاً.',
+                feelingImpact: 'قد تشعر بالمفاجأة لعدم معرفة من يمسك يدها.',
+                schoolImpact: 'يؤكد أهمية التواصل الصوتي الواضح قبل المرافقة.',
+                practicalStep: 'السماح لها بالإمساك بذراعك أو مرفقك بعد التعريف بنفسك.'
+              },
+              {
+                text: 'أشير بيدي نحو آخر الممر وأقول: فصلك هناك!',
+                quality: 'unhelpful',
+                label: 'إشارة بصرية غير مفيدة عملياً',
+                analysis: 'الإشارة البصرية وكلمة "هناك" لا تقدمان معلومة مكانية واضحة لمن لا يعتمد على البصر.',
+                feelingImpact: 'تبقى حائرة ولا تعرف الاتجاه الفعلي.',
+                schoolImpact: 'يلفت الانتباه إلى ضرورة استخدام لغة وصفية واضحة في التوجيه.',
+                practicalStep: 'استبدال الإشارات الصامتة بوصف المسافة والاتجاه بوضوح.'
+              },
+              {
+                text: 'أواصل طريقي بصمت وكأنني لم ألاحظ حيرتها.',
+                quality: 'unhelpful',
+                label: 'انشغال يترك الزميلة وحيدة',
+                analysis: 'عدم المبادرة يتركها تواجه صعوبة التنقل وحدها.',
+                feelingImpact: 'قد تشعر بالوحشة أو التردد في طلب المساعدة.',
+                schoolImpact: 'يقلل من روح التعاون والاهتمام المتبادل في الممرات.',
+                practicalStep: 'تقديم عرض مساعد قصير وواضح عند رؤية زميل يبحث عن وجهته.'
+              }
+            ]
+          },
+          {
+            title: 'نقل تعليمات الواجب من السبورة',
+            context: 'الفصل الدراسي • نهاية الحصة',
+            story: 'كتب المعلم تعليمات الواجب على السبورة، وزميلك ضعيف البصر يجد صعوبة في قراءة الخط البعيد قبل رنين الجرس.',
+            options: [
+              {
+                text: 'أقرأ له التعليمات بصوت واضح وهادئ وأكتبها له بخط واضح وكبير في دفتره.',
+                quality: 'recommended',
+                label: 'دعم دراسي عملي ومحترم',
+                analysis: 'توفير المعلومة بصيغة واضحة ومقروءة يمكّنه من متابعة واجباته دون تأخير.',
+                feelingImpact: 'يشعر بالاطمئنان والمساواة في الحصول على المعلومة الدراسية.',
+                schoolImpact: 'يعزز التكافل الدراسي بين الزملاء داخل الصف.',
+                practicalStep: 'التحقق من وضوح الملاحظات أو قراءة التعليمات للزميل عند الحاجة.'
+              },
+              {
+                text: 'أخبره أن يذهب ويسأل المعلم بعد انتهاء الحصة.',
+                quality: 'partial',
+                label: 'إحالة دون مساعدة فورية',
+                analysis: 'سؤال المعلم خيار متاح، لكن المساعدة الودية بين الزملاء توفر وقتاً وجهداً.',
+                feelingImpact: 'قد يشعر بشيء من التردد في مراجعة المعلم في وقت ضيق.',
+                schoolImpact: 'يُظهر قيمة التعاون المباشر بين الطلبة داخل الصف.',
+                practicalStep: 'مشاركة المعلومة الدراسية بوضوح وود عند ملاحظة صعوبة في القراءة.'
+              },
+              {
+                text: 'أقول له: كان عليك أن تجلس في المقعد الأول منذ البداية.',
+                quality: 'unhelpful',
+                label: 'لوم لا يقدّم حلاً',
+                analysis: 'العتاب على مكان الجلوس لا يساعده على معرفة الواجب المطلوب.',
+                feelingImpact: 'يشعر بالإحراج والضيق.',
+                schoolImpact: 'يستبدل روح التعاون باللوم.',
+                practicalStep: 'التركيز على حل المشكلة فوراً بلطف واحترام.'
+              },
+              {
+                text: 'أغلق دفتري بسرعة حتى لا ينقل مني.',
+                quality: 'unhelpful',
+                label: 'امتناع يضر بالتعلم المشترك',
+                analysis: 'إخفاء المعلومة الدراسية يعيق زميلاً عن أداء واجبه.',
+                feelingImpact: 'يشعر بالخذلان وعدم التعاون.',
+                schoolImpact: 'يضعف قيم المشاركة والعمل الجماعي في الصف.',
+                practicalStep: 'مشاركة المعلومات الدراسية كمساندة تربوية إيجابية.'
+              }
+            ]
+          },
+          {
+            title: 'درجة منخفضة في طريق المشي',
+            context: 'ساحة المشي • أثناء مرافقة زميل كفيف',
+            story: 'أثناء سيركما معاً في الساحة، تقتربان من درجة واحدة للأسفل قد تسبب تعثراً غير متوقع.',
+            options: [
+              {
+                text: 'أنبّهه قبل الوصول بعبارة واضحة: "أمامنا درجة واحدة للأسفل" وأتمهل خطوة.',
+                quality: 'recommended',
+                label: 'تنبيه وقائي دقيق',
+                analysis: 'الإخبار المسبق والواضح يمنح الشخص فرصة الاستعداد والتحرك بأمان تام.',
+                feelingImpact: 'يشعر بالأمان والثقة بمن يرافقه.',
+                schoolImpact: 'يرسّخ ممارسات السلامة الدقيقة في البيئة المدرسية.',
+                practicalStep: 'تنبيه الزميل مسبقاً عند وجود درجات أو عوائق أو تغيّر في الأرضية.'
+              },
+              {
+                text: 'أجذبه للخلف فجأة دون أن أقول شيئاً.',
+                quality: 'partial',
+                label: 'محاولة حماية مفاجئة',
+                analysis: 'منع السقوط مهم، لكن الجذب المفاجئ دون كلام قد يربك أو يفقد التوازن.',
+                feelingImpact: 'قد يشعر بالخوف للحظة بسبب المفاجأة.',
+                schoolImpact: 'يؤكد أن الكلمة الهادئة الواضحة تسبق الحركة المفاجئة.',
+                practicalStep: 'الجمع بين الكلمة الواضحة والتمهل الهادئ.'
+              },
+              {
+                text: 'أتركه يكتشف الدرجة بنفسه ليعتمد على نفسه.',
+                quality: 'unhelpful',
+                label: 'مخاطرة غير مبررة',
+                analysis: 'الاعتماد على النفس لا يعني تعريض الشخص لخطر السقوط على درجة غير متوقعة.',
+                feelingImpact: 'قد يتعرض للأذى أو يفقد الثقة في المرافقة.',
+                schoolImpact: 'يخالف مبدأ السلامة والوقاية في المدرسة.',
+                practicalStep: 'تقديم وصف واضح للبيئة المحيطة مع احترام استقلالية الشخص.'
+              },
+              {
+                text: 'أضحك إذا اختل توازنه عند النزول.',
+                quality: 'unhelpful',
+                label: 'سخرية جارحة',
+                analysis: 'الضحك على تعثر شخص آخر سلوك مؤذٍ يتنافى مع الاحترام الإنساني.',
+                feelingImpact: 'يسبب ألماً نفسياً وإحراجاً بالغاً.',
+                schoolImpact: 'يسيء إلى مناخ الثقة والاحترام في المدرسة.',
+                practicalStep: 'الاطمئنان على سلامة الآخرين بجدية وود.'
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'hearing',
+        num: '03',
+        title: 'الإعاقة السمعية',
+        theme: { bg: '#f0fdfa', text: '#0f766e', border: '#99f6e4', canvasSky: '#f0fdfa', accent: '#0d9488' },
+        sceneKind: 'yard',
+        sceneLabel: 'ساحة المدرسة والإذاعة',
+        summary: 'إتاحة المعلومات بوضوح بصري وكتابي واحترام أساليب التواصل للطلبة الصم وضعاف السمع.',
+        etiquetteTips: [
+          'واجه الشخص مباشرة في مكان جيد الإضاءة ليسهل عليه متابعة تعابير الوجه وقراءة الشفاه.',
+          'تحدث بوضوح وهدوء دون صراخ أو مبالغة في تحريك الفم.',
+          'استعن بالكتابة الواضحة أو الإشارات البسيطة لتأكيد وصول المعلومة بدقة.'
+        ],
+        scenarios: [
+          {
+            title: 'تغيير مكان الحصة عبر الإذاعة الصوتية',
+            context: 'الساحة • وقت تبديل الحصص',
+            story: 'أُعلن عبر مكبر الصوت عن نقل حصة العلوم إلى المختبر، وزميلك الأصم بقي في الساحة لأنه لم يسمع الإعلان الصوتي.',
+            options: [
+              {
+                text: 'أقف أمامه بوضوح، ألفت انتباهه بلطف، وأكتب له المعلومة أو أؤشر نحو المختبر بوضوح.',
+                quality: 'recommended',
+                label: 'إيصال دقيق للمعلومة',
+                analysis: 'التواصل البصري والكتابة يضمنان حصوله على المعلومة كاملة دون إقصاء.',
+                feelingImpact: 'يشعر بالشمول والانتماء وأنه شريك في كل ما يحدث في المدرسة.',
+                schoolImpact: 'يلفت الانتباه إلى أهمية الإعلانات المرئية أو المكتوبة بجانب الصوتية.',
+                practicalStep: 'مشاركة الإعلانات المهمة كتابةً أو بصرياً مع الزملاء ذوي الإعاقة السمعية.'
+              },
+              {
+                text: 'أصرخ بصوت عالٍ جداً من خلفه لعلّه يسمع.',
+                quality: 'partial',
+                label: 'محاولة غير مناسبة للتواصل',
+                analysis: 'الصراخ من الخلف لا يحل المشكلة؛ فالمفتاح هو المواجهة البصرية والكتابة أو الإيضاح.',
+                feelingImpact: 'قد لا يلتفت أو يربك الموقف دون فائدة.',
+                schoolImpact: 'يوضّح الفرق بين رفع الصوت وبين التواصل البصري الفعال.',
+                practicalStep: 'الانتقال إلى أمام الشخص ولفت انتباهه بلطف قبل الحديث.'
+              },
+              {
+                text: 'أتوجه إلى المختبر وحدي وأتركه في الساحة.',
+                quality: 'unhelpful',
+                label: 'ترك الزميل دون إشعار',
+                analysis: 'المغادرة دون إبلاغه تجعله يفوّت الحصة أو يبقى حائراً في الساحة.',
+                feelingImpact: 'يشعر بأنه متروك وحده خارج المعلومة.',
+                schoolImpact: 'يضعف روح التكافل بين الزملاء في المدرسة.',
+                practicalStep: 'التأكد من وصول المعلومات المهمة إلى جميع أفراد المجموعة.'
+              },
+              {
+                text: 'أقلّد حركات يديه ضاحكاً مع من حولي.',
+                quality: 'unhelpful',
+                label: 'استهزاء بلغة التواصل',
+                analysis: 'السخرية من وسيلة تواصل شخص آخر تمس كرامته وتقلل من احترام الاختلاف.',
+                feelingImpact: 'يسبب جرحاً نفسياً وشعوراً بالرفض.',
+                schoolImpact: 'يضر بثقافة الاحترام المتبادل داخل المدرسة.',
+                practicalStep: 'احترام لغة الإشارة وتعلم بعض إشارات التحية الأساسية بود.'
+              }
+            ]
+          },
+          {
+            title: 'نقاش جماعي سريع في المجموعة',
+            context: 'ركن الأنشطة • عمل جماعي',
+            story: 'يتحدث أعضاء المجموعة بسرعة وبشكل متداخل، مما يجعل متابعة الحوار صعبة على زميلكم ضعيف السمع.',
+            options: [
+              {
+                text: 'أقترح أن يتحدث شخص واحد بوضوح مع النظر إليه، ونكتب النقاط الأساسية في ورقة مشتركة.',
+                quality: 'recommended',
+                label: 'تنظيم شامل للحوار',
+                analysis: 'تنظيم الدور وتدوين الأفكار يتيحان للجميع المشاركة والفهم بوضوح.',
+                feelingImpact: 'يشعر بالتقدير وأنه جزء أساسي من تفكير المجموعة وقراراتها.',
+                schoolImpact: 'يحسّن جودة العمل الجماعي لجميع الطلبة.',
+                practicalStep: 'تجنب الأحاديث المتداخلة الصاخبة أثناء العمل الجماعي.'
+              },
+              {
+                text: 'أعطيه ملخصاً من سطر واحد فقط بعد انتهاء النقاش.',
+                quality: 'partial',
+                label: 'إشراك متأخر ومحدود',
+                analysis: 'الإخبار بالنتيجة أفضل من التجاهل، لكن المشاركة أثناء النقاش أعمق وأكثر عدلاً.',
+                feelingImpact: 'قد يشعر أنه جاء متأخراً على القرارات بدلاً من المشاركة فيها.',
+                schoolImpact: 'يشجع على جعل الحوار شاملاً منذ بدايته.',
+                practicalStep: 'إشراك الزميل في النقاش خطوة بخطوة لا بعد انتهائه فقط.'
+              },
+              {
+                text: 'نتجاوز أخذ رأيه لأن الشرح له سيستغرق وقتاً إضافياً.',
+                quality: 'unhelpful',
+                label: 'تفضيل السرعة على الشمول',
+                analysis: 'استبعاد رأي زميل بدافع السرعة يقلل من قيمة أفكاره ويخالف العدالة.',
+                feelingImpact: 'يشعر بأن رأيه أقل أهمية لدى الآخرين.',
+                schoolImpact: 'يضعف مبدأ تكافؤ الفرص في العمل الطلابي.',
+                practicalStep: 'إعطاء مساحة متساوية لصوت كل عضو في الفريق.'
+              },
+              {
+                text: 'أغطي فمي بيدي أثناء الكلام في المجموعة.',
+                quality: 'unhelpful',
+                label: 'عائق بصري غير مقصود',
+                analysis: 'تغطية الفم تحجب ملامح الوجه وقراءة الشفاه التي يعتمد عليها كثيرون.',
+                feelingImpact: 'يزيد من صعوبة الفهم والتواصل.',
+                schoolImpact: 'ينبّه إلى أهمية وضوح الوجه أثناء مخاطبة الآخرين.',
+                practicalStep: 'الحفاظ على وضوح الوجه والحديث بهدوء عند التحدث.'
+              }
+            ]
+          },
+          {
+            title: 'مشاركة إشارة تحية بسيطة',
+            context: 'ساحة الاستراحة • لقاء يومي',
+            story: 'يعرض عليك زميلك الأصم بابتسامة كيف تؤدّى إشارة "أهلاً" و"شكراً" بلغة الإشارة.',
+            options: [
+              {
+                text: 'أتفاعل معه بترحاب وأتعلم الإشارة وأستخدمها لتحيته بلطف.',
+                quality: 'recommended',
+                label: 'انفتاح وبناء صداقة',
+                analysis: 'تعلّم تحية بسيطة يفتح جسراً إنسانياً جميلاً ويُظهر احتراماً حقيقياً لتجربته.',
+                feelingImpact: 'يشعر بالفرح والاعتزاز بتبادله الثقافي مع زملائه.',
+                schoolImpact: 'ينشر ثقافة التآلف وتقريب المسافات بين الطلبة.',
+                practicalStep: 'تعلّم وممارسة تحيات بسيطة تحترم تنوع وسائل التواصل.'
+              },
+              {
+                text: 'أبتسم وأهز رأسي دون أن أجرّب الإشارة معه.',
+                quality: 'partial',
+                label: 'لطف عابر دون تفاعل أعمق',
+                analysis: 'الابتسامة لطيفة، لكن محاولة تعلّم الإشارة تضيف تواصلاً أصدق.',
+                feelingImpact: 'يلمس ودّاً عاماً، لكن التفاعل المشترك يكون أعمق.',
+                schoolImpact: 'يشجع على خطوة إضافية نحو الفهم المتبادل.',
+                practicalStep: 'تجربة الإشارة الجديدة بروح مرحة ومحترمة.'
+              },
+              {
+                text: 'أقول له: لست بحاجة لتعلم هذه الإشارات.',
+                quality: 'unhelpful',
+                label: 'رفض يغلق باب التواصل',
+                analysis: 'الرفض المباشر يقلل من فرص التقارب والصداقة.',
+                feelingImpact: 'قد يشعر بالفتور أو الانعزال.',
+                schoolImpact: 'يحدّ من بناء جسور التفاهم داخل المدرسة.',
+                practicalStep: 'استقبال مبادرات الزملاء في التواصل بروح إيجابية.'
+              },
+              {
+                text: 'أبتعد سريعاً وأنهي الحديث دون سبب.',
+                quality: 'unhelpful',
+                label: 'انسحاب مفاجئ',
+                analysis: 'الابتعاد المفاجئ يترك أثراً سلبياً على العلاقة بين الزميلين.',
+                feelingImpact: 'يشعر بعدم الاهتمام أو التقدير.',
+                schoolImpact: 'يضعف روابط الألفة في الفسحة المدرسية.',
+                practicalStep: 'الاستماع والرد بأدب حتى عند الانشغال.'
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'learning',
+        num: '04',
+        title: 'صعوبات التعلم',
+        theme: { bg: '#fffbeb', text: '#b45309', border: '#fde68a', canvasSky: '#fffdf7', accent: '#d97706' },
+        sceneKind: 'classroom',
+        sceneLabel: 'الفصل الدراسي أثناء القراءة والنشاط',
+        summary: 'تقدير تنوع طرق الفهم وتقديم المساندة الهادئة للطلبة ذوي صعوبات القراءة أو التركيز.',
+        etiquetteTips: [
+          'صعوبات التعلم ترتبط بطريقة معالجة المعلومات لا بمستوى الذكاء أو الاجتهاد.',
+          'تجنب السخرية أو المقاطعة المحرجة أثناء القراءة أو الإجابة داخل الصف.',
+          'قسّم المهام إلى خطوات واضحة وركّز على نقاط القوة لدى كل زميل.'
+        ],
+        scenarios: [
+          {
+            title: 'التعثر أثناء قراءة فقرة في الصف',
+            context: 'الفصل الدراسي • حصة القراءة',
+            story: 'يقرأ زميلك فقرة من الكتاب المدرسي فيتلعثم في بعض الكلمات ويخلط بين الحروف، بينما يبدأ بعض الطلاب بالهمس.',
+            options: [
+              {
+                text: 'أستمع باحترام، وأشير للزملاء بلطف بإيقاف الهمس، وأشجعه بعد انتهائه.',
+                quality: 'recommended',
+                label: 'بيئة صفية آمنة وداعمة',
+                analysis: 'إيقاف الهمس ومنحه المساحة لإكمال القراءة يحميان ثقته ويساعدانه على التركيز.',
+                feelingImpact: 'يشعر بالطمأنينة وأن الصف مكان آمن للتعلم لا للسخرية.',
+                schoolImpact: 'يعزز الاحترام المتبادل ويدعم تعلم الجميع بهدوء.',
+                practicalStep: 'عدم السخرية من أخطاء القراءة أو النطق داخل الصف مطلقاً.'
+              },
+              {
+                text: 'أهمس له بالكلمة بصوت مسموع ليقولها بسرعة.',
+                quality: 'partial',
+                label: 'مساعدة سريعة قد تسبب إحراجاً',
+                analysis: 'الرغبة في مساعدته مفهومة، لكن التلقين العلني قد يشعره بأنه عاجز عن إتمام الكلمة.',
+                feelingImpact: 'قد يشعر بشيء من الحرج أمام زملائه.',
+                schoolImpact: 'يُظهر أهمية منح المتعلم وقته المناسب دون تسرّع.',
+                practicalStep: 'الانتظار بهدوء أو تقديم مساعدة خاصة لطيفة عند الحاجة.'
+              },
+              {
+                text: 'أشارك من يهمسون في الضحك على تعثره.',
+                quality: 'unhelpful',
+                label: 'سخرية تضعف الثقة بالنفس',
+                analysis: 'الضحك على صعوبة القراءة يزيد من قلق الطالب ويصعّب عليه التقدم.',
+                feelingImpact: 'يسبب إحراجاً شديداً وخوفاً من المشاركة مستقبلاً.',
+                schoolImpact: 'يخلق بيئة صفية متوترة تعيق التعلم.',
+                practicalStep: 'الوقوف ضد السخرية الصفية ودعم الزملاء بالكلمة الطيبة.'
+              },
+              {
+                text: 'أطلب من المعلم أن يقرأ غيره لأنه يقرأ ببطء.',
+                quality: 'unhelpful',
+                label: 'مقاطعة تُشعر بالنقص',
+                analysis: 'المطالبة باستبدال زميل بسبب البطء تزيد من شعوره بالعجز.',
+                feelingImpact: 'يشعر بالإحباط والتهميش أمام الصف.',
+                schoolImpact: 'يتنافى مع الصبر وتقدير الفروق الفردية في التعلم.',
+                practicalStep: 'احترام سرعة كل زميل في الفهم والقراءة.'
+              }
+            ]
+          },
+          {
+            title: 'توزيع المهام في مشروع جماعي',
+            context: 'الفصل الدراسي • إعداد مشروع',
+            story: 'تعملون في مجموعة لإعداد مشروع، وزميلكم يجد صعوبة في صياغة النصوص الطويلة لكنه متميز جداً في الرسم وتنظيم البطاقات.',
+            options: [
+              {
+                text: 'نوزع الأدوار بحيث يتولى تصميم البطاقات والرسوم بينما نتشارك في كتابة النص ومراجعته.',
+                quality: 'recommended',
+                label: 'توظيف ذكي لنقاط القوة',
+                analysis: 'توزيع المهام حسب القدرات يبرز تميز كل عضو ويجعل المشروع أكثر تكاملاً.',
+                feelingImpact: 'يشعر بقيمته وإبداعه وأن مهارته ضرورية لنجاح الفريق.',
+                schoolImpact: 'يعلّم العمل الجماعي القائم على التكامل لا التماثل.',
+                practicalStep: 'توزيع أدوار العمل الجماعي بما يبرز مواهب وقدرات كل فرد.'
+              },
+              {
+                text: 'أكتب المشروع كاملاً وحدي وأضيف اسمه في النهاية.',
+                quality: 'partial',
+                label: 'إنجاز سريع دون إشراك حقيقي',
+                analysis: 'إدراج اسمه لطف، لكن إشراكه في جزء يناسبه يمنحه تجربة تعلم حقيقية.',
+                feelingImpact: 'قد يشعر أنه لم يشارك فعلياً في بناء العمل.',
+                schoolImpact: 'فرصة لتفعيل المشاركة الحقيقية لكل طالب.',
+                practicalStep: 'إسناد مهمة واضحة ومناسبة لكل عضو في المجموعة.'
+              },
+              {
+                text: 'أقترح استبعاده من المجموعة لأن كتابته بطيئة.',
+                quality: 'unhelpful',
+                label: 'استبعاد يفتقر للإنصاف',
+                analysis: 'استبعاد زميل بسبب صعوبة في الكتابة يتجاهل قدراته الأخرى ويحرمه من التعلم.',
+                feelingImpact: 'يشعر بالرفض والظلم.',
+                schoolImpact: 'يضعف روح الشمول في المشاريع المدرسية.',
+                practicalStep: 'البحث عن دور مناسب للجميع داخل أي فريق عمل.'
+              },
+              {
+                text: 'أنتقد أخطاءه الإملائية بحدة أمام بقية المجموعة.',
+                quality: 'unhelpful',
+                label: 'نقد حاد محبط',
+                analysis: 'النقد الحاد أمام الآخرين يثبط العزيمة ولا يحسن الأداء.',
+                feelingImpact: 'يسبب توتراً وتراجعاً في الدافعية.',
+                schoolImpact: 'يؤثر سلباً على التعاون داخل المجموعة.',
+                practicalStep: 'تقديم الملاحظات بأسلوب ودي وبنّاء.'
+              }
+            ]
+          },
+          {
+            title: 'ترتيب المهام قبل نهاية اليوم الدراسي',
+            context: 'الفصل الدراسي • قبل الانصراف',
+            story: 'يبدو زميلك الذي يواجه صعوبة في تنظيم الانتباه مرتبكاً وهو يحاول تدوين واجبات الغد قبل انصراف الصف.',
+            options: [
+              {
+                text: 'أساعده بهدوء في ترتيب قائمة الواجبات بوضوح وأتأكد معه من كتابتها.',
+                quality: 'recommended',
+                label: 'مساندة منظمة وهادئة',
+                analysis: 'مساعدته على ترتيب المهام تخفف التشتت وتمنحه بداية واضحة لواجباته في المنزل.',
+                feelingImpact: 'يشعر بالراحة والاطمئنان قبل العودة للبيت.',
+                schoolImpact: 'يعزز ثقافة المساعدة العملية الهادئة بين الزملاء.',
+                practicalStep: 'مساعدة الزميل عند الحاجة في ترتيب أو تدوين المهام المطلوبة.'
+              },
+              {
+                text: 'أعطيه دفتري ليصوّره أو ينقله دون شرح.',
+                quality: 'partial',
+                label: 'مساعدة جزئية',
+                analysis: 'مشاركة الدفتر مفيدة، لكن الترتيب الواضح للمهام يساعده أكثر على الفهم والتنفيذ.',
+                feelingImpact: 'يستفيد جزئياً لكنه قد يبقى بحاجة لتوضيح المطلوب.',
+                schoolImpact: 'يبيّن أهمية وضوح المهام لا نقلها الآلي فقط.',
+                practicalStep: 'توضيح المطلوب باختصار ووضوح عند مشاركة الملاحظات.'
+              },
+              {
+                text: 'أقول له: أنت تنسى دائماً ترتيب أغراضك.',
+                quality: 'unhelpful',
+                label: 'تعميم سلبي',
+                analysis: 'التعميم السلبي لا يساعد على التنظيم ويزيد من شعور الإحباط.',
+                feelingImpact: 'يشعر بالضغط والحرج.',
+                schoolImpact: 'يقلل من روح الدعم الإيجابي بين الطلبة.',
+                practicalStep: 'استبدال العبارات السلبية بمساعدة عملية مباشرة.'
+              },
+              {
+                text: 'أغادر الفصل فوراً دون الالتفات إلى ارتباكه.',
+                quality: 'unhelpful',
+                label: 'انصراف دون مساندة',
+                analysis: 'ترك زميل مرتبك في لحظة ضغط يفوّت فرصة مساندة بسيطة ومؤثرة.',
+                feelingImpact: 'يشعر بالارتباك والوحدة في إنهاء مهامه.',
+                schoolImpact: 'يضعف الحس التعاوني في نهاية اليوم الدراسي.',
+                practicalStep: 'الانتباه لزملائنا في أوقات الانتقال والانصراف.'
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'speech',
+        num: '05',
+        title: 'صعوبات النطق',
+        theme: { bg: '#fdf2f8', text: '#be185d', border: '#fbcfe8', canvasSky: '#fff7fb', accent: '#db2777' },
+        sceneKind: 'classroom',
+        sceneLabel: 'منصة العرض والحديث في الصف',
+        summary: 'الإنصات الصبور ومنح الوقت الكافي للطلبة الذين يعانون من التأتأة أو صعوبات النطق.',
+        etiquetteTips: [
+          'حافظ على تواصل بصري طبيعي وهادئ، ولا تُشح بوجهك أو تُظهر نفاد الصبر.',
+          'لا تقاطع المتحدث ولا تُكمل الكلمات عنه؛ دعه يعبّر عن فكرته بإيقاعه.',
+          'ركّز على قيمة الفكرة والمعنى الذي يطرحه لا على سرعة النطق.'
+        ],
+        scenarios: [
+          {
+            title: 'التلعثم في بداية عرض قصير أمام الصف',
+            context: 'الفصل الدراسي • تقديم عرض',
+            story: 'يقف زميلك أمام الصف لتقديم فقرة قصيرة، فيتوقف ويتلعثم في أول كلمة بسبب التوتر.',
+            options: [
+              {
+                text: 'أستمع له باهتمام وهدوء وأمنحه وقته كاملاً حتى ينهي فكرته.',
+                quality: 'recommended',
+                label: 'إنصات صبور يحترم المتحدث',
+                analysis: 'الصبر والهدوء يقللان من التوتر ويساعدان المتحدث على استعادة إيقاعه بثقة.',
+                feelingImpact: 'يشعر بالاطمئنان والقبول وأنه مسموع ومُقدّر.',
+                schoolImpact: 'يرسّخ ثقافة الاستماع الراقي داخل الصف.',
+                practicalStep: 'منح المتحدث وقته الكامل دون مقاطعة أو استعجال.'
+              },
+              {
+                text: 'أقول الكلمة عنه بصوت مرتفع ظناً مني أنني أختصر عليه.',
+                quality: 'partial',
+                label: 'تدخل قد يزيد التوتر',
+                analysis: 'رغم حسن النية، فإن إكمال الكلمة نيابة عن المتحدث قد يشعره بأنه عاجز عن إتمامها.',
+                feelingImpact: 'قد يشعر بشيء من الإحراج أو المقاطعة.',
+                schoolImpact: 'يوضّح أهمية ترك مساحة التعبير لصاحب الفكرة.',
+                practicalStep: 'الانتظار بهدوء حتى يطلب هو المساعدة إن أراد.'
+              },
+              {
+                text: 'أقلّد تلعثمه بصوت خافت لزميلي الجالس بجانبي.',
+                quality: 'unhelpful',
+                label: 'سخرية مؤذية بشدة',
+                analysis: 'تقليد صعوبة النطق سخرية جارحة تزيد من معاناة المتحدث وتكسر ثقته.',
+                feelingImpact: 'يسبب ألماً نفسياً وخوفاً من الحديث أمام الآخرين.',
+                schoolImpact: 'يسيء إلى البيئة الصفية ويضعف الاحترام المتبادل.',
+                practicalStep: 'رفض أي سخرية من طريقة كلام الآخرين والحفاظ على الجدية والاحترام.'
+              },
+              {
+                text: 'أُظهر الضجر وأنظر إلى ساعتي بملل.',
+                quality: 'unhelpful',
+                label: 'لغة جسد تزيد الضغط',
+                analysis: 'إظهار الملل يضاعف الضغط النفسي على من يبذل جهداً للتحدث.',
+                feelingImpact: 'يزيد من توتره وارتباكه أثناء العرض.',
+                schoolImpact: 'يضعف روح التشجيع في الأنشطة الصفية.',
+                practicalStep: 'الانتباه إلى تعابير وجوهنا ولغة أجسادنا أثناء استماعنا للآخرين.'
+              }
+            ]
+          },
+          {
+            title: 'الرغبة في المشاركة في الإذاعة المدرسية',
+            context: 'ركن الأنشطة • الإعداد للإذاعة',
+            story: 'يرغب زميلك الذي يعاني من صعوبة في نطق بعض الحروف في المشاركة في فقرة إذاعية قصيرة.',
+            options: [
+              {
+                text: 'أشجعه على مشاركته ونتدرب معاً على الفقرة في جو هادئ ومريح.',
+                quality: 'recommended',
+                label: 'تشجيع وإعداد داعم',
+                analysis: 'التدريب الهادئ والتشجيع يمنحانه الثقة ويجعلان المشاركة تجربة إيجابية.',
+                feelingImpact: 'يشعر بالثقة والاعتزاز بقدرته على التعبير والمشاركة.',
+                schoolImpact: 'يعزز شمول الأنشطة المدرسية لجميع الطلبة.',
+                practicalStep: 'دعم زملائنا الراغبين في المشاركة بالأنشطة المدرسية وتشجيعهم.'
+              },
+              {
+                text: 'أقترح أن يكتب النص ويقرأه شخص آخر بدلاً منه.',
+                quality: 'partial',
+                label: 'بديل جيد إن أراد هو ذلك',
+                analysis: 'الكتابة مهارة رائعة، لكن الأفضل أن يكون الخيار له لا أن يُفرض عليه.',
+                feelingImpact: 'قد يرحب بالمساعدة أو يفضّل أن يقرأ بنفسه بدعم.',
+                schoolImpact: 'يُظهر أهمية إشراك الشخص في اختيار طريقة مشاركته.',
+                practicalStep: 'سؤال الزميل عن الطريقة التي يرتاح لها في المشاركة.'
+              },
+              {
+                text: 'أقول له إن الإذاعة تحتاج من يتحدث بسرعة وطلاقة فقط.',
+                quality: 'unhelpful',
+                label: 'إقصاء يثبط الطموح',
+                analysis: 'ربط المشاركة بالطلاقة السريعة يحرم طلاباً كثيرين من فرص التعبير والنمو.',
+                feelingImpact: 'يسبب إحباطاً وشعوراً بعدم الكفاءة.',
+                schoolImpact: 'يحدّ من تنوع الأصوات والمشاركات في المدرسة.',
+                practicalStep: 'تقدير الجهد والشجاعة في المحاولة والمشاركة.'
+              },
+              {
+                text: 'أضحك من رغبته في المشاركة.',
+                quality: 'unhelpful',
+                label: 'استهزاء محبط',
+                analysis: 'الاستهزاء بطموح زميل يترك أثراً سلبياً عميقاً على ثقته بنفسه.',
+                feelingImpact: 'يشعر بالحزن والانكسار.',
+                schoolImpact: 'يضعف روح التشجيع والتآزر الطلابي.',
+                practicalStep: 'الرد دائماً باحترام على مبادرات الزملاء.'
+              }
+            ]
+          },
+          {
+            title: 'سرد قصة في الاستراحة بهدوء',
+            context: 'ساحة الاستراحة • حديث بين الأصدقاء',
+            story: 'يحاول زميلك أن يروي قصة طريفة حدثت له، ويأخذ وقتاً أطول في نطق بعض الكلمات.',
+            options: [
+              {
+                text: 'أستمع له باهتمام حتى يكمل القصة وأتفاعل مع أحداثها بود.',
+                quality: 'recommended',
+                label: 'صداقة واستماع حقيقي',
+                analysis: 'الاستماع الكامل يُظهر أن اهتمامنا بالزميل وبقصته صادق لا مشروط بالسرعة.',
+                feelingImpact: 'يشعر بالقبول والراحة في الحديث مع أصدقائه.',
+                schoolImpact: 'يبني علاقات إنسانية صحية ومستقرة في المدرسة.',
+                practicalStep: 'تخصيص وقت للاستماع الحقيقي لزملائنا في الاستراحة.'
+              },
+              {
+                text: 'أنشغل بالنظر بعيداً أثناء حديثه.',
+                quality: 'partial',
+                label: 'انتباه ناقص',
+                analysis: 'الاستماع دون تركيز بصري قد يوحي بعدم الاهتمام الكامل.',
+                feelingImpact: 'قد يشعر أن حديثه لا يحظى بانتباه كامل.',
+                schoolImpact: 'يذكّر بأهمية الحضور الذهني أثناء الحديث.',
+                practicalStep: 'الالتفات للمتحدث وإظهار الاهتمام الحقيقي.'
+              },
+              {
+                text: 'أقاطعه وأغيّر الموضوع فجأة.',
+                quality: 'unhelpful',
+                label: 'مقاطعة تهمّش المتحدث',
+                analysis: 'تغيير الموضوع فجأة يشعر المتحدث بأن كلامه غير مرحب به.',
+                feelingImpact: 'يشعر بالإحباط والرغبة في الصمت.',
+                schoolImpact: 'يضعف مهارات الحوار والاحترام المتبادل.',
+                practicalStep: 'إتاحة الفرصة للزميل لإتمام حديثه قبل الانتقال لغيره.'
+              },
+              {
+                text: 'أطلب منه الإسراع لأن الوقت ضيق.',
+                quality: 'unhelpful',
+                label: 'استعجال يزيد التلعثم',
+                analysis: 'الاستعجال يرفع التوتر ويزيد من صعوبة النطق لدى المتلعثم.',
+                feelingImpact: 'يشعر بالارتباك والضغط.',
+                schoolImpact: 'يؤكد أثر الهدوء في تسهيل التواصل.',
+                practicalStep: 'تجنب عبارات الاستعجال أثناء حديث من يواجه صعوبة في النطق.'
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'isolation',
+        num: '06',
+        title: 'العزلة الاجتماعية',
+        theme: { bg: '#f0f9ff', text: '#0369a1', border: '#bae6fd', canvasSky: '#f0f9ff', accent: '#0284c7' },
+        sceneKind: 'yard',
+        sceneLabel: 'مقعد الاستراحة الهادئ',
+        summary: 'الانتباه لمن يجلس وحيداً وتقديم دعوة ودية صادقة تفتح باب الاندماج والمشاركة.',
+        etiquetteTips: [
+          'قد ينتظر الطالب المنعزل دعوة بسيطة ومباشرة ليشعر أنه مرحب به حقاً.',
+          'ابدأ بحديث خفيف حول اهتمام مشترك دون إشعاره بالشفقة.',
+          'احرص على عدم حصر الأنشطة في دائرة ضيقة مغلقة طوال الوقت.'
+        ],
+        scenarios: [
+          {
+            title: 'الجلوس وحيداً على المقعد في الاستراحة',
+            context: 'ساحة الاستراحة • وقت الفراغ',
+            story: 'تلاحظ أن زميلك يجلس وحيداً على مقعد بعيد في معظم أيام الاستراحة بينما يتجمع الطلاب في مجموعات.',
+            options: [
+              {
+                text: 'أتوجه إليه بابتسامة وأدعوه للانضمام إلينا في الحديث أو النشاط.',
+                quality: 'recommended',
+                label: 'دعوة ودية تكسر العزلة',
+                analysis: 'الدعوة المباشرة واللطيفة تزيل الحواجز وتمنح الزميل فرصة حقيقية للتواصل.',
+                feelingImpact: 'يشعر بالترحيب والانتماء وأنه لم يُنسَ.',
+                schoolImpact: 'يقلل من مظاهر الوحدة والعزلة داخل المدرسة.',
+                practicalStep: 'دعوة زميل يجلس وحيداً لمشاركتنا الحديث أو النشاط في الاستراحة.'
+              },
+              {
+                text: 'أشعر بالأسف تجاهه من بعيد دون أن أذهب للحديث معه.',
+                quality: 'partial',
+                label: 'تعاطف داخلي دون خطوة عملية',
+                analysis: 'الشعور الإنساني بالزميل أمر طيب، لكن خطوة بسيطة تقرّب المسافة أكثر.',
+                feelingImpact: 'يبقى وحيداً في مكانه رغم وجود تعاطف غير ظاهر.',
+                schoolImpact: 'يبيّن أهمية تحويل التعاطف إلى سلوك ودود بسيط.',
+                practicalStep: 'تحويل الاهتمام إلى تحية أو دعوة لطيفة ومباشرة.'
+              },
+              {
+                text: 'أقول لزملائي إنهم لا يحتاجون لدعوته.',
+                quality: 'unhelpful',
+                label: 'تكريس للعزلة',
+                analysis: 'تثبيط الآخرين عن دعوته يرسّخ استبعاده ويزيد من وحدته.',
+                feelingImpact: 'يزيد من شعوره بالرفض والانفصال عن المجموعة.',
+                schoolImpact: 'يضعف روح الألفة والتضامن بين الطلبة.',
+                practicalStep: 'تشجيع المجموعة على الانفتاح واستقبال الزملاء بترحاب.'
+              },
+              {
+                text: 'أتجاهل وجوده تماماً وأمرّ بجانبه.',
+                quality: 'unhelpful',
+                label: 'تجاهل يعمّق الشعور بالوحدة',
+                analysis: 'التجاهل المتكرر يجعل الزميل يشعر بأن وجوده لا يُلاحظ.',
+                feelingImpact: 'يشعر بالوحدة والفتور.',
+                schoolImpact: 'يقلل من الانتباه الاجتماعي داخل البيئة المدرسية.',
+                practicalStep: 'إلقاء التحية الودية على الزملاء في الساحة والممرات.'
+              }
+            ]
+          },
+          {
+            title: 'التردد عند باب نادٍ أو نشاط طلابي',
+            context: 'قاعة الأنشطة • بداية نشاط',
+            story: 'يقف زميلك الهادئ متردداً عند باب نادي الفنون أو القراءة ثم يهمّ بالانصراف دون الدخول.',
+            options: [
+              {
+                text: 'أرحب به بحرارة، أعرّفه بالموجودين، وأدعوه للجلوس والمشاركة معنا.',
+                quality: 'recommended',
+                label: 'ترحيب يبدّد التردد',
+                analysis: 'الترحيب عند العتبة يزيل رهبة البدايات ويجعل الانضمام أسهل وأكثر راحة.',
+                feelingImpact: 'يشعر بالقبول والاطمئنان في المكان الجديد.',
+                schoolImpact: 'يزيد من مشاركة الطلبة الهادئين في الأنشطة المدرسية.',
+                practicalStep: 'استقبال الزملاء المترددين عند بداية الأنشطة بترحيب واضح.'
+              },
+              {
+                text: 'أنتظر أن يبادر هو بالدخول إذا أراد.',
+                quality: 'partial',
+                label: 'انتظار قد يطيل التردد',
+                analysis: 'بعض الطلبة يجدون صعوبة في المبادرة وحدهم في أماكن جديدة.',
+                feelingImpact: 'قد يفضّل الانسحاب بدلاً من الدخول منفرداً.',
+                schoolImpact: 'يبرز دور المبادرة الودية في تيسير الاندماج.',
+                practicalStep: 'المبادرة بكلمة ترحيب ودية لمن يبدو متردداً.'
+              },
+              {
+                text: 'أقول له إن المكان مزدحم ولا توجد مساحة.',
+                quality: 'unhelpful',
+                label: 'عذر يغلق باب المشاركة',
+                analysis: 'صرف الزميل عن النشاط يحرمه من فرصة مفيدة وممتعة.',
+                feelingImpact: 'يشعر بعدم الترحيب والرفض.',
+                schoolImpact: 'يحدّ من شمولية الأنشطة المدرسية.',
+                practicalStep: 'إفساح المجال والترحيب بالراغبين في المشاركة.'
+              },
+              {
+                text: 'أسخر من تردده أمام الواقفين.',
+                quality: 'unhelpful',
+                label: 'سخرية تنفّر وتؤذي',
+                analysis: 'السخرية من التردد تجعل الانضمام أكثر صعوبة وتترك أثراً سلبياً.',
+                feelingImpact: 'يسبب إحراجاً وألماً نفسياً.',
+                schoolImpact: 'يسيء إلى أجواء الود والاحترام في الأنشطة.',
+                practicalStep: 'التعامل مع تردد الآخرين بلطف وتفهم.'
+              }
+            ]
+          },
+          {
+            title: 'البقاء دون شريك في نشاط ثنائي',
+            context: 'الفصل الدراسي • تقسيم المجموعات',
+            story: 'طلب المعلم العمل في ثنائيات لإنجاز نشاط قصير، وبقي زميلك الهادئ وحيداً دون شريك.',
+            options: [
+              {
+                text: 'أعرض عليه العمل معاً بابتسامة وأرحب بأفكاره في النشاط.',
+                quality: 'recommended',
+                label: 'شراكة تحفظ الكرامة',
+                analysis: 'المبادرة الودية تجعل الشراكة طبيعية ومريحة دون انتظار توجيه أو إحراج.',
+                feelingImpact: 'يشعر بأنه مرغوب فيه كشريك متكافئ في العمل.',
+                schoolImpact: 'يعزز العدالة والانتماء داخل الصف.',
+                practicalStep: 'الانتباه لعدم بقاء أي زميل دون شريك عند تشكيل المجموعات.'
+              },
+              {
+                text: 'أوافق على العمل معه بعد أن يطلب المعلم ذلك بتذمر.',
+                quality: 'unhelpful',
+                label: 'قبول مصحوب بتذمر مؤذٍ',
+                analysis: 'إظهار الضيق يجعل الزميل يشعر أنه عبء على من يعمل معه.',
+                feelingImpact: 'يشعر بالحرج والحزن.',
+                schoolImpact: 'يضعف روح التعاون الإيجابي في الصف.',
+                practicalStep: 'التعاون بروح إيجابية ومحترمة مع جميع الزملاء.'
+              },
+              {
+                text: 'أحاول الاختباء خلف زملائي حتى لا أختاره.',
+                quality: 'unhelpful',
+                label: 'تجنب يعمّق الإقصاء',
+                analysis: 'محاولة التهرب تزيد من شعور الزميل بالرفض والوحدة.',
+                feelingImpact: 'يشعر بالانكسار وعدم القبول.',
+                schoolImpact: 'يؤثر سلباً على الروابط الصفية.',
+                practicalStep: 'تقديم مبادرة ودية لمن لم يجد شريكاً بعد.'
+              },
+              {
+                text: 'أعمل معه بصمت تام دون تبادل حديث أو رأي.',
+                quality: 'partial',
+                label: 'مشاركة شكلية باردة',
+                analysis: 'إنجاز المهمة مقبول، لكن تبادل الحوار والود يجعل التجربة أفضل بكثير.',
+                feelingImpact: 'يؤدي المهمة لكنه قد لا يشعر بألفة حقيقية.',
+                schoolImpact: 'يذكّر بأهمية التواصل الودي أثناء العمل المشترك.',
+                practicalStep: 'إضافة لمسة ودية وحوار إيجابي أثناء العمل الثنائي.'
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'newcomers',
+        num: '07',
+        title: 'الطلاب الجدد',
+        theme: { bg: '#f0fdf4', text: '#15803d', border: '#bbf7d0', canvasSky: '#f0fdf4', accent: '#16a34a' },
+        sceneKind: 'entrance',
+        sceneLabel: 'مدخل المدرسة وساحة الاستقبال',
+        summary: 'استقبال الطلبة الجدد والمنقولين بترحيب صادق ومساعدتهم على فهم المكان والنظام بسهولة.',
+        etiquetteTips: [
+          'الانتقال إلى مدرسة جديدة يرافقُه تساؤلات حول المرافق، المواعيد، وبناء الصداقات.',
+          'تقديم جولة تعريفية بسيطة أو مشاركة ملخصات الدروس يختصر الكثير من الارتباك.',
+          'تجنب الأسئلة المحرجة أو الأحكام المسبقة حول سبب الانتقال أو الخلفية السابقة.'
+        ],
+        scenarios: [
+          {
+            title: 'اليوم الأول لطالب جديد في الصف',
+            context: 'مدخل الفصل • بداية اليوم',
+            story: 'انضم طالب جديد إلى صفكم هذا الصباح، ولا يعرف مكان المكتبة أو المقصف ولا يملك أصدقاء بعد.',
+            options: [
+              {
+                text: 'أرحب به، أعرّفه بنفسي وبالزملاء، وأرافقه في الاستراحة للتعرف على مرافق المدرسة.',
+                quality: 'recommended',
+                label: 'استقبال يبني الثقة والانتماء',
+                analysis: 'الترحيب والتعريف بالمكان يخففان رهبة البداية ويساعدان الطالب على الاندماج سريعاً.',
+                feelingImpact: 'يشعر بالترحيب والأمان وأنه لم يعد غريباً في المدرسة.',
+                schoolImpact: 'يجعل المدرسة بيئة مرحّبة وداعمة للقادمين الجدد.',
+                practicalStep: 'التعريف بمرافق المدرسة الأساسية للطلبة الجدد بكل ود.'
+              },
+              {
+                text: 'أكتفي بإلقاء التحية من بعيد دون حديث إضافي.',
+                quality: 'partial',
+                label: 'تحية لطيفة أولية',
+                analysis: 'التحية بداية جيدة، لكن التعريف والاهتمام في الاستراحة يصنعان فرقاً أكبر.',
+                feelingImpact: 'يشعر باللطف لكنه قد يظل متردداً في معرفة التفاصيل.',
+                schoolImpact: 'يشجع على متابعة الترحيب بمبادرة عملية.',
+                practicalStep: 'تخصيص وقت قصير للحديث والترحيب بالطالب الجديد.'
+              },
+              {
+                text: 'أسأله أمام الجميع بفضول عن سبب انتقاله من مدرسته السابقة.',
+                quality: 'unhelpful',
+                label: 'سؤال محرج في العلن',
+                analysis: 'الاستجواب العلني حول أسباب الانتقال قد يضع الطالب في موقف محرج أو حساس.',
+                feelingImpact: 'قد يشعر بالضيق أو الدفاعية أمام الآخرين.',
+                schoolImpact: 'يعلّم مراعاة الخصوصية في التعامل مع الوافدين الجدد.',
+                practicalStep: 'التركيز على الترحيب والتعريف بالمدرسة بدلاً من الأسئلة الشخصية المحرجة.'
+              },
+              {
+                text: 'أبقى مع مجموعتي المعتادة وأتجاهل وجوده.',
+                quality: 'unhelpful',
+                label: 'انغلاق يطيل الشعور بالغربة',
+                analysis: 'الاقتصار على الدائرة القديمة يجعل الطالب الجديد يشعر بأنه خارج المجموعة.',
+                feelingImpact: 'يشعر بالوحدة والغربة في أيامه الأولى.',
+                schoolImpact: 'يحدّ من انفتاح المجتمع المدرسي وتماسكه.',
+                practicalStep: 'توسيع دائرة الترحيب لتشمل الوافدين الجدد.'
+              }
+            ]
+          },
+          {
+            title: 'اختلاف ترتيب الدروس في المدرسة الجديدة',
+            context: 'الفصل الدراسي • بعد الحصة الثانية',
+            story: 'يبدو الطالب الجديد مرتبكاً لأن ترتيب الدروس والملخصات في مدرسته السابقة كان مختلفاً عما وصل إليه الصف.',
+            options: [
+              {
+                text: 'أشاركه ملخصاتي المنظمة وأوضّح له ما أخذناه بهدوء ووضوح.',
+                quality: 'recommended',
+                label: 'مساندة دراسية مرحّبة',
+                analysis: 'مشاركة الملخصات والتوضيح الودي تساعدانه على اللحاق بالمنهج دون قلق.',
+                feelingImpact: 'يشعر بالاطمئنان والدعم الدراسي.',
+                schoolImpact: 'يعزز روح التعاون الأكاديمي بين الطلبة.',
+                practicalStep: 'مشاركة ملخصات الدروس السابقة مع الطالب الجديد لمساعدته على التأقلم.'
+              },
+              {
+                text: 'أقول له: عليك أن تتدارك الأمر وحدك لأنك جئت متأخراً.',
+                quality: 'unhelpful',
+                label: 'رد قاسٍ غير متعاون',
+                analysis: 'الانتقال ليس خطأً يستحق القسوة؛ المساندة تسهل الانتقال بسلاسة.',
+                feelingImpact: 'يشعر بالإحباط والوحدة أمام متطلبات الدراسة.',
+                schoolImpact: 'يضعف ثقافة العون المتبادل في المدرسة.',
+                practicalStep: 'تقديم مساعدة بسيطة ومشجعة للقادمين الجدد.'
+              },
+              {
+                text: 'أخبره بأسماء الكتب فقط دون توضيح ما تم شرحه.',
+                quality: 'partial',
+                label: 'معلومة مختصرة',
+                analysis: 'معرفة أسماء الكتب مفيدة، لكن شرح ما تم إنجازه باختصار يكون أوضح وأكثر فائدة.',
+                feelingImpact: 'يستفيد قليلاً لكنه قد يظل بحاجة لفهم الصورة العامة.',
+                schoolImpact: 'يبيّن أهمية الشرح الواضح المختصر.',
+                practicalStep: 'تقديم ملخص واضح لما تم إنجازه في الدروس.'
+              },
+              {
+                text: 'أضحك من اختلاف طريقته في تنظيم الدفتر.',
+                quality: 'unhelpful',
+                label: 'سخرية من الاختلاف',
+                analysis: 'اختلاف أساليب التنظيم أمر طبيعي ولا يستدعي أي استهزاء.',
+                feelingImpact: 'يسبب حرجاً وعدم ارتياح.',
+                schoolImpact: 'يتنافى مع احترام التنوع وتقبل الفروق.',
+                practicalStep: 'احترام اختلاف العادات والأساليب بين الطلبة.'
+              }
+            ]
+          },
+          {
+            title: 'التحدث بلهجة محلية مختلفة قليلاً',
+            context: 'ساحة المدرسة • حديث جماعي',
+            story: 'يستخدم الطالب الجديد كلمة أو لهجة مختلفة قليلاً عن لهجة طلاب المدرسة أثناء حديثه.',
+            options: [
+              {
+                text: 'أستمع له باحترام وأرحب بتنوع لهجاتنا وثقافاتنا المحلية.',
+                quality: 'recommended',
+                label: 'احترام التنوع اللغوي والثقافي',
+                analysis: 'تقبل اختلاف اللهجات باحترام يعزز الشعور بالانتماء ويُثري التفاعل بين الطلبة.',
+                feelingImpact: 'يشعر بالقبول والاعتزاز بهويته دون خجل.',
+                schoolImpact: 'يبني مجتمعاً مدرسياً متسامحاً يحتفي بالتنوع.',
+                practicalStep: 'احترام جميع اللهجات والمفردات وتقدير التنوع الثقافي.'
+              },
+              {
+                text: 'أقلّد نطقه مازحاً أمام الآخرين.',
+                quality: 'unhelpful',
+                label: 'تقليد ساخر يسبب الغربة',
+                analysis: 'تقليد اللهجة بنبرة ساخرة يجعل المتحدث يشعر أنه محل تندر.',
+                feelingImpact: 'يشعر بالإحراج والغربة داخل الصف.',
+                schoolImpact: 'يضر بقيم الاحترام والمودة المدرسية.',
+                practicalStep: 'الامتناع عن تقليد أو السخرية من لهجات الآخرين.'
+              },
+              {
+                text: 'أتجنب الحديث معه حتى لا أجد صعوبة في الفهم.',
+                quality: 'partial',
+                label: 'تحفّظ يمكن تجاوزه بسهولة',
+                analysis: 'الحوار الودي سرعان ما يوضّح أي كلمة غير مألوفة ويبني تفاهماً أسهل.',
+                feelingImpact: 'قد يشعر ببُعد أو تردد في التواصل.',
+                schoolImpact: 'يذكّر بأهمية الحوار الصبور لفهم بعضنا البعض.',
+                practicalStep: 'السؤال بلطف عن معنى أي كلمة غير مألوفة بدلاً من التجنب.'
+              },
+              {
+                text: 'أطلب منه ألا يتحدث بلهجته داخل المدرسة.',
+                quality: 'unhelpful',
+                label: 'فرض غير مقبول',
+                analysis: 'مطالبة شخص بالتخلي عن لهجته أو هويته تتعارض مع الاحترام المتبادل.',
+                feelingImpact: 'يشعر بالضغط والاستبعاد.',
+                schoolImpact: 'يخلق حواجز غير صحية بين الطلبة.',
+                practicalStep: 'تقبل الاختلاف اللغوي كجزء طبيعي من تنوع المجتمع.'
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'bullying',
+        num: '08',
+        title: 'التنمر',
+        theme: { bg: '#fff1f2', text: '#be123c', border: '#fecdd3', canvasSky: '#fff5f6', accent: '#e11d48' },
+        sceneKind: 'yard',
+        sceneLabel: 'ساحة المدرسة والممرات',
+        summary: 'الوقوف بمسؤولية إلى جانب من يتعرض للتنمر، وتجنب المشاركة أو النشر، وطلب إسناد المعلم أو المرشد عند الحاجة.',
+        etiquetteTips: [
+          'المساندة الهادئة للزميل المستهدف وإبلاغ المعلم أو المرشد يوقفان التنمر بأمان ومسؤولية.',
+          'لا تشارك في الضحك أو السخرية أو الألقاب المؤذية حتى لا تكون جزءاً من الأذى.',
+          'تصوير المواقف المحرجة أو نشرها عبر الرسائل والمجموعات يضاعف الأذى ويمس الخصوصية.'
+        ],
+        scenarios: [
+          {
+            title: 'السخرية من طالب جديد أمام الآخرين في الساحة',
+            context: 'ساحة المدرسة • وقت الاستراحة',
+            story: 'ترى مجموعة من الطلاب يسخرون من طالب جديد ويضحكون عليه أمام الجميع في ساحة المدرسة.',
+            options: [
+              {
+                text: 'أساند الطالب وأقف بجانبه وأطلب المساعدة من المعلم إذا استمر التنمر.',
+                quality: 'recommended',
+                label: 'مساندة مسؤولة وطلب الإسناد',
+                analysis: 'الوقوف بجانب الزميل وطلب تدخل المعلم عند الحاجة يوقفان الإيذاء بطريقة آمنة وحكيمة.',
+                feelingImpact: 'يشعر الزميل بأنه ليس وحيداً وأن هناك من يسانده ويحترمه.',
+                schoolImpact: 'يعزز بيئة مدرسية آمنة ترفض التنمر وتدعم الضحية.',
+                practicalStep: 'مساندة من يتعرض للسخرية وإبلاغ المعلم أو المرشد فوراً عند استمرار الموقف.'
+              },
+              {
+                text: 'أتجاهل الموقف وأبتعد بسرعة.',
+                quality: 'partial',
+                label: 'انسحاب يترك الزميل دون سند',
+                analysis: 'تجنب الصدام قد يبدو مريحاً، لكن ترك الزميل وحيداً يطيل شعوره بالأذى.',
+                feelingImpact: 'يشعر بالوحدة والعجز أمام المجموعة.',
+                schoolImpact: 'يُظهر أهمية المساندة المدروسة وطلب مساعدة الكبار.',
+                practicalStep: 'عدم ترك الزميل وحيداً والاستعانة بالمعلم أو المرشد عند الحاجة.'
+              },
+              {
+                text: 'أشاركهم الضحك حتى لا يوجّهوا السخرية نحوي.',
+                quality: 'unhelpful',
+                label: 'مشاركة في الإيذاء بدافع الخوف',
+                analysis: 'المشاركة في الضحك تمنح التنمر غطاءً وتزيد من ألم الزميل المستهدف.',
+                feelingImpact: 'يضاعف من شعور الزميل بالإهانة والوحدة.',
+                schoolImpact: 'يغذّي سلوك التنمر داخل المدرسة.',
+                practicalStep: 'رفض مجاراة السخرية والتمسك بقيم الاحترام.'
+              },
+              {
+                text: 'أصور الموقف بهاتفي وأنشره على الإنترنت أو المجموعات.',
+                quality: 'unhelpful',
+                label: 'مضاعفة للأذى وانتهاك للخصوصية',
+                analysis: 'التصوير والنشر يحوّلان موقفاً مؤقتاً إلى أذى مستمر وعلني يمس كرامة الزميل.',
+                feelingImpact: 'يسبب صدمة وحرجاً واسعاً يصعب تجاوزه.',
+                schoolImpact: 'يضر بالثقة والأمان الرقمي والاجتماعي في المدرسة.',
+                practicalStep: 'عدم تصوير أو مشاركة أي مواقف محرجة أو مسيئة للآخرين.'
+              }
+            ]
+          },
+          {
+            title: 'تداول صورة معدّلة ومحرجة لزميل في مجموعة دردشة',
+            context: 'التواصل الرقمي • خارج الحصة',
+            story: 'وصلت صورة معدّلة ومحرجة لزميل في الصف على مجموعة دردشة، وبدأ البعض بإرسال تعليقات ساخرة.',
+            options: [
+              {
+                text: 'أرفض التعليقات الساخرة وأطلب حذف الصورة وأبلغ المرشد التربوي لحماية زميلنا.',
+                quality: 'recommended',
+                label: 'وعي رقمي ومسؤولية أخلاقية',
+                analysis: 'إيقاف التداول وطلب تدخل المختص يحميان خصوصية الزميل ويوقفان التنمر الإلكتروني.',
+                feelingImpact: 'يشعر بالأمان وأن هناك من يحفظ كرامته ويدافع عنه.',
+                schoolImpact: 'ينشر ثقافة الاحترام والمسؤولية في الفضاء الرقمي للطلبة.',
+                practicalStep: 'عدم إعادة إرسال الصور المسيئة وإبلاغ المرشد أو المعلم لحماية الزميل.'
+              },
+              {
+                text: 'أكتفي بقراءة الرسائل بصمت دون أي رد.',
+                quality: 'partial',
+                label: 'صمت يبقي الأذى قائماً',
+                analysis: 'عدم المشاركة في الإساءة جيد، لكن كلمة رافضة أو إبلاغ المختص يحمي الزميل بشكل أفضل.',
+                feelingImpact: 'قد لا يجد الزميل من يوقف الإساءة المتداولة.',
+                schoolImpact: 'يؤكد أثر الموقف الإيجابي في إيقاف التنمر الإلكتروني.',
+                practicalStep: 'رفض المحتوى المسيء وإبلاغ جهة الإرشاد التربوي في المدرسة.'
+              },
+              {
+                text: 'أرسل الصورة إلى مجموعات أخرى لمشاركتها.',
+                quality: 'unhelpful',
+                label: 'نشر للأذى وانتهاك للخصوصية',
+                analysis: 'إعادة النشر توسّع دائرة الإيذاء وتنتهك خصوصية الزميل بشكل مباشر.',
+                feelingImpact: 'يسبب أذى نفسياً بالغاً للزميل.',
+                schoolImpact: 'يضعف الثقة والأمان بين أفراد المجتمع المدرسي.',
+                practicalStep: 'الالتزام بأخلاقيات احترام خصوصية الآخرين في كل الأوقات.'
+              },
+              {
+                text: 'أضيف تعليقاً ساخراً لكي أبدو مرحاً.',
+                quality: 'unhelpful',
+                label: 'إساءة لفظية عبر الشاشة',
+                analysis: 'الكلمات الجارحة في الرسائل تترك أثراً مؤلماً لا يقل عن الكلام المباشر.',
+                feelingImpact: 'يزيد من شعور الزميل بالإهانة والخذلان.',
+                schoolImpact: 'يكرّس التنمر الإلكتروني بين الطلبة.',
+                practicalStep: 'استخدام الكلمات الطيبة والمحترمة في كل الرسائل.'
+              }
+            ]
+          },
+          {
+            title: 'أخذ طعام زميل أصغر سناً بالقوة أو التهديد',
+            context: 'المقصف المدرسي • وقت الاستراحة',
+            story: 'يأخذ طالب أكبر سناً وجبة زميلك الأصغر في المقصف ويطلب منه ألا يخبر أحداً.',
+            options: [
+              {
+                text: 'أرافق الزميل الأصغر إلى المعلم أو المشرف المناوب للإبلاغ عن الموقف وحمايته.',
+                quality: 'recommended',
+                label: 'حماية مسؤولية عبر القنوات التربوية',
+                analysis: 'إشراك المعلم أو المشرف يضع حداً للسلوك الاستغلالي ويحمي الطالب الأصغر بأمان.',
+                feelingImpact: 'يشعر بالأمان والدعم وأن حقوقه محفوظة في المدرسة.',
+                schoolImpact: 'يعزز الشعور بالأمان والعدالة في مرافق المدرسة.',
+                practicalStep: 'إبلاغ المشرف أو المعلم عند ملاحظة أي ضغط أو أخذ لممتلكات الآخرين.'
+              },
+              {
+                text: 'أعطيه قطعة من طعامي وأطلب منه أن يسكت ولا يخبر أحداً.',
+                quality: 'partial',
+                label: 'مشاركة لطيفة لكن السكوت يبقي المشكلة',
+                analysis: 'مشاركة الطعام لطف، لكن بقاء الأمر سراً قد يجعل السلوك يتكرر مع آخرين.',
+                feelingImpact: 'يأكل شيئاً لكنه قد يظل قلقاً من تكرار الموقف.',
+                schoolImpact: 'يوضّح أهمية معالجة المشكلة تربوياً لا إخفائها فقط.',
+                practicalStep: 'الجمع بين اللطف مع الزميل وإبلاغ المسؤولين عن السلوك المسيء.'
+              },
+              {
+                text: 'أقول له: تصرّف وحدك ولا تعتمد على أحد.',
+                quality: 'unhelpful',
+                label: 'ترك الأصغر أمام ضغط أكبر',
+                analysis: 'تفاوت العمر والقوة يجعل المواجهة الفردية صعبة وغير متكافئة.',
+                feelingImpact: 'يشعر بالخوف والعجز.',
+                schoolImpact: 'يضعف روح الحماية والتضامن في المدرسة.',
+                practicalStep: 'مساندة الأصغر سناً وطلب تدخل المعلم أو المشرف.'
+              },
+              {
+                text: 'أضحك على الموقف وأتابع طريقي.',
+                quality: 'unhelpful',
+                label: 'استهانة بإيذاء الآخرين',
+                analysis: 'الضحك على موقف يسبب خوفاً أو حرماناً لزميل يتنافى مع القيم الإنسانية.',
+                feelingImpact: 'يشعر الزميل بالخذلان والإهانة.',
+                schoolImpact: 'يضعف قيم العدالة والاحترام داخل المدرسة.',
+                practicalStep: 'عدم الاستهانة بأي سلوك يسبب أذى أو ضغطاً لزميل.'
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'economic',
+        num: '09',
+        title: 'الظروف الاقتصادية',
+        theme: { bg: '#fefce8', text: '#a16207', border: '#fef08a', canvasSky: '#fffdf5', accent: '#ca8a04' },
+        sceneKind: 'classroom',
+        sceneLabel: 'الفصل الدراسي والمقصف',
+        summary: 'حفظ كرامة الزملاء في الظروف الاقتصادية المحدودة ومشاركتهم بلباقة دون منّ أو إحراج.',
+        etiquetteTips: [
+          'عزة النفس والكرامة أساسية؛ قدّم المساعدة أو المشاركة بلباقة وخصوصية دون لفت أنظار.',
+          'تجنب التباهي بالمقتنيات أو ربط قيمة الطالب بمظهره أو أدواته.',
+          'المشاركة الجماعية في الأدوات والخامات تمنع شعور أي زميل بالحرج.'
+        ],
+        scenarios: [
+          {
+            title: 'نقص أدوات الرسم في نشاط صفي',
+            context: 'الفصل الدراسي • حصة النشاط',
+            story: 'طلب المعلم استخدام علبة ألوان وأدوات لرسم لوحة، ولاحظت أن زميلك يفتش في حقيبته بحرج لأنه لا يملك الأدوات المطلوبة.',
+            options: [
+              {
+                text: 'أضع أدواتي بيننا بلطف وأقول: "ما رأيك أن نتشارك الأدوات لننجز العمل معاً؟".',
+                quality: 'recommended',
+                label: 'مشاركة راقية تحفظ الكرامة',
+                analysis: 'صيغة المشاركة الجماعية تتيح له إتمام النشاط دون شعور بالصدقة أو النقص.',
+                feelingImpact: 'يشعر بالارتياح والكرامة والانتماء للفريق.',
+                schoolImpact: 'يعزز روح التكافل والذوق الرفيع داخل الصف.',
+                practicalStep: 'عرض مشاركة الأدوات بأسلوب ودي ومتكافئ عند نقصها لدى زميل.'
+              },
+              {
+                text: 'أقول له بصوت مسموع أمام الصف: هل تريد أن أعطيك من أدواتي؟',
+                quality: 'unhelpful',
+                label: 'إعلان علني يسبب إحراجاً',
+                analysis: 'طرح السؤال علناً يلفت أنظار الصف إلى حاجته ويخدش خصوصيته.',
+                feelingImpact: 'يشعر بالحرج الشديد والانقباض.',
+                schoolImpact: 'يذكّر بأهمية اللباقة والخصوصية في تقديم العون.',
+                practicalStep: 'تقديم المشاركة بهدوء وخصوصية بعيداً عن لفت الأنظار.'
+              },
+              {
+                text: 'أخبر المعلم فوراً أمام الجميع أنه لم يحضر أدواته.',
+                quality: 'partial',
+                label: 'إبلاغ علني يفتقر للّطف',
+                analysis: 'الإبلاغ العلني قد يضع الزميل في موقف محرج دون حل ودي مباشر.',
+                feelingImpact: 'قد يشعر بالتوتر والحرج أمام زملائه.',
+                schoolImpact: 'يُظهر أهمية الحل التعاوني الهادئ بين الزملاء.',
+                practicalStep: 'مبادرة الزملاء بالمشاركة الهادئة أولاً.'
+              },
+              {
+                text: 'أحتفظ بأدواتي بعيداً ولا أشاركها مع أحد.',
+                quality: 'unhelpful',
+                label: 'امتناع يعيق مشاركة الزميل',
+                analysis: 'عدم المشاركة يحرم الزميل من أداء النشاط الدراسي المطلوب.',
+                feelingImpact: 'يشعر بالحرمان والاستبعاد عن النشاط.',
+                schoolImpact: 'يضعف قيم التعاون في الصف.',
+                practicalStep: 'مشاركة الأدوات والخامات بروح تعاونية.'
+              }
+            ]
+          },
+          {
+            title: 'الهمس حول مظهر أو حقيبة قديمة',
+            context: 'الممر • قبل دخول الصف',
+            story: 'يرتدي زميلك حقيبة قديمة ومهترئة قليلاً، وبدأ بعض الطلاب يتهامسون حول مظهرها.',
+            options: [
+              {
+                text: 'أُظهر احتراماً وتقديراً لزميلي وأوقف الهمس بلطف ووضوح.',
+                quality: 'recommended',
+                label: 'موقف أخلاقي يحمي الكرامة',
+                analysis: 'الوقوف ضد الهمس وإظهار الاحترام يرسّخان أن قيمة الإنسان بأخلاقه واجتهاده لا بمقتنياته.',
+                feelingImpact: 'يشعر بالأمان والتقدير رغم تعليقات الآخرين.',
+                schoolImpact: 'يحدّ من السخرية القائمة على المظاهر المادية في المدرسة.',
+                practicalStep: 'عدم تقييم الآخرين بمظهرهم أو مقتنياتهم والوقوف ضد السخرية منها.'
+              },
+              {
+                text: 'أصمت وأبتعد دون أن أشارك في الهمس.',
+                quality: 'partial',
+                label: 'عدم مشاركة لكن دون دعم ظاهر',
+                analysis: 'عدم المشاركة في الهمس أمر إيجابي، وإظهار المودة أو إيقاف التعليق يكون أعمق أثراً.',
+                feelingImpact: 'لا يتلقى أذى منك، لكنه قد يظل يشعر بثقل الهمس.',
+                schoolImpact: 'يشجع على الموقف الإيجابي الواضح لدعم الزميل.',
+                practicalStep: 'إظهار الود والاحترام للزميل في المواقف الحساسة.'
+              },
+              {
+                text: 'أتباهى بحقيبتي الجديدة وأدواتي أمامه.',
+                quality: 'unhelpful',
+                label: 'تباهٍ يفتقر لمراعاة المشاعر',
+                analysis: 'التباهي بالمقتنيات يعمّق الفروق المادية ويشعر الآخرين بالحرج.',
+                feelingImpact: 'قد يسبب شعوراً بالنقص أو الضيق.',
+                schoolImpact: 'يضعف روح التواضع والمساواة في المدرسة.',
+                practicalStep: 'التواضع وتجنب التباهي بالممتلكات داخل المدرسة.'
+              },
+              {
+                text: 'أردد اللقب الساخر الذي أطلقه البعض على حقيبته.',
+                quality: 'unhelpful',
+                label: 'إساءة بسبب الوضع المادي',
+                analysis: 'السخرية من مظهر أو أدوات زميل سلوك مؤذٍ يتنافى مع الاحترام.',
+                feelingImpact: 'يجرح مشاعره بشدة.',
+                schoolImpact: 'ينشر ثقافة التمييز والسخرية غير المقبولة.',
+                practicalStep: 'الامتناع عن إطلاق الألقاب أو التعليقات على مظهر الآخرين.'
+              }
+            ]
+          },
+          {
+            title: 'الاكتفاء بالماء في وقت الطعام',
+            context: 'المقصف • الاستراحة الطويلة',
+            story: 'تلاحظ أن زميلك يكتفي بشرب الماء خلال الاستراحة الطويلة دون أن يشتري طعاماً.',
+            options: [
+              {
+                text: 'أدعوه لمشاركتي مما معي من طعام بأسلوب أخوي لطيف دون أي إحراج.',
+                quality: 'recommended',
+                label: 'كرم ولباقة في المشاركة',
+                analysis: 'مشاركة الطعام بود وأخوة تسد الحاجة وتحفظ الكرامة دون أي إشعار بالشفقة.',
+                feelingImpact: 'يشعر بالمحبة والأخوة والاطمئنان.',
+                schoolImpact: 'يعزز قيم التراحم والتكافل بين الطلبة.',
+                practicalStep: 'مشاركة الطعام أو الفاكهة بروح ودية ومحترمة مع من يحتاج.'
+              },
+              {
+                text: 'أسأله أمام الجميع: ألا تملك نقوداً للشراء؟',
+                quality: 'unhelpful',
+                label: 'سؤال علني محرج جداً',
+                analysis: 'السؤال المباشر أمام الآخرين عن القدرة المالية يسبب حرجاً كبيراً.',
+                feelingImpact: 'يشعر بالإحراج والألم النفسي.',
+                schoolImpact: 'يؤكد أهمية مراعاة الخصوصية في الأمور المادية.',
+                practicalStep: 'تجنب الأسئلة المباشرة المحرجة حول المصروف أو الظروف المادية.'
+              },
+              {
+                text: 'أكتفي بالنظر إليه دون أي مبادرة.',
+                quality: 'partial',
+                label: 'ملاحظة دون مبادرة',
+                analysis: 'الانتباه للزميل خطوة أولى، والمبادرة اللطيفة تصنع أثراً حقيقياً.',
+                feelingImpact: 'يبقى دون مساندة عملية.',
+                schoolImpact: 'يشجع على تحويل الملاحظة إلى فعل إنساني لطيف.',
+                practicalStep: 'المبادرة بلطف ومودة عند ملاحظة حاجة زميل.'
+              },
+              {
+                text: 'أصف له أطعمة كثيرة اشتريتها أمامه.',
+                quality: 'unhelpful',
+                label: 'عدم مراعاة لمشاعر الآخرين',
+                analysis: 'الحديث المستمر عن المشتريات أمام من لا يملكها يفتقر للّباقة.',
+                feelingImpact: 'قد يشعر بالحرمان أو الضيق.',
+                schoolImpact: 'يقلل من حس المراعاة واللطف في المجتمع المدرسي.',
+                practicalStep: 'مراعاة مشاعر زملائنا في أوقات الطعام والاستراحة.'
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'gifted',
+        num: '10',
+        title: 'التفوق والعزلة',
+        theme: { bg: '#f5f3ff', text: '#6d28d9', border: '#ddd6fe', canvasSky: '#f8f6ff', accent: '#7c3aed' },
+        sceneKind: 'library',
+        sceneLabel: 'المكتبة ومختبر العلوم',
+        summary: 'تقدير شغف الطلبة المتفوقين والموهوبين وبناء صداقة متوازنة معهم دون تنميط أو استغلال.',
+        etiquetteTips: [
+          'الطالب المتفوق يحتاج للصداقة والانتماء مثل غيره، لا أن يُقصر التواصل معه على طلب الواجبات.',
+          'تجنب الألقاب الساخرة التي تنفر الآخرين من التفوق أو تعزل صاحبها اجتماعياً.',
+          'التعاون المتبادل يجمع بين تقدير التميز العلمي وبناء علاقات إنسانية حقيقية.'
+        ],
+        scenarios: [
+          {
+            title: 'الجلوس وحيدة في المكتبة وسط وصفها بـ"المعقدة"',
+            context: 'المكتبة • وقت الاستراحة',
+            story: 'تجلس زميلتك المتفوقة وحيدة في المكتبة تقرأ كتاباً علمياً، بينما يصفها بعض الطلاب بأنها "معقدة ولا تهتم إلا بالدراسة".',
+            options: [
+              {
+                text: 'أجلس بجانبها، وأسألها باهتمام عن موضوع الكتاب، وأدعوها للانضمام إلينا في الاستراحة.',
+                quality: 'recommended',
+                label: 'اهتمام صادق يبدّد العزلة',
+                analysis: 'الاهتمام بشغفها ودعوتها اجتماعياً يجمعان بين تقدير تميزها ودمجها في الحياة المدرسية.',
+                feelingImpact: 'تشعر بأنها مفهومة ومقبولة كإنسانة وصديقة لا كآلة للدراسة فقط.',
+                schoolImpact: 'يكسر الصور النمطية السلبية تجاه التفوق والاجتهاد.',
+                practicalStep: 'التواصل الودي مع الزملاء المتفوقين والاهتمام بآرائهم واهتماماتهم.'
+              },
+              {
+                text: 'أقترب منها فقط عندما أحتاج حلاً لمسألة صعبة ثم أبتعد.',
+                quality: 'partial',
+                label: 'تواصل مصلحي محدود',
+                analysis: 'طلب المساعدة الدراسية بحدود أمر مشروع، لكن الصداقة والاهتمام المتبادل أعمق وأكثر إنسانية.',
+                feelingImpact: 'قد تشعر أن الآخرين يبحثون عنها للمنفعة الدراسية فقط لا للصحبة.',
+                schoolImpact: 'يذكّر بأهمية بناء علاقات متوازنة قائمة على الود والاحترام.',
+                practicalStep: 'السؤال عن حال الزميل ومشاركته الاهتمامات بعيداً عن أوقات الامتحانات فقط.'
+              },
+              {
+                text: 'أردد الألقاب الساخرة التي تصفها بأنها منعزلة أو معقدة.',
+                quality: 'unhelpful',
+                label: 'تنميط يعمّق العزلة',
+                analysis: 'إطلاق الألقاب يعزل المتفوق اجتماعياً ويشعره بأن تفوقه سبب لنفور الآخرين.',
+                feelingImpact: 'يشعر بالوحدة والانفصال عن محيطه.',
+                schoolImpact: 'يضعف ثقافة تقدير العلم والاجتهاد في المدرسة.',
+                practicalStep: 'الامتناع عن إطلاق الألقاب الساخرة تجاه المجتهدين والمتميزين.'
+              },
+              {
+                text: 'أثبط اهتمامها بالقراءة وأقول إن لا أحد يهتم بها.',
+                quality: 'unhelpful',
+                label: 'تثبيط لشغف التعلم',
+                analysis: 'التقليل من شغف زميل في القراءة أو البحث يضعف حماسه ويعمّق شعوره بالوحدة.',
+                feelingImpact: 'يشعر بالإحباط والغربة.',
+                schoolImpact: 'يقلل من تشجيع الفضول المعرفي في المدرسة.',
+                practicalStep: 'تشجيع اهتمامات الزملاء المعرفية والإبداعية.'
+              }
+            ]
+          },
+          {
+            title: 'طرح فكرة علمية مبتكرة في مسابقة صفية',
+            context: 'مختبر العلوم • إعداد مشروع مسابقة',
+            story: 'تطرح زميلتكم المتفوقة فكرة مبتكرة لمشروع علمي خلال الاستعداد لمسابقة مدرسية.',
+            options: [
+              {
+                text: 'أشيد بفكرتها بوضوح وأقترح أن نوزع المهام لننفذ المشروع معاً كفريق.',
+                quality: 'recommended',
+                label: 'تقدير للتميز وعمل جماعي',
+                analysis: 'الاعتراف بجودة الفكرة والعمل المشترك يعززان روح الفريق ويحفّزان الإبداع.',
+                feelingImpact: 'تشعر بالتقدير والشراكة الحقيقية مع زملائها.',
+                schoolImpact: 'ينمي روح التعاون والتكامل في المسابقات المدرسية.',
+                practicalStep: 'تقدير الأفكار الجيدة لزملائنا والعمل معاً على تطويرها.'
+              },
+              {
+                text: 'أرفض فكرتها بدافع الغيرة رغم وضوح تميزها.',
+                quality: 'unhelpful',
+                label: 'غيرة تعيق الإبداع الجماعي',
+                analysis: 'رفض فكرة جيدة بسبب الغيرة يضر بنجاح الفريق ويخلق توتراً لا داعي له.',
+                feelingImpact: 'تشعر بالإحباط وعدم الإنصاف.',
+                schoolImpact: 'يضعف روح التعاون والمنافسة الإيجابية.',
+                practicalStep: 'استبدال الغيرة بالتقدير والتعاون لتحقيق النجاح المشترك.'
+              },
+              {
+                text: 'أتركها تنفذ كل شيء وحدها ثم أنسب النتيجة لنفسي.',
+                quality: 'unhelpful',
+                label: 'تجاهل للأمانة والإنصاف',
+                analysis: 'نسب جهد الآخرين إلى النفس يتنافى مع الأمانة والإنصاف ويهدّم الثقة.',
+                feelingImpact: 'يسبب شعوراً بالظلم والخذلان.',
+                schoolImpact: 'يسيء إلى قيم الأمانة والتعاون في المدرسة.',
+                practicalStep: 'احترام حقوق وجهود كل فرد في العمل الجماعي.'
+              },
+              {
+                text: 'أوافق بصمت دون إبداء أي تفاعل أو تشجيع.',
+                quality: 'partial',
+                label: 'موافقة صامتة فاترة',
+                analysis: 'القبول أمر جيد، لكن التشجيع الواضح يرفع من حماس الفريق وثقته.',
+                feelingImpact: 'تجد قبولاً لكن دون حماس مشترك واضح.',
+                schoolImpact: 'يبيّن أثر التشجيع الإيجابي في العمل الجماعي.',
+                practicalStep: 'إظهار التقدير والتشجيع عند طرح أفكار مفيدة.'
+              }
+            ]
+          },
+          {
+            title: 'التوتر قبل تمثيل المدرسة في مسابقة علمية',
+            context: 'المكتبة • قبل يوم المسابقة',
+            story: 'تستعد زميلتكم لتمثيل المدرسة في مسابقة علمية وتبدو متوترة جداً من حجم المسؤولية.',
+            options: [
+              {
+                text: 'أكتب لها رسالة تشجيع ودعم وأتمنى لها التوفيق بعيداً عن الضغط الزائد.',
+                quality: 'recommended',
+                label: 'مساندة تخفف التوتر',
+                analysis: 'الدعم المعنوي الهادئ يقلل رهبة المنافسة ويشعرها بأن زملاءها يقفون معها.',
+                feelingImpact: 'تشعر بالطمأنينة والامتنان للدعم الصادق.',
+                schoolImpact: 'يعزز التآزر والاعتزاز المتبادل بين أفراد المدرسة.',
+                practicalStep: 'تقديم كلمات دعم هادئة ومشجعة لزملائنا وقت الاستعداد للمسابقات أو العروض.'
+              },
+              {
+                text: 'أقول لها إن لم تحققي المركز الأول فلن يكون لمشاركتك قيمة.',
+                quality: 'unhelpful',
+                label: 'ضغط غير صحي على المتفوق',
+                analysis: 'ربط قيمة المشاركة بالمركز الأول فقط يضاعف التوتر ويقلل من متعة التعلم.',
+                feelingImpact: 'تزداد قلقاً وخوفاً من الفشل.',
+                schoolImpact: 'يؤكد أهمية تقدير المحاولة والتعلم لا النتيجة وحدها.',
+                practicalStep: 'التركيز على تشجيع الجهد والتجربة لا تحميل الزميل ضغطاً زائداً.'
+              },
+              {
+                text: 'أتجاهل الأمر وكأنه لا يخصنا.',
+                quality: 'partial',
+                label: 'فتور يقلل من روح الفريق',
+                analysis: 'عدم الاهتمام بزميلة تمثل المدرسة يفوّت فرصة لتعزيز الروابط والانتماء.',
+                feelingImpact: 'قد تشعر بقليل من الوحدة في لحظة توتر.',
+                schoolImpact: 'يذكّر بأهمية التضامن في المناسبات المدرسية.',
+                practicalStep: 'إظهار الاهتمام والتشجيع في المناسبات والأنشطة المدرسية.'
+              },
+              {
+                text: 'أسخر من قلقها وتوترها قبل المسابقة.',
+                quality: 'unhelpful',
+                label: 'سخرية تزيد القلق',
+                analysis: 'التوتر طبيعي قبل العروض والمسابقات، والسخرية منه تزيد الضغط ولا تخففه.',
+                feelingImpact: 'تشعر بالانزعاج وعدم التفهم.',
+                schoolImpact: 'يضعف روح التعاطف وقت الضغوط.',
+                practicalStep: 'التعامل بتفهم ولطف مع مشاعر القلق لدى الزملاء.'
+              }
+            ]
+          }
+        ]
+      }
+    ];
+
+    /* =========================================================================
+       3. رسام المشاهد التوضيحية ثنائية الأبعاد (2D Canvas Illustration Engine)
+       ========================================================================= */
+    function drawScene2D(canvas, category, scenarioIndex, selectedQuality) {
+      if (!canvas) return;
+      const dpr = window.devicePixelRatio || 1;
+      const rect = canvas.getBoundingClientRect();
+      const width = Math.max(280, rect.width || 320);
+      const height = 220;
+
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+
+      const ctx = canvas.getContext('2d');
+      ctx.save();
+      ctx.scale(dpr, dpr);
+
+      // خلفية هادئة حسب الفئة
+      ctx.fillStyle = category.theme.canvasSky || '#f8fafc';
+      ctx.fillRect(0, 0, width, height);
+
+      // سحابة ناعمة أو شمس هادئة في الأعلى
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.04)';
+      ctx.beginPath();
+      ctx.arc(width * 0.82, 42, 24, 0, Math.PI * 2);
+      ctx.fill();
+
+      // أرضية المشهد 2D
+      const groundY = height - 48;
+      ctx.fillStyle = '#e2e8f0';
+      ctx.fillRect(0, groundY, width, 48);
+      ctx.strokeStyle = '#cbd5e1';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(0, groundY);
+      ctx.lineTo(width, groundY);
+      ctx.stroke();
+
+      // تفاصيل البيئة حسب نوع المشهد
+      if (category.sceneKind === 'stairs') {
+        // درج ومنحدر بسيط في اليسار
+        ctx.fillStyle = '#cbd5e1';
+        for (let i = 0; i < 4; i++) {
+          ctx.fillRect(24 + i * 18, groundY - (i + 1) * 14, 22, (i + 1) * 14);
+        }
+        ctx.strokeStyle = category.theme.accent;
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(24, groundY - 4);
+        ctx.lineTo(96, groundY - 56);
+        ctx.stroke();
+      } else if (category.sceneKind === 'classroom' || category.sceneKind === 'library') {
+        // سبورة أو رف كتب في الخلفية
+        ctx.fillStyle = '#ffffff';
+        ctx.strokeStyle = '#cbd5e1';
+        ctx.lineWidth = 2;
+        ctx.fillRect(28, 28, width * 0.44, 72);
+        ctx.strokeRect(28, 28, width * 0.44, 72);
+
+        ctx.fillStyle = '#94a3b8';
+        ctx.fillRect(40, 46, width * 0.28, 5);
+        ctx.fillRect(40, 60, width * 0.22, 5);
+        ctx.fillRect(40, 74, width * 0.25, 5);
+      } else {
+        // شجرة بسيطة ومقعد في الساحة
+        ctx.fillStyle = '#94a3b8';
+        ctx.fillRect(34, 62, 7, groundY - 62);
+        ctx.fillStyle = category.theme.bg;
+        ctx.strokeStyle = category.theme.accent;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(37.5, 52, 22, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+      }
+
+      // رسم شخصية الطالب في الموقف (2D نظيف وواضح)
+      const mainX = width * 0.42;
+      const helperX = width * 0.68;
+      const baseY = groundY;
+
+      drawPerson2D(ctx, mainX, baseY, {
+        shirt: category.theme.accent,
+        skin: '#fed7aa',
+        hair: '#334155',
+        mood: selectedQuality === 'recommended' ? 'calm-smile' : selectedQuality === 'unhelpful' ? 'upset' : 'thoughtful',
+        wheelchair: category.id === 'mobility',
+        cane: category.id === 'vision'
+      });
+
+      // رسم شخصية الزميل المساند
+      drawPerson2D(ctx, helperX, baseY, {
+        shirt: '#0f766e',
+        skin: '#fde68a',
+        hair: '#475569',
+        mood: selectedQuality === 'recommended' ? 'calm-smile' : 'neutral',
+        helper: true
+      });
+
+      // بطاقة حالة نصية صغيرة داخل المشهد 2D توضح أثر القرار
+      const statusLabel = selectedQuality === 'recommended'
+        ? 'أثر القرار: دعم واحترام متبادل'
+        : selectedQuality === 'partial'
+          ? 'أثر القرار: يحتاج لباقة أو مشاركة أوضح'
+          : selectedQuality === 'unhelpful'
+            ? 'أثر القرار: يسبب أذى أو عزلة'
+            : `الموقف ${scenarioIndex + 1} من 3 — اختر تصرفاً للتأمل في أثره`;
+
+      const badgeColor = selectedQuality === 'recommended'
+        ? '#15803d'
+        : selectedQuality === 'partial'
+          ? '#b45309'
+          : selectedQuality === 'unhelpful'
+            ? '#be123c'
+            : '#334155';
+
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.92)';
+      ctx.strokeStyle = '#cbd5e1';
+      ctx.lineWidth = 1;
+      roundRect2D(ctx, 14, 12, Math.min(width - 28, 250), 26, 8);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = badgeColor;
+      ctx.font = '700 11px Cairo, Tajawal, sans-serif';
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(statusLabel, Math.min(width - 24, 254), 25);
+
+      ctx.restore();
+    }
+
+    function drawPerson2D(ctx, x, groundY, cfg) {
+      ctx.save();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = '#1e293b';
+
+      if (cfg.wheelchair) {
+        // كرسي متحرك بسيط
+        ctx.fillStyle = '#475569';
+        ctx.fillRect(x - 16, groundY - 26, 30, 6);
+        ctx.beginPath();
+        ctx.arc(x - 4, groundY - 12, 11, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(x + 14, groundY - 7, 6, 0, Math.PI * 2);
+        ctx.stroke();
+
+        // الجذع
+        ctx.fillStyle = cfg.shirt;
+        roundRect2D(ctx, x - 11, groundY - 54, 20, 26, 6);
+        ctx.fill();
+        ctx.stroke();
+
+        // الرأس
+        ctx.fillStyle = cfg.skin;
+        ctx.beginPath();
+        ctx.arc(x - 1, groundY - 68, 12, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        drawFace2D(ctx, x - 1, groundY - 68, cfg.mood);
+      } else {
+        // الساقان
+        ctx.strokeStyle = '#334155';
+        ctx.lineWidth = 3.5;
+        ctx.beginPath();
+        ctx.moveTo(x - 5, groundY - 24);
+        ctx.lineTo(x - 7, groundY - 2);
+        ctx.moveTo(x + 5, groundY - 24);
+        ctx.lineTo(x + 7, groundY - 2);
+        ctx.stroke();
+
+        // الجذع
+        ctx.strokeStyle = '#1e293b';
+        ctx.lineWidth = 2;
+        ctx.fillStyle = cfg.shirt;
+        roundRect2D(ctx, x - 11, groundY - 52, 22, 28, 7);
+        ctx.fill();
+        ctx.stroke();
+
+        // الرأس
+        ctx.fillStyle = cfg.skin;
+        ctx.beginPath();
+        ctx.arc(x, groundY - 66, 12, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        // شعر علوي لطيف
+        ctx.fillStyle = cfg.hair;
+        ctx.beginPath();
+        ctx.arc(x, groundY - 68, 12.2, Math.PI * 1.05, Math.PI * 1.95);
+        ctx.fill();
+
+        drawFace2D(ctx, x, groundY - 66, cfg.mood);
+
+        if (cfg.cane) {
+          ctx.strokeStyle = '#64748b';
+          ctx.lineWidth = 2.2;
+          ctx.beginPath();
+          ctx.moveTo(x - 12, groundY - 38);
+          ctx.lineTo(x - 22, groundY);
+          ctx.stroke();
+        }
+      }
+
+      ctx.restore();
+    }
+
+    function drawFace2D(ctx, cx, cy, mood) {
+      ctx.fillStyle = '#0f172a';
+      ctx.beginPath();
+      ctx.arc(cx - 4.2, cy - 1.5, 1.5, 0, Math.PI * 2);
+      ctx.arc(cx + 4.2, cy - 1.5, 1.5, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.strokeStyle = '#0f172a';
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      if (mood === 'calm-smile') {
+        ctx.arc(cx, cy + 3, 4.2, 0.15 * Math.PI, 0.85 * Math.PI);
+      } else if (mood === 'upset') {
+        ctx.arc(cx, cy + 7.5, 4.2, 1.15 * Math.PI, 1.85 * Math.PI);
+      } else {
+        ctx.moveTo(cx - 3.5, cy + 5);
+        ctx.lineTo(cx + 3.5, cy + 5);
+      }
+      ctx.stroke();
+    }
+
+    function roundRect2D(ctx, x, y, w, h, r) {
+      const radius = Math.min(r, w / 2, h / 2);
+      ctx.beginPath();
+      ctx.moveTo(x + radius, y);
+      ctx.arcTo(x + w, y, x + w, y + h, radius);
+      ctx.arcTo(x + w, y + h, x, y + h, radius);
+      ctx.arcTo(x, y + h, x, y, radius);
+      ctx.arcTo(x, y, x + w, y, radius);
+      ctx.closePath();
+    }
+
+    /* =========================================================================
+       4. حالة التطبيق والتخزين المحلي (LocalStorage دون إنترنت)
+       ========================================================================= */
+    const STORAGE_KEY = 'what_would_you_do_2d_guide_v1';
+
+    const AppState = {
+      activeNav: 'home',
+      selectedCategoryId: CATEGORIES_DATA[0].id,
+      selectedScenarioIdx: 0,
+      draftOptionIdx: null,
+      // decisions[categoryId][scenarioIdx] = { optionIdx, quality }
+      decisions: {},
+      // practicalNotes = [{ id, categoryId, categoryTitle, text, applied, createdAt }]
+      practicalNotes: [],
+      lastVisited: { categoryId: CATEGORIES_DATA[0].id, scenarioIdx: 0 }
+    };
+
+    function loadSavedState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const data = JSON.parse(raw);
+        if (data.decisions && typeof data.decisions === 'object') {
+          AppState.decisions = data.decisions;
+        }
+        if (Array.isArray(data.practicalNotes)) {
+          AppState.practicalNotes = data.practicalNotes;
+        }
+        if (data.lastVisited && data.lastVisited.categoryId) {
+          AppState.lastVisited = data.lastVisited;
+          AppState.selectedCategoryId = data.lastVisited.categoryId;
+          AppState.selectedScenarioIdx = data.lastVisited.scenarioIdx || 0;
+        }
+      } catch (err) {
+        // متابعة الحالة الافتراضية في حال تعذر القراءة
+      }
+    }
+
+    function saveStateToStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          decisions: AppState.decisions,
+          practicalNotes: AppState.practicalNotes,
+          lastVisited: AppState.lastVisited
+        }));
+      } catch (err) {
+        // تجاهل خطأ التخزين عند امتلاء المساحة
+      }
+    }
+
+    function showNotice(msg) {
+      const el = document.getElementById('notice-banner');
+      el.textContent = msg;
+      el.classList.add('visible');
+      clearTimeout(el._timer);
+      el._timer = setTimeout(() => {
+        el.classList.remove('visible');
+      }, 2500);
+    }
+
+    /* =========================================================================
+       5. حسابات التقدم والإحصاءات الهادئة
+       ========================================================================= */
+    function getCategoryReviewedCount(catId) {
+      const catDecisions = AppState.decisions[catId];
+      if (!catDecisions) return 0;
+      return Object.keys(catDecisions).length;
+    }
+
+    function getTotalReviewedCount() {
+      return CATEGORIES_DATA.reduce((sum, cat) => sum + getCategoryReviewedCount(cat.id), 0);
+    }
+
+    function getCompletedCategoriesCount() {
+      return CATEGORIES_DATA.filter((cat) => getCategoryReviewedCount(cat.id) >= cat.scenarios.length).length;
+    }
+
+    function getRecommendedChoicesCount() {
+      let count = 0;
+      Object.values(AppState.decisions).forEach((catMap) => {
+        Object.values(catMap).forEach((item) => {
+          if (item && item.quality === 'recommended') count += 1;
+        });
+      });
+      return count;
+    }
+
+    function refreshAllCounters() {
+      const reviewed = getTotalReviewedCount();
+      const totalScenarios = CATEGORIES_DATA.length * 3;
+      const catsDone = getCompletedCategoriesCount();
+      const recCount = getRecommendedChoicesCount();
+      const notesCount = AppState.practicalNotes.length;
+      const pct = Math.round((reviewed / totalScenarios) * 100);
+
+      document.getElementById('header-progress-badge').textContent = `${reviewed} / ${totalScenarios} موقفاً`;
+      document.getElementById('home-reviewed-count').textContent = `${reviewed} / ${totalScenarios}`;
+      document.getElementById('home-categories-count').textContent = `${catsDone} / ${CATEGORIES_DATA.length}`;
+      document.getElementById('home-recommended-count').textContent = String(recCount);
+      document.getElementById('home-notes-count').textContent = String(notesCount);
+      document.getElementById('categories-summary-badge').textContent = `إجمالي الاستكشاف: ${pct}% (${reviewed}/${totalScenarios})`;
+    }
+
+    /* =========================================================================
+       6. التنقل بين الأقسام الأربعة
+       ========================================================================= */
+    function navigateTo(navName, options = {}) {
+      SoftAudio.playSoft(520, 0.07);
+      AppState.activeNav = navName;
+
+      ['home', 'categories', 'my-progress', 'knowledge'].forEach((name) => {
+        document.getElementById(`view-${name}`).classList.toggle('hidden', name !== navName);
+      });
+
+      document.querySelectorAll('.nav-item[data-nav]').forEach((btn) => {
+        btn.classList.toggle('active', btn.getAttribute('data-nav') === navName);
+      });
+
+      if (navName === 'home') {
+        renderHomePreview();
+      } else if (navName === 'categories') {
+        if (options.openWorkspace) {
+          openCategoryWorkspace(AppState.selectedCategoryId, AppState.selectedScenarioIdx, { showSummary: false });
+        } else {
+          showCategoriesOverview();
+        }
+      } else if (navName === 'my-progress') {
+        renderMyProgressView();
+      } else if (navName === 'knowledge') {
+        renderKnowledgeView();
+      }
+
+      refreshAllCounters();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* =========================================================================
+       7. رسم الأقسام: الرئيسية، المواقف العشرة، إنجازاتي، المعرفة
+       ========================================================================= */
+    function renderHomePreview() {
+      const container = document.getElementById('home-categories-preview');
+      container.innerHTML = CATEGORIES_DATA.map((cat) => {
+        const done = getCategoryReviewedCount(cat.id);
+        return `
+          <div class="mini-cat-card" data-jump-cat="${cat.id}">
+            <div class="mini-cat-top">
+              <span>فئة ${cat.num}</span>
+              <span>${done} / 3 مواقف</span>
+            </div>
+            <div class="mini-cat-title">${cat.title}</div>
+          </div>
+        `;
+      }).join('');
+
+      container.querySelectorAll('[data-jump-cat]').forEach((el) => {
+        el.addEventListener('click', () => {
+          const catId = el.getAttribute('data-jump-cat');
+          AppState.selectedCategoryId = catId;
+          AppState.selectedScenarioIdx = 0;
+          navigateTo('categories', { openWorkspace: true });
+        });
+      });
+    }
+
+    function showCategoriesOverview() {
+      document.getElementById('categories-list-view').classList.remove('hidden');
+      document.getElementById('category-workspace-view').classList.add('hidden');
+      renderCategoriesGrid();
+    }
+
+    function renderCategoriesGrid() {
+      const grid = document.getElementById('categories-grid');
+      grid.innerHTML = CATEGORIES_DATA.map((cat) => {
+        const reviewed = getCategoryReviewedCount(cat.id);
+        const isComplete = reviewed >= cat.scenarios.length;
+        const pct = Math.round((reviewed / cat.scenarios.length) * 100);
+
+        return `
+          <article class="category-card" data-open-cat="${cat.id}">
+            <div>
+              <div class="cat-header">
+                <span class="cat-badge" style="background:${cat.theme.bg}; color:${cat.theme.text}; border-color:${cat.theme.border};">
+                  فئة ${cat.num}
+                </span>
+                <span class="cat-status ${isComplete ? 'done' : ''}">
+                  ${isComplete ? 'مكتملة (3/3)' : `${reviewed} من 3 مواقف`}
+                </span>
+              </div>
+              <h3 class="cat-title" style="margin-top:12px;">${cat.title}</h3>
+              <p class="cat-desc">${cat.summary}</p>
+              <div class="progress-track">
+                <div class="progress-fill" style="width:${pct}%; background:${cat.theme.accent};"></div>
+              </div>
+            </div>
+
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+              <span style="font-size:0.84rem; font-weight:700; color:${cat.theme.text};">
+                ${reviewed > 0 ? 'متابعة مواقف الفئة ←' : 'استعراض المواقف الثلاثة ←'}
+              </span>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('[data-open-cat]').forEach((card) => {
+        card.addEventListener('click', () => {
+          const catId = card.getAttribute('data-open-cat');
+          openCategoryWorkspace(catId, 0, { showSummary: false });
+        });
+      });
+    }
+
+    function openCategoryWorkspace(catId, scenarioIdx = 0, opts = {}) {
+      const cat = CATEGORIES_DATA.find((c) => c.id === catId) || CATEGORIES_DATA[0];
+      AppState.selectedCategoryId = cat.id;
+      AppState.selectedScenarioIdx = Math.max(0, Math.min(cat.scenarios.length - 1, scenarioIdx));
+      AppState.lastVisited = { categoryId: cat.id, scenarioIdx: AppState.selectedScenarioIdx };
+      saveStateToStorage();
+
+      document.getElementById('categories-list-view').classList.add('hidden');
+      document.getElementById('category-workspace-view').classList.remove('hidden');
+
+      document.getElementById('workspace-category-title').textContent = `الفئة ${cat.num}: ${cat.title}`;
+      document.getElementById('workspace-category-subtitle').textContent = cat.summary;
+
+      renderScenarioTabs(cat);
+
+      if (opts.showSummary) {
+        renderCategorySummaryPanel(cat);
+      } else {
+        document.getElementById('category-summary-panel').classList.add('hidden');
+        document.getElementById('case-card-container').classList.remove('hidden');
+        renderScenarioCase(cat, AppState.selectedScenarioIdx);
+      }
+    }
+
+    function renderScenarioTabs(cat) {
+      const tabsBar = document.getElementById('scenario-tabs-bar');
+      const catDecisions = AppState.decisions[cat.id] || {};
+
+      tabsBar.innerHTML = cat.scenarios.map((sc, idx) => {
+        const isActive = idx === AppState.selectedScenarioIdx;
+        const isReviewed = Boolean(catDecisions[idx]);
+        return `
+          <button type="button" class="scenario-tab ${isActive ? 'active' : ''} ${isReviewed ? 'reviewed' : ''}" data-sc-idx="${idx}">
+            <span>الموقف ${idx + 1}</span>
+            <span>${isReviewed ? '• تم التأمل' : ''}</span>
+          </button>
+        `;
+      }).join('') + `
+        <button type="button" id="open-cat-summary-btn" class="scenario-tab">
+          <span>ملخص الفئة</span>
+        </button>
+      `;
+
+      tabsBar.querySelectorAll('[data-sc-idx]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          SoftAudio.playSoft(500, 0.06);
+          const idx = Number(btn.getAttribute('data-sc-idx'));
+          openCategoryWorkspace(cat.id, idx, { showSummary: false });
+        });
+      });
+
+      document.getElementById('open-cat-summary-btn').addEventListener('click', () => {
+        SoftAudio.playSoft(560, 0.07);
+        renderCategorySummaryPanel(cat);
+      });
+    }
+
+    function renderScenarioCase(cat, idx) {
+      const scenario = cat.scenarios[idx];
+      const savedDecision = (AppState.decisions[cat.id] && AppState.decisions[cat.id][idx]) || null;
+      AppState.draftOptionIdx = savedDecision ? savedDecision.optionIdx : null;
+
+      const container = document.getElementById('case-card-container');
+      const activeOptionIdx = AppState.draftOptionIdx;
+      const activeOption = activeOptionIdx !== null ? scenario.options[activeOptionIdx] : null;
+      const activeQuality = savedDecision ? savedDecision.quality : (activeOption ? activeOption.quality : null);
+
+      const letters = ['أ', 'ب', 'ج', 'د'];
+
+      container.innerHTML = `
+        <div class="visual-column">
+          <div class="canvas-2d-frame">
+            <canvas id="case-2d-canvas" aria-label="مشهد توضيحي ثنائي الأبعاد للموقف"></canvas>
+            <div class="visual-caption">
+              <span>مشهد توضيحي 2D</span>
+              <span>${cat.sceneLabel}</span>
+            </div>
+          </div>
+          <div class="context-note">
+            <strong>السياق المدرسي:</strong> ${scenario.context}
+          </div>
+        </div>
+
+        <div class="decision-column">
+          <div>
+            <div class="case-meta">
+              <span class="cat-badge" style="background:${cat.theme.bg}; color:${cat.theme.text}; border-color:${cat.theme.border};">
+                ${cat.title}
+              </span>
+              <span class="quiet-counter">الموقف ${idx + 1} من ${cat.scenarios.length}</span>
+            </div>
+            <h3 class="case-title" style="margin-top:8px;">${scenario.title}</h3>
+          </div>
+
+          <div class="story-box">
+            ${scenario.story}
+          </div>
+
+          <div>
+            <div class="question-heading">ماذا ستفعل في هذا الموقف؟</div>
+            <div class="options-list" id="scenario-options-list">
+              ${scenario.options.map((opt, oIdx) => {
+                let extraClass = '';
+                if (savedDecision && savedDecision.optionIdx === oIdx) {
+                  extraClass = opt.quality === 'recommended'
+                    ? 'eval-recommended'
+                    : opt.quality === 'partial'
+                      ? 'eval-partial'
+                      : 'eval-unhelpful';
+                } else if (!savedDecision && activeOptionIdx === oIdx) {
+                  extraClass = 'selected';
+                }
+
+                return `
+                  <button type="button" class="option-card ${extraClass}" data-option-idx="${oIdx}">
+                    <span class="option-key">${letters[oIdx]}</span>
+                    <span>${opt.text}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:10px;">
+            <button type="button" id="confirm-decision-btn" class="btn btn-primary">
+              ${savedDecision ? 'تحديث القرار المختار' : 'اعتماد القرار وعرض التحليل'}
+            </button>
+          </div>
+
+          <div id="decision-analysis-box"></div>
+
+          <div class="workspace-nav-footer">
+            <button type="button" id="prev-scenario-btn" class="btn btn-ghost" ${idx === 0 ? 'disabled' : ''}>
+              ← الموقف السابق
+            </button>
+            <button type="button" id="next-scenario-btn" class="btn btn-secondary">
+              ${idx < cat.scenarios.length - 1 ? 'الموقف التالي ←' : 'عرض ملخص الفئة ←'}
+            </button>
+          </div>
+        </div>
+      `;
+
+      // رسم المشهد 2D
+      const canvasEl = document.getElementById('case-2d-canvas');
+      drawScene2D(canvasEl, cat, idx, savedDecision ? savedDecision.quality : null);
+
+      // إذا كان القرار معتمداً سابقاً نعرض تحليله مباشرة
+      if (savedDecision) {
+        renderAnalysisPanel(cat, idx, scenario.options[savedDecision.optionIdx]);
+      }
+
+      // اختيار خيار
+      container.querySelectorAll('[data-option-idx]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          SoftAudio.playSoft(480, 0.06);
+          const oIdx = Number(btn.getAttribute('data-option-idx'));
+          AppState.draftOptionIdx = oIdx;
+
+          container.querySelectorAll('[data-option-idx]').forEach((b) => {
+            b.classList.remove('selected', 'eval-recommended', 'eval-partial', 'eval-unhelpful');
+          });
+          btn.classList.add('selected');
+        });
+      });
+
+      // اعتماد القرار
+      document.getElementById('confirm-decision-btn').addEventListener('click', () => {
+        if (AppState.draftOptionIdx === null) {
+          showNotice('يرجى اختيار أحد التصرفات أولاً لعرض التحليل التربوي.');
+          return;
+        }
+        const chosenOpt = scenario.options[AppState.draftOptionIdx];
+        if (!AppState.decisions[cat.id]) {
+          AppState.decisions[cat.id] = {};
+        }
+        AppState.decisions[cat.id][idx] = {
+          optionIdx: AppState.draftOptionIdx,
+          quality: chosenOpt.quality
+        };
+        AppState.lastVisited = { categoryId: cat.id, scenarioIdx: idx };
+        saveStateToStorage();
+        refreshAllCounters();
+        renderScenarioTabs(cat);
+
+        if (chosenOpt.quality === 'recommended') {
+          SoftAudio.playSoft(620, 0.11);
+        } else {
+          SoftAudio.playSoft(410, 0.1);
+        }
+
+        // تحديث تلوين الخيارات بعد الاعتماد
+        container.querySelectorAll('[data-option-idx]').forEach((b, bIdx) => {
+          b.classList.remove('selected', 'eval-recommended', 'eval-partial', 'eval-unhelpful');
+          if (bIdx === AppState.draftOptionIdx) {
+            b.classList.add(
+              chosenOpt.quality === 'recommended'
+                ? 'eval-recommended'
+                : chosenOpt.quality === 'partial'
+                  ? 'eval-partial'
+                  : 'eval-unhelpful'
+            );
+          }
+        });
+
+        drawScene2D(canvasEl, cat, idx, chosenOpt.quality);
+        renderAnalysisPanel(cat, idx, chosenOpt);
+      });
+
+      // التنقل بين مواقف الفئة
+      document.getElementById('prev-scenario-btn').addEventListener('click', () => {
+        if (idx > 0) {
+          openCategoryWorkspace(cat.id, idx - 1, { showSummary: false });
+        }
+      });
+
+      document.getElementById('next-scenario-btn').addEventListener('click', () => {
+        if (idx < cat.scenarios.length - 1) {
+          openCategoryWorkspace(cat.id, idx + 1, { showSummary: false });
+        } else {
+          renderCategorySummaryPanel(cat);
+        }
+      });
+    }
+
+    function renderAnalysisPanel(cat, scenarioIdx, chosenOpt) {
+      const box = document.getElementById('decision-analysis-box');
+      if (!box) return;
+
+      const toneClass = chosenOpt.quality === 'recommended'
+        ? 'tone-recommended'
+        : chosenOpt.quality === 'partial'
+          ? 'tone-partial'
+          : 'tone-unhelpful';
+
+      box.className = `analysis-panel ${toneClass}`;
+      box.innerHTML = `
+        <div class="analysis-title">تحليل الموقف والأثر التربوي — ${chosenOpt.label}</div>
+        <p class="analysis-body">${chosenOpt.analysis}</p>
+
+        <div class="impact-grid">
+          <div class="impact-box">
+            <strong>الأثر على الشعور والثقة</strong>
+            <span>${chosenOpt.feelingImpact}</span>
+          </div>
+          <div class="impact-box">
+            <strong>الأثر على البيئة المدرسية</strong>
+            <span>${chosenOpt.schoolImpact}</span>
+          </div>
+        </div>
+
+        <div class="practical-step-box">
+          <div>
+            <strong style="display:block; font-size:0.8rem; color:var(--ink-muted);">بطاقة خطوة عملية قابلة للتطبيق</strong>
+            <span style="font-size:0.9rem; font-weight:700; color:var(--ink);">${chosenOpt.practicalStep}</span>
+          </div>
+          <button type="button" id="save-step-to-my-list-btn" class="btn btn-secondary">
+            حفظ الخطوة في إنجازاتي
+          </button>
+        </div>
+      `;
+
+      document.getElementById('save-step-to-my-list-btn').addEventListener('click', () => {
+        addPracticalNote(cat.id, cat.title, chosenOpt.practicalStep);
+      });
+    }
+
+    function renderCategorySummaryPanel(cat) {
+      document.getElementById('case-card-container').classList.add('hidden');
+      const panel = document.getElementById('category-summary-panel');
+      panel.classList.remove('hidden');
+
+      const reviewed = getCategoryReviewedCount(cat.id);
+      const currentIdx = CATEGORIES_DATA.findIndex((c) => c.id === cat.id);
+      const nextCat = CATEGORIES_DATA[(currentIdx + 1) % CATEGORIES_DATA.length];
+
+      panel.innerHTML = `
+        <div>
+          <span class="cat-badge" style="background:${cat.theme.bg}; color:${cat.theme.text}; border-color:${cat.theme.border};">
+            ملخص الفئة ${cat.num}
+          </span>
+          <h3 style="font-size:1.25rem; font-weight:800; margin-top:8px;">${cat.title}</h3>
+          <p style="font-size:0.92rem; color:var(--ink-muted); margin-top:4px;">
+            تم اتخاذ قرار وتأمل في <strong>${reviewed} من ${cat.scenarios.length}</strong> مواقف ضمن هذه الفئة.
+          </p>
+        </div>
+
+        <div class="summary-points">
+          ${cat.etiquetteTips.map((tip) => `
+            <div class="summary-point-item">${tip}</div>
+          `).join('')}
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; padding-top:8px; border-top:1px solid var(--border);">
+          <div style="display:flex; flex-wrap:wrap; gap:10px;">
+            <button type="button" id="review-first-sc-btn" class="btn btn-secondary">مراجعة مواقف الفئة</button>
+            <button type="button" id="back-cats-from-sum-btn" class="btn btn-ghost">العودة للفئات العشر</button>
+          </div>
+          <button type="button" id="go-next-cat-btn" class="btn btn-primary">
+            الانتقال إلى الفئة التالية: ${nextCat.title} ←
+          </button>
+        </div>
+      `;
+
+      document.getElementById('review-first-sc-btn').addEventListener('click', () => {
+        openCategoryWorkspace(cat.id, 0, { showSummary: false });
+      });
+
+      document.getElementById('back-cats-from-sum-btn').addEventListener('click', () => {
+        showCategoriesOverview();
+      });
+
+      document.getElementById('go-next-cat-btn').addEventListener('click', () => {
+        openCategoryWorkspace(nextCat.id, 0, { showSummary: false });
+      });
+    }
+
+    function addPracticalNote(catId, catTitle, text) {
+      const clean = (text || '').trim();
+      if (!clean) {
+        showNotice('يرجى كتابة خطوة عملية أو ملاحظة قبل الحفظ.');
+        return;
+      }
+
+      AppState.practicalNotes.unshift({
+        id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+        categoryId: catId,
+        categoryTitle: catTitle,
+        text: clean,
+        applied: false
+      });
+
+      saveStateToStorage();
+      refreshAllCounters();
+      showNotice('تمت إضافة الخطوة العملية إلى سجل إنجازاتك.');
+    }
+
+    function renderMyProgressView() {
+      const reviewed = getTotalReviewedCount();
+      const total = CATEGORIES_DATA.length * 3;
+      const pct = Math.round((reviewed / total) * 100);
+      const catsDone = getCompletedCategoriesCount();
+      const appliedCount = AppState.practicalNotes.filter((n) => n.applied).length;
+
+      document.getElementById('prog-reviewed-ratio').textContent = `${reviewed} / ${total}`;
+      document.getElementById('prog-completion-pct').textContent = `${pct}%`;
+      document.getElementById('prog-categories-done').textContent = `${catsDone} / ${CATEGORIES_DATA.length}`;
+      document.getElementById('prog-applied-steps').textContent = String(appliedCount);
+      document.getElementById('notes-total-badge').textContent = `${AppState.practicalNotes.length} عنصر`;
+
+      // تعبئة قائمة الفئات في نموذج الملاحظات
+      const selectEl = document.getElementById('note-category-select');
+      selectEl.innerHTML = CATEGORIES_DATA.map((c) => (
+        `<option value="${c.id}">${c.num} — ${c.title}</option>`
+      )).join('');
+
+      // قائمة الخطوات والملاحظات
+      const notesListEl = document.getElementById('notes-list-container');
+      if (AppState.practicalNotes.length === 0) {
+        notesListEl.innerHTML = `
+          <div style="background:var(--bg-page); border:1px dashed var(--border-strong); border-radius:var(--radius-md); padding:20px; text-align:center; color:var(--ink-muted); font-size:0.88rem;">
+            لا توجد خطوات أو ملاحظات محفوظة بعد. يمكنك إضافة خطوة من النموذج المجاور أو حفظ خطوة عملية مباشرة من أي موقف.
+          </div>
+        `;
+      } else {
+        notesListEl.innerHTML = AppState.practicalNotes.map((note) => `
+          <div class="note-item ${note.applied ? 'applied' : ''}">
+            <div class="note-top">
+              <span class="note-cat-tag">${escapeHtml(note.categoryTitle)}</span>
+              <div style="display:flex; align-items:center; gap:8px;">
+                <label style="font-size:0.8rem; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; gap:5px;">
+                  <input type="checkbox" data-toggle-note="${note.id}" ${note.applied ? 'checked' : ''} style="accent-color:var(--brand); width:15px; height:15px;" />
+                  <span>تم تطبيقها</span>
+                </label>
+                <button type="button" data-delete-note="${note.id}" class="btn btn-ghost" style="padding:4px 8px; font-size:0.76rem;">حذف</button>
+              </div>
+            </div>
+            <p style="font-size:0.9rem; font-weight:600; color:var(--ink);">${escapeHtml(note.text)}</p>
+          </div>
+        `).join('');
+
+        notesListEl.querySelectorAll('[data-toggle-note]').forEach((chk) => {
+          chk.addEventListener('change', () => {
+            const id = chk.getAttribute('data-toggle-note');
+            const target = AppState.practicalNotes.find((n) => n.id === id);
+            if (target) {
+              target.applied = chk.checked;
+              saveStateToStorage();
+              renderMyProgressView();
+              refreshAllCounters();
+            }
+          });
+        });
+
+        notesListEl.querySelectorAll('[data-delete-note]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-delete-note');
+            AppState.practicalNotes = AppState.practicalNotes.filter((n) => n.id !== id);
+            saveStateToStorage();
+            renderMyProgressView();
+            refreshAllCounters();
+            showNotice('تم حذف العنصر من السجل.');
+          });
+        });
+      }
+
+      // استكشاف الفئات العشر
+      const breakdownEl = document.getElementById('categories-breakdown-list');
+      breakdownEl.innerHTML = CATEGORIES_DATA.map((cat) => {
+        const count = getCategoryReviewedCount(cat.id);
+        return `
+          <div class="mini-cat-card" data-open-from-prog="${cat.id}">
+            <div class="mini-cat-top">
+              <span>فئة ${cat.num}</span>
+              <span>${count} / 3 مواقف</span>
+            </div>
+            <div class="mini-cat-title">${cat.title}</div>
+          </div>
+        `;
+      }).join('');
+
+      breakdownEl.querySelectorAll('[data-open-from-prog]').forEach((card) => {
+        card.addEventListener('click', () => {
+          const catId = card.getAttribute('data-open-from-prog');
+          AppState.selectedCategoryId = catId;
+          AppState.selectedScenarioIdx = 0;
+          navigateTo('categories', { openWorkspace: true });
+        });
+      });
+    }
+
+    function renderKnowledgeView() {
+      const grid = document.getElementById('knowledge-cards-grid');
+      grid.innerHTML = CATEGORIES_DATA.map((cat) => `
+        <article class="guide-card">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+            <span class="cat-badge" style="background:${cat.theme.bg}; color:${cat.theme.text}; border-color:${cat.theme.border};">
+              فئة ${cat.num}
+            </span>
+            <button type="button" class="btn btn-ghost" style="padding:4px 10px; font-size:0.78rem;" data-go-cat="${cat.id}">
+              مواقف الفئة ←
+            </button>
+          </div>
+          <h3>${cat.title}</h3>
+          <p style="font-size:0.86rem; color:var(--ink-muted);">${cat.summary}</p>
+          <ul class="guide-list">
+            ${cat.etiquetteTips.map((tip) => `<li>${tip}</li>`).join('')}
+          </ul>
+        </article>
+      `).join('');
+
+      grid.querySelectorAll('[data-go-cat]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const catId = btn.getAttribute('data-go-cat');
+          AppState.selectedCategoryId = catId;
+          AppState.selectedScenarioIdx = 0;
+          navigateTo('categories', { openWorkspace: true });
+        });
+      });
+    }
+
+    function escapeHtml(value) {
+      return String(value)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    /* =========================================================================
+       8. تهيئة التطبيق وربط الأحداث
+       ========================================================================= */
+    function initApp() {
+      loadSavedState();
+
+      // التنقل العلوي
+      document.getElementById('brand-home-btn').addEventListener('click', () => navigateTo('home'));
+      document.querySelectorAll('.nav-item[data-nav]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          navigateTo(btn.getAttribute('data-nav'));
+        });
+      });
+
+      // زر الصوت الناعم الاختياري
+      const soundBtn = document.getElementById('quiet-sound-btn');
+      soundBtn.addEventListener('click', () => {
+        SoftAudio.enabled = !SoftAudio.enabled;
+        soundBtn.setAttribute('aria-pressed', String(SoftAudio.enabled));
+        soundBtn.innerHTML = SoftAudio.enabled
+          ? '<span>صوت ناعم: مفعّل</span>'
+          : '<span>صوت ناعم: متوقف</span>';
+        if (SoftAudio.enabled) {
+          SoftAudio.playSoft(580, 0.08);
+        }
+        showNotice(SoftAudio.enabled ? 'تم تفعيل الصوت الناعم الاختياري.' : 'تم إيقاف الصوت الناعم.');
+      });
+
+      // أزرار الرئيسية
+      document.getElementById('home-start-btn').addEventListener('click', () => {
+        AppState.selectedCategoryId = CATEGORIES_DATA[0].id;
+        AppState.selectedScenarioIdx = 0;
+        navigateTo('categories', { openWorkspace: true });
+      });
+
+      document.getElementById('home-continue-btn').addEventListener('click', () => {
+        AppState.selectedCategoryId = AppState.lastVisited.categoryId || CATEGORIES_DATA[0].id;
+        AppState.selectedScenarioIdx = AppState.lastVisited.scenarioIdx || 0;
+        navigateTo('categories', { openWorkspace: true });
+      });
+
+      document.getElementById('home-guide-btn').addEventListener('click', () => {
+        navigateTo('knowledge');
+      });
+
+      document.getElementById('home-all-cats-btn').addEventListener('click', () => {
+        navigateTo('categories', { openWorkspace: false });
+      });
+
+      // أزرار العودة في مساحة الفئة
+      document.getElementById('back-to-categories-btn').addEventListener('click', () => {
+        showCategoriesOverview();
+      });
+
+      // نموذج إضافة خطوة عملية أو ملاحظة
+      document.getElementById('practical-note-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const catId = document.getElementById('note-category-select').value;
+        const catObj = CATEGORIES_DATA.find((c) => c.id === catId) || CATEGORIES_DATA[0];
+        const textVal = document.getElementById('note-text-input').value;
+        if (!textVal.trim()) {
+          showNotice('يرجى كتابة الخطوة العملية أو الملاحظة أولاً.');
+          return;
+        }
+        addPracticalNote(catObj.id, catObj.title, textVal);
+        document.getElementById('note-text-input').value = '';
+        renderMyProgressView();
+      });
+
+      // نسخ ملخص الخطوات
+      document.getElementById('copy-notes-btn').addEventListener('click', () => {
+        if (AppState.practicalNotes.length === 0) {
+          showNotice('لا توجد خطوات محفوظة لنسخها.');
+          return;
+        }
+        const summaryText = [
+          'سجل خطواتي العملية — ماذا ستفعل؟ (دليل المواقف المدرسية)',
+          '------------------------------------------------------',
+          ...AppState.practicalNotes.map((n, i) => `${i + 1}. [${n.applied ? 'تم تطبيقها' : 'قيد التطبيق'}] (${n.categoryTitle}): ${n.text}`)
+        ].join('\n');
+
+        const area = document.createElement('textarea');
+        area.value = summaryText;
+        area.style.position = 'fixed';
+        area.style.opacity = '0';
+        document.body.appendChild(area);
+        area.select();
+        try {
+          document.execCommand('copy');
+          showNotice('تم نسخ ملخص الخطوات العملية.');
+        } catch (err) {
+          showNotice('تعذر النسخ التلقائي على هذا الجهاز.');
+        }
+        document.body.removeChild(area);
+      });
+
+      // إعادة ضبط السجل المحلي
+      document.getElementById('reset-local-data-btn').addEventListener('click', () => {
+        AppState.decisions = {};
+        AppState.practicalNotes = [];
+        AppState.draftOptionIdx = null;
+        saveStateToStorage();
+        renderMyProgressView();
+        refreshAllCounters();
+        showNotice('تمت إعادة ضبط سجل التأملات والخطوات المحلية.');
+      });
+
+      // إعادة رسم مشهد 2D عند تغيير حجم النافذة إذا كان الموقف مفتوحاً
+      window.addEventListener('resize', () => {
+        if (AppState.activeNav === 'categories' && !document.getElementById('case-card-container').classList.contains('hidden')) {
+          const cat = CATEGORIES_DATA.find((c) => c.id === AppState.selectedCategoryId) || CATEGORIES_DATA[0];
+          const savedDecision = (AppState.decisions[cat.id] && AppState.decisions[cat.id][AppState.selectedScenarioIdx]) || null;
+          drawScene2D(
+            document.getElementById('case-2d-canvas'),
+            cat,
+            AppState.selectedScenarioIdx,
+            savedDecision ? savedDecision.quality : null
+          );
+        }
+      });
+
+      renderHomePreview();
+      refreshAllCounters();
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
