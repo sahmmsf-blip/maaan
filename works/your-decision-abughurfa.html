@@ -1,0 +1,318 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>قرارك يغير حياتك</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=Tajawal:wght@400;500;700;800&display=swap">
+<style>
+/* التصميم: سماء تتحول من الليل إلى الفجر كلما كانت القرارات أرحم. مظهر واحد مقصود. */
+:root{color-scheme:dark;--night:#14183a;--deep:#1e2450;--card:#282f63;--line:#454e8c;--ink:#fdf8ee;--soft:#c3c7ea;--sun:#ffc65c;--good:#7ee0a1;--mid:#ffc65c;--bad:#ff8b7d;--accent:#ffc65c;
+--display:'Lalezar','Tajawal',Tahoma,sans-serif;--body:'Tajawal','Segoe UI',Tahoma,sans-serif}
+*{box-sizing:border-box}
+body{background:var(--night);color:var(--ink);font:500 17px/1.8 var(--body);direction:rtl;min-height:100%}
+#app{max-width:880px;margin:auto;padding-block:16px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.35;margin:0;text-wrap:balance}
+p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.screen{display:flex;flex-direction:column;gap:18px;animation:in .45s ease both}
+@keyframes in{from{transform:translateY(18px);opacity:.2}to{transform:none;opacity:1}}
+.hud{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.hud .lvl{flex:1;min-width:110px}.hud .lvl span:first-child{white-space:nowrap}
+.lvl small{display:flex;justify-content:space-between;color:var(--soft);font-size:13px;gap:8px}
+.bar{height:9px;background:var(--deep);border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:9px;transition:width .8s}
+.pill{padding-inline:10px!important;background:var(--deep);border:1px solid var(--line);border-radius:30px;padding:4px 14px;font-size:14px;min-height:40px}
+.sky{position:relative;height:190px;border-radius:24px;overflow:hidden;background:#1b1f4b}
+.sky svg{position:absolute;inset:0;width:100%;height:100%}
+.sky .dawn{position:absolute;inset:0;background:linear-gradient(#4f6fc4,#f59a7a 60%,#ffd27a);transition:opacity 1.2s}
+.sky .sun{transition:transform 1.2s cubic-bezier(.3,1.3,.5,1)}
+.sky .stars{transition:opacity 1.2s}
+.sky .tag{position:absolute;top:10px;right:12px;background:#14183acc;border-radius:20px;padding:2px 13px;font-size:14px}
+.hero h1{font-size:clamp(40px,11vw,76px);color:var(--sun)}
+.hero p{color:var(--soft);max-width:60ch}
+.btn{background:var(--accent);color:#1b1a33;font-weight:800;border-radius:16px;padding:12px 26px;min-height:50px;transition:transform .15s}
+.btn:hover{filter:brightness(1.1)}.btn:active{transform:scale(.97)}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.cat{background:var(--card);border-radius:22px 22px 22px 6px;padding:18px;text-align:right;display:flex;flex-direction:column;gap:8px;border:2px solid transparent;transition:.2s}
+.cat:hover{border-color:var(--c);filter:brightness(1.12)}
+.cat .ic{width:54px;height:54px;border-radius:50%;background:var(--c);display:grid;place-items:center}
+.cat h3{font-size:24px;color:var(--c)}
+.cat span{font-size:14px;color:var(--soft)}
+.stars-row{font-size:22px;letter-spacing:4px;color:var(--sun)}
+.panel{background:var(--card);border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.echo{color:var(--soft);border-bottom:1px dashed var(--line);padding-bottom:10px}
+.q{font-size:19px;font-weight:700}
+.choice{display:flex;gap:12px;align-items:flex-start;text-align:right;background:var(--deep);border:2px solid var(--line);border-radius:16px;padding:13px 15px;width:100%;transition:.18s}
+.choice:hover{border-color:var(--accent);filter:brightness(1.15)}
+.choice b{flex:none;width:30px;height:30px;border-radius:50%;background:var(--accent);color:#1b1a33;display:grid;place-items:center}
+.result{border:3px solid var(--k);animation:pop .5s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes pop{from{transform:scale(.9)}to{transform:scale(1)}}
+.result h2{color:var(--k);font-size:30px}
+.lesson{background:var(--deep);border-radius:14px;padding:12px 15px}
+.shake{animation:shake .45s}
+@keyframes shake{25%{transform:translateX(8px)}50%{transform:translateX(-8px)}75%{transform:translateX(4px)}}
+.steps{display:flex;gap:6px}.steps i{flex:1;height:6px;border-radius:6px;background:var(--line)}
+.end h2{font-size:clamp(30px,7vw,46px);color:var(--sun)}
+.msg{font-family:var(--display);font-size:25px;line-height:1.6;text-align:center;color:var(--c,var(--sun));padding:6px}
+ul{margin:0;padding-right:20px}
+details{background:var(--deep);border-radius:14px;padding:10px 14px}summary{cursor:pointer;font-weight:800}
+details div{margin-top:12px;border-top:1px solid var(--line);padding-top:10px;font-size:15px}
+.float{position:fixed;top:40%;left:50%;font:400 52px var(--display);color:var(--sun);pointer-events:none;animation:up 1.3s ease-out forwards;z-index:20;text-shadow:0 3px 12px #000a}
+@keyframes up{from{transform:translate(-50%,0) scale(.6)}to{transform:translate(-50%,-130px) scale(1.2);opacity:0}}
+.conf{position:fixed;top:0;width:9px;height:15px;pointer-events:none;animation:fall linear forwards;z-index:19}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.float,.conf{display:none}}
+</style>
+<main id="app" lang="ar" dir="rtl"></main>
+<script>
+// كل خيار: [نص الخيار, جودته 2/1/0, النتيجة, الدرس]
+const STORIES = [
+{id:'drugs', name:'المتضررون من المخدرات', title:'الباب الذي لم يُغلق', hero:'أنت صديق «سامر»، طالب في السابعة عشرة بدأ يتغيّر.', color:'#ff7a6b', icon:'door',
+ scenes:[
+ {place:'ساحة المدرسة', text:'سامر صار يغيب كثيرًا، ويطلب منك المال، ويبدو مرهقًا. ثم يهمس لك: «أخذت حبوبًا من شباب أعرفهم… لا تخبر أحدًا».',
+  choices:[
+  ['أستمع إليه دون إهانة، وأقول له إنني خائف عليه وإن السر الذي يهدد حياته يحتاج إلى شخص كبير نثق به', 2,'بكى سامر لأول مرة منذ أشهر. قال: «ظننت أنك ستحتقرني». ووافق أن تفكرا معًا بمن تخبران.','الإنصات بلا أحكام يفتح الباب، والسر الخطير لا يُكتم.'],
+  ['أعده بكتمان السر وأحاول مساعدته وحدي', 1,'ارتاح سامر قليلًا، لكن حالته ساءت بعد أسبوعين وأنت لا تعرف ماذا تفعل.','نيتك طيبة، لكن الإدمان أكبر من أن يواجهه صديق وحده.'],
+  ['أسخر منه وأخبر الزملاء كي يتعلّم', 0,'انتشر الخبر. انقطع سامر عن المدرسة، ولم يبقَ حوله إلا من يبيعونه الحبوب.','الفضيحة تدفع المتعاطي نحو العزلة، والعزلة تغذي الإدمان.']]},
+ {place:'خلف المبنى', text:'أحد المروّجين يقترب منك أنت: «جرّب مرة واحدة، ستفهم صاحبك وتنسى همومك. أم أنك خائف؟»',
+  after:['سامر ينظر إليك من بعيد، كأنه ينتظر ليرى ماذا ستفعل.','سامر يقف مع المروّج هذه المرة، ويتجنب النظر إليك.'],
+  choices:[
+  ['أرفض بحزم وأغادر، ثم أبلغ المرشد أو أحد والديّ بما حدث',2,'تحرّك الكبار بهدوء ودون ذكر اسمك. ابتعد المروّج عن محيط المدرسة.','قول «لا» والانسحاب شجاعة، والإبلاغ يحمي غيرك أيضًا.'],
+  ['أرفض وأمشي، ولا أخبر أحدًا',1,'نجوتَ أنت، لكن المروّج انتقل إلى طالب أصغر.','حماية نفسك خطوة أولى، والإبلاغ يحمي الباقين.'],
+  ['آخذ الحبّة لأثبت أنني لست جبانًا',0,'دوار وخفقان وخوف. ثم جاء المروّج في اليوم التالي يطالبك بالثمن.','لا توجد «مرة آمنة». من يتحداك لا يريد مصلحتك.']]},
+ {place:'بيت سامر', text:'بعد بدء العلاج انتكس سامر. يقول: «فشلت. لا فائدة مني».',
+  after:['أسرته تعرف الآن، وأمه تفتح لك الباب بامتنان.','أسرته اكتشفت الأمر متأخرة، والبيت مليء بالتوتر.'],
+  choices:[
+  ['أقول له إن الانتكاسة قد تحدث في طريق التعافي، وأشجعه وأسرته على العودة إلى المعالج فورًا',2,'عاد سامر إلى جلساته. بعد أشهر قال: «لم تتركني حين تركت أنا نفسي».','التعافي رحلة، والانتكاسة إشارة لطلب الدعم لا نهاية الطريق.'],
+  ['أقول له: «شد حيلك، الأمر مجرد إرادة»',1,'حاول وحده بضعة أيام ثم انهار من جديد.','الإدمان حالة صحية تحتاج علاجًا ومتابعة، والإرادة وحدها لا تكفي.'],
+  ['أبتعد عنه، فقد حاولت بما فيه الكفاية',0,'انغلق الباب. صار سامر يقضي وقته مع من يزيدونه سوءًا.','لك أن تضع حدودًا تحميك، لكن أخبر من يستطيع مساعدته قبل أن تبتعد.']]}
+ ],
+ endings:[['عاد النور إلى الغرفة','أكمل سامر علاجه ورجع إلى الدراسة، وصار يساعد في حملة توعية بالمدرسة.'],['طريق طويل لم ينتهِ','سامر يتأرجح بين التحسن والتعثر. ما زال يحتاج من يوصله إلى علاج منتظم.'],['باب موارب','ابتعد سامر أكثر. لكن الفرصة لم تضع: مكالمة واحدة لمختص قد تغيّر كل شيء.']],
+ message:'من وقع في المخدرات إنسان يحتاج إلى علاج، لا إلى وصمة.',
+ solutions:['أخبر شخصًا بالغًا تثق به: أحد الوالدين أو المرشد أو الطبيب.','تواصل مع مركز علاج الإدمان في بلدك، واسأل عن سرية العلاج.','عند فقدان الوعي أو صعوبة التنفس اتصل بالطوارئ فورًا.']},
+
+{id:'orphan', name:'الأطفال الأيتام', title:'مقعد على المائدة', hero:'أنت زميل «ليان»، طفلة في العاشرة فقدت والديها وتعيش في دار رعاية.', color:'#ffc65c', icon:'home',
+ scenes:[
+ {place:'الصف', text:'المعلمة تطلب من الجميع رسم «عائلتي». ليان تمسك القلم ولا ترسم شيئًا، وعيناها تمتلئان بالدموع.',
+  choices:[
+  ['أقترح على المعلمة بهدوء أن يصبح الموضوع «الأشخاص الذين أحبهم»',2,'رسمت ليان مشرفتها وصديقتها… ثم رسمتك أنت.','تغيير صغير في السؤال يجعل كل طفل قادرًا على المشاركة.'],
+  ['أجلس بجانبها وأقول: «لا تبكي، انسي الأمر»',1,'مسحت دموعها لتُرضيك، لكن الورقة بقيت بيضاء.','المواساة جميلة، لكن الحزن لا يُطلب نسيانه. دعه يُقال.'],
+  ['أسألها أمام الجميع: «لماذا لا ترسمين أباك وأمك؟»',0,'التفت الصف كله إليها، فخرجت تركض.','خصوصية اليتيم أمانة، والسؤال أمام الناس يجرح.']]},
+ {place:'ساحة المدرسة', text:'غدًا حفل الأمهات والآباء. تقول ليان: «سأدّعي أنني مريضة».',
+  after:['صارت ليان تجلس بقربك كل يوم.','منذ حادثة الرسم وليان تجلس وحدها.'],
+  choices:[
+  ['أدعوها لتجلس مع أسرتي، وأقترح دعوة مشرفتها من الدار',2,'حضرت ومعها مشرفتها، وصفّقت أمك لها كما صفّقت لك.','الانتماء يُصنع بدعوة صادقة تحفظ لمن في حياتها مكانه.'],
+  ['أعدها بأن أحضر لها قطعة حلوى من الحفل',1,'ابتسمت وشكرتك، لكنها بقيت وحدها ذلك اليوم.','العطاء المادي لطيف، لكن الرفقة أثمن.'],
+  ['أقول لها إن الغياب أفضل فعلًا',0,'غابت، وصارت تشعر أن المناسبات ليست لها.','تأكيد العزلة يجعلها عادة.']]},
+ {place:'رحلة خيرية', text:'متطوعون يزورون الدار ويريدون تصوير الأطفال وهم يستلمون الهدايا لنشرها. ليان تخفي وجهها.',
+  after:['ليان تهمس لك: «أنت تفهمني، ماذا أفعل؟»','ليان تقف في آخر الصف لا تنظر إلى أحد.'],
+  choices:[
+  ['أطلب من المسؤولين ألا يصوروا الأطفال، وأن تكون الهدية بكرامة',2,'وافقوا، وتحولت الزيارة إلى لعب وقصص بلا كاميرات.','كرامة الطفل وخصوصيته قبل أي صورة.'],
+  ['أقف أمامها كي لا تظهر في الصورة',1,'حميتَها هذه المرة، لكن بقية الأطفال صُوّروا.','موقف نبيل، والأفضل أن يصل صوتك إلى صاحب القرار.'],
+  ['أقول لها: «ابتسمي، هذا ثمن الهدية»',0,'انتشرت الصورة وتعرّف عليها زملاء، فرفضت الذهاب إلى المدرسة.','المساعدة التي تُذل ليست مساعدة.']]}
+ ],
+ endings:[['صار لها مكان','ليان ترسم الآن لوحة كبيرة عنوانها «عائلتي التي كبرت».'],['بداية دفء','ليان تبتسم أحيانًا، وتحتاج إلى صداقة تستمر لا زيارة عابرة.'],['كرسي فارغ','انطوت ليان على نفسها. دعوة صادقة واحدة قد تعيدها.']],
+ message:'اليتيم لا يحتاج الشفقة، بل الأمان والاستمرار والكرامة.',
+ solutions:['ادعم برامج الكفالة والإرشاد طويل الأمد عبر جهات مرخّصة.','لا تنشر صور الأطفال أو قصصهم.','تطوّع بوقتك بانتظام: قراءة، دروس تقوية، لعب.']},
+
+{id:'disability', name:'الأطفال ذوو الإعاقة', title:'طريق يتسع للجميع', hero:'أنت قائد فريق الصف، و«آدم» زميلك الذي يستخدم كرسيًا متحركًا.', color:'#6fd3ff', icon:'wheel',
+ scenes:[
+ {place:'حصة الرياضة', text:'الفريق يستعد للمباراة. يقول أحدهم: «آدم يجلس ويتفرج، سنخسر لو لعب».',
+  choices:[
+  ['أسأل آدم كيف يحب أن يشارك، ونعدّل قواعد اللعبة معًا',2,'اقترح آدم أن يكون صانع الألعاب، فتبيّن أنه أفضلكم في قراءة الملعب.','اسأل صاحب الشأن أولًا، فهو أعرف بقدراته.'],
+  ['أعطيه صافرة ليكون حَكَمًا دون أن أسأله',1,'قام بالمهمة، لكنه قال لاحقًا: «كنت أريد أن ألعب».','القرار نيابة عنه، ولو بلطف، يسلبه حق الاختيار.'],
+  ['أوافق على أن يتفرج، فالفوز أهم',0,'فزتم بالمباراة، وطلب آدم إعفاءه من الرياضة طول السنة.','الإقصاء يعلّم الطفل أن مكانه خارج الملعب.']]},
+ {place:'مدخل المكتبة', text:'المكتبة الجديدة في الطابق الأول ولا يوجد منحدر ولا مصعد.',
+  after:['آدم يقول بحماس: «هيا نزور المكتبة معًا».','آدم يقول بصوت خافت: «اذهبوا أنتم».'],
+  choices:[
+  ['نكتب مع آدم طلبًا للإدارة بمنحدر أو نقل المكتبة إلى الطابق الأرضي',2,'نُقلت المكتبة مؤقتًا وبدأ العمل على المنحدر. استفاد منه أيضًا طالب بساق مكسورة.','المشكلة في المكان لا في الطفل، وإصلاحه حق.'],
+  ['أعرض أن أحضر له الكتب التي يريدها',1,'قرأ كتبًا كثيرة، لكنه لم يرَ الرفوف ولم يشارك في نادي القراءة.','المساعدة الفردية مؤقتة، أما إزالة الحاجز فدائمة.'],
+  ['نحمله على الدرج دون استئذانه',0,'كاد يقع، وشعر بحرج شديد أمام الجميع.','لا تلمس إنسانًا أو كرسيه دون إذنه.']]},
+ {place:'الممر', text:'طالب يقلّد حركة آدم ويضحك، وآخرون يضحكون معه.',
+  after:['آدم صار عضوًا محبوبًا في الفريق.','آدم صار يتأخر عن الخروج كي لا يراه أحد.'],
+  choices:[
+  ['أقول بوضوح وهدوء: «هذا مؤذٍ، توقف»، ثم أطمئن على آدم وأبلغ المعلم',2,'سكت الضاحكون. وبعد حوار مع المعلم اعتذر الطالب.','صوت واحد شجاع يغيّر موقف المتفرجين.'],
+  ['أتجاهل الأمر وأغيّر الموضوع مع آدم',1,'خف الموقف لحظة، لكن السخرية تكررت.','التجاهل لا يوقف التنمر غالبًا.'],
+  ['أضحك معهم كي لا أبدو مختلفًا',0,'نظر آدم إليك أنت تحديدًا، ثم أدار كرسيه ومضى.','ضحكة الصديق أشد ألمًا من سخرية الغريب.']]}
+ ],
+ endings:[['الملعب للجميع','أصبح آدم قائد نادي القراءة، وصار في المدرسة منحدر وصداقات.'],['خطوة على المنحدر','تحسنت الأمور جزئيًا، وما زالت حواجز في المكان وفي النظرة.'],['درج لا يُصعد','آدم يشعر بالعزلة. الاعتذار وسؤاله «ماذا تحتاج؟» بداية جيدة.']],
+ message:'الإعاقة تكبر بالحواجز وتصغر بالمشاركة.',
+ solutions:['طالب بالمنحدرات والمصاعد والمواد الميسّرة.','خاطب الشخص مباشرة، واسأل قبل أن تساعد.','ادعم الدمج والتشخيص والتأهيل المبكر.']},
+
+{id:'income', name:'أطفال الأسر محدودة الدخل', title:'حقيبة وحلم', hero:'أنت «يزن»، في الثانية عشرة، ودخل أسرتك لا يكفي هذا الشهر.', color:'#7ee0a1', icon:'bag',
+ scenes:[
+ {place:'البيت مساءً', text:'سمعت والديك يتحدثان عن الإيجار. صاحب ورشة عرض عليك عملًا طوال النهار بدل المدرسة.',
+  choices:[
+  ['أصارح والديّ والمرشد، ونبحث عن مساعدة للأسرة دون أن أترك المدرسة',2,'دلّكم المرشد على جمعية ومنحة لوازم مدرسية، وبقيت على مقعدك.','طلب المساعدة ليس عيبًا، والتعليم مفتاح الخروج من الضيق.'],
+  ['أعمل بعد المدرسة حتى منتصف الليل دون علم أحد',1,'جلبت بعض المال، لكنك صرت تنام في الصف.','حبك لأسرتك كبير، لكن إعالتها ليست مسؤوليتك وحدك.'],
+  ['أترك المدرسة وأعمل في الورشة',0,'أجر قليل وإصابة في يدك، وكتبك يعلوها الغبار.','عمل الأطفال يسرق الصحة والمستقبل.']]},
+ {place:'الصف', text:'المدرسة تنظم رحلة علمية برسوم لا تقدر عليها.',
+  after:['المرشد صار يسأل عنك ويطمئن.','التعب ظاهر عليك، وعلاماتك تراجعت.'],
+  choices:[
+  ['أحدّث المعلم على انفراد وأسأل عن إعفاء أو دعم',2,'كان هناك صندوق مخصص لذلك. ذهبت دون أن يعلم أحد بالتفاصيل.','كثير من الدعم موجود، لكنه يحتاج إلى سؤال.'],
+  ['أقول إن الرحلة مملة ولا أريدها',1,'حفظت ماء وجهك، وفاتتك تجربة كنت تحلم بها.','إخفاء الحاجة يحرمك من فرص تستحقها.'],
+  ['آخذ المال من حقيبة زميل',0,'اكتُشف الأمر، فخسرت ثقة أصدقائك وعشت أيامًا من الندم.','الحاجة تفسر الألم ولا تبرر الأذى. والإصلاح يبدأ بالاعتراف والاعتذار.']]},
+ {place:'سوق الحي', text:'لديك موهبة في إصلاح الأشياء، وأعلن مركز الشباب عن دورة مجانية في الإلكترونيات أيام العطلة.',
+  after:['عندك الآن وقت وطاقة لتفكر في المستقبل.','الأيام متعبة، لكن هذا الإعلان لفت نظرك.'],
+  choices:[
+  ['أسجل في الدورة وأنظم وقتي مع دراستي',2,'بعد أشهر أصلحت مروحة الجيران، وبدأت ترى طريقًا جديدًا.','المهارة مع التعليم تفتحان أبوابًا آمنة.'],
+  ['أؤجل التسجيل إلى سنة أخرى',1,'مرت السنة، ولم تُعد الدورة.','الفرص المجانية لا تنتظر دائمًا.'],
+  ['أقول: «أمثالنا لا ينجحون» وأمضي',0,'بقيت موهبتك حبيسة الدرج.','الفقر ظرف وليس تعريفًا لك.']]}
+ ],
+ endings:[['الحقيبة امتلأت أملًا','تفوّق يزن، وأسرته تتلقى دعمًا، وحلم الهندسة صار خطة.'],['بين العمل والكتاب','يزن ما زال في المدرسة بصعوبة، ويحتاج دعمًا ثابتًا.'],['حلم مؤجل','ابتعد يزن عن طريقه. العودة إلى التعليم ممكنة إذا وجد من يفتح له الباب.']],
+ message:'الطفل مكانه المدرسة واللعب، ومسؤولية حمايته مشتركة.',
+ solutions:['صناديق مدرسية سرية للوازم والرحلات.','ربط الأسر بالدعم الاجتماعي والجمعيات المرخّصة.','تدريب وفرص دخل للكبار حتى لا يضطر الصغار للعمل.']},
+
+{id:'talent', name:'الموهوبون بلا دعم', title:'شرارة تبحث عن هواء', hero:'أنت «نور»، تحبين الاختراع، ولا أحد حولك يأخذ أفكارك بجدية.', color:'#c9a2ff', icon:'spark',
+ scenes:[
+ {place:'غرفتك', text:'صنعتِ نموذجًا لريّ النباتات تلقائيًا. قال قريبك: «لعب أطفال، ضيعتِ وقتك».',
+  choices:[
+  ['أسأله ما الذي لا يعجبه، وأعرض النموذج على معلمة العلوم',2,'قالت المعلمة: «الفكرة ممتازة، والمضخة تحتاج تحسينًا». هذه أول ملاحظة تفيدك.','ابحثي عن رأي من يعرف المجال، وفرّقي بين النقد والإحباط.'],
+  ['أستمر في العمل سرًا ولا أريه أحدًا',1,'تحسن النموذج ببطء، وتوقفتِ عند مشكلة لا تعرفين حلها.','الإصرار رائع، والتوجيه يختصر الطريق.'],
+  ['أرمي النموذج وأقرر ألا أخترع مجددًا',0,'مرت أسابيع وأنتِ تنظرين إلى النباتات الذابلة بحسرة.','رأي واحد ليس حكمًا على موهبتك.']]},
+ {place:'المدرسة', text:'أُعلنت مسابقة للابتكار. ليس عندك أدوات، وتخافين من الفشل أمام الجميع.',
+  after:['معلمة العلوم تشجعك: «قدّمي، سأساعدك».','لا أحد يعرف عن فكرتك، والموعد يقترب.'],
+  choices:[
+  ['أشارك، وأستخدم مواد معاد تدويرها، وأطلب مختبر المدرسة',2,'لم تفوزي بالمركز الأول، لكن مهندسة في اللجنة عرضت أن ترشدك.','المشاركة تعرّف الناس بك حتى دون جائزة.'],
+  ['أساعد فريقًا آخر وأخفي فكرتي',1,'تعلمتِ منهم، لكن فكرتك لم يسمع بها أحد.','التعاون مفيد، ولفكرتك أيضًا حق في الظهور.'],
+  ['أنسخ مشروعًا من الإنترنت وأقدمه باسمي',0,'سألتك اللجنة كيف يعمل فلم تعرفي، وانكشف الأمر.','قيمتك في تفكيرك أنت، ولو كان بسيطًا.']]},
+ {place:'بعد المسابقة', text:'أسرتك تقول: «ركزي على العلامات واتركي هذه الأشياء».',
+  after:['معك الآن شهادة مشاركة ومن يؤمن بك.','ثقتك مهزوزة، لكن الشغف لم ينطفئ.'],
+  choices:[
+  ['أعرض عليهم خطة توازن بين الدراسة والاختراع، وأدعو معلمتي للحديث معهم',2,'وافقوا بشرط الالتزام، وفوجئوا بتحسن علاماتك في العلوم.','الأسرة تدعم أكثر حين ترى خطة وتطمئن.'],
+  ['أوافق ظاهرًا وأعمل ليلًا',1,'أنجزتِ أشياء، لكن السهر والخوف أنهكاك.','الحوار الصريح أريح من العمل في الخفاء.'],
+  ['أصرخ بأنهم لا يفهمونني وأهمل دراستي',0,'تحول الخلاف إلى منع كامل.','الغضب مفهوم، لكنه يغلق باب الإقناع.']]}
+ ],
+ endings:[['الشرارة صارت ضوءًا','نظام الري يعمل في حديقة المدرسة، ونور ترشد طالبات أصغر.'],['جمرة تنتظر','موهبة نور حية، وتحتاج إلى مرشد وأدوات.'],['شرارة خافتة','توقفت نور عن المحاولة. كلمة تشجيع ومكان للتجربة قد يعيدانها.']],
+ message:'الموهبة بذرة، والتشجيع ماؤها.',
+ solutions:['نوادٍ علمية وفنية ومختبرات مفتوحة.','ربط الموهوبين بمرشدين من أهل الاختصاص.','مدح الجهد والمحاولة، لا النتيجة وحدها.']},
+
+{id:'migrant', name:'الأطفال المهاجرون', title:'وطن في كلمة', hero:'أنت زميل «ريم»، وصلت حديثًا من بلد آخر ولهجتها مختلفة.', color:'#ff9ecb', icon:'globe',
+ scenes:[
+ {place:'أول يوم', text:'ريم تنطق كلمة بلهجتها فيضحك بعض الطلاب، فتصمت.',
+  choices:[
+  ['أسألها باهتمام عن معنى الكلمة، وأعلّمها مقابلها عندنا',2,'تحولت الضحكات إلى لعبة «كلمة من بلدي»، وصار الجميع يشارك.','الفضول المحترم يحوّل الاختلاف إلى ثروة.'],
+  ['أنصحها أن تقلد لهجتنا كي لا يضحكوا',1,'صارت تتكلم بحذر، وكأن عليها أن تخفي نفسها.','التأقلم لا يعني محو الهوية.'],
+  ['أضحك معهم',0,'لم ترفع ريم يدها في الصف بعد ذلك.','الكلمة الساخرة قد تُسكت طفلًا شهورًا.']]},
+ {place:'وقت الاستراحة', text:'ريم متأخرة في بعض الدروس لأنها انقطعت عن المدرسة أثناء السفر.',
+  after:['ريم تعتبرك أول صديق لها هنا.','ريم تجلس بعيدة وتتجنب الجميع.'],
+  choices:[
+  ['أدرس معها مرتين في الأسبوع، وأخبر المعلمة كي توفر دعمًا',2,'لحقت بزملائها، واكتشفتم أنها بارعة في الرياضيات وتساعدكم.','الدعم المنظم يظهر القدرات التي خبأها الانقطاع.'],
+  ['أعطيها دفتري لتنسخ منه',1,'نسخت الصفحات دون أن تفهم كثيرًا.','الشرح أنفع من النسخ.'],
+  ['أقول إن هذا ليس شأني',0,'تراكمت الدروس، وبدأت تفكر في ترك المدرسة.','طفل بلا دعم قد يفقد حقه في التعليم.']]},
+ {place:'مشروع الصف', text:'يقول طالب: «هؤلاء الغرباء يأخذون مكاننا»، وينظر إلى ريم.',
+  after:['ريم تنظر إليك بثقة.','ريم تجمع أغراضها كأنها تريد الرحيل.'],
+  choices:[
+  ['أرد باحترام أنها زميلتنا، وأقترح معرضًا تحكي فيه كل أسرة عن أصولها',2,'تبيّن أن أجداد كثيرين انتقلوا من مكان إلى آخر، ومنهم أسرة ذلك الطالب.','القصص المشتركة تهزم الأحكام المسبقة.'],
+  ['أقول لريم بعدها: «لا تهتمي له»',1,'شكرتك، لكن العبارة بقيت تتردد في الصف.','المواساة الخاصة جيدة، والموقف المعلن يحمي أكثر.'],
+  ['أسكت، فقد يكون محقًا',0,'انتشرت العبارة، ووجدت ريم نفسها وحيدة.','الصمت أمام الإقصاء يقويه.']]}
+ ],
+ endings:[['صار الصف وطنًا','قدّمت ريم في المعرض أكلة وأغنية من بلدها، وصفق لها الجميع.'],['جسر نصف مبني','ريم تتأقلم ببطء، وتحتاج إلى صحبة أثبت.'],['حقيبة لم تُفتح','ما زالت ريم تشعر أنها عابرة. دعوة للعب قد تكون أول حجر في الجسر.']],
+ message:'لا يختار الطفل رحلته، لكننا نختار كيف نستقبله.',
+ solutions:['برنامج «رفيق» للطالب الجديد.','دروس استدراك ودعم نفسي ولغوي.','التأكد من حق كل طفل في التسجيل بالمدرسة والرعاية.']}
+];
+
+const LEVELS=[[0,'مبتدئ الأثر'],[100,'صاحب مبادرة'],[220,'سند لمن حوله'],[350,'صانع تغيير'],[470,'سفير الإنسانية']];
+const KEY='qararak-v1';
+const ICONS={door:'<path d="M6 21V3h11v18M3 21h18M14 12h.01"/>',home:'<path d="M3 11l9-8 9 8M5 10v11h14V10M12 18s-4-2.500-3-5c1-1.500 3 0 3 0s2-1.500 3 0c1 2.500-3 5-3 5z"/>',wheel:'<circle cx="10" cy="16" r="5"/><circle cx="11" cy="4" r="1.500"/><path d="M11 7v7h5l2 6h3M11 10h5"/>',bag:'<rect x="5" y="8" width="14" height="13" rx="4"/><path d="M9 8V5a3 3 0 016 0v3M9 14h6"/>',spark:'<path d="M12 2l2.500 7.500L22 12l-7.500 2.500L12 22l-2.500-7.500L2 12l7.500-2.500z"/>',globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c4 5 4 13 0 18M12 3c-4 5-4 13 0 18"/>'};
+const app=document.getElementById('app');
+let save={best:{},sound:true};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.best)save=s}catch(e){}
+const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(save))}catch(e){}};
+let game=null,screen='home',ac=null;
+
+const total=()=>Object.values(save.best).reduce((a,b)=>a+b,0);
+const levelIndex=p=>LEVELS.reduce((r,l,i)=>p>=l[0]?i:r,0);
+const starsFor=p=>p>=75?3:p>=45?2:1;
+const stars=n=>'★'.repeat(n)+'☆'.repeat(3-n);
+
+function beep(notes){if(!save.sound)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();
+ notes.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.11;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.28);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.3)})}catch(e){}}
+
+function hud(back){const p=total(),i=levelIndex(p),n=LEVELS[i+1];
+ const pct=n?(p-LEVELS[i][0])/(n[0]-LEVELS[i][0])*100:100;
+ return `<div class="hud">${back?'<button class="pill" data-a="map">‹ القصص</button>':''}
+ <div class="lvl"><small><span>المستوى ${i+1}: ${LEVELS[i][1]}</span><span>${p} نقطة</span></small><div class="bar"><i style="width:${pct}%"></i></div></div>
+ <button class="pill" data-a="sound" aria-pressed="${save.sound}">${save.sound?'الصوت: يعمل':'الصوت: صامت'}</button></div>`}
+
+function sky(hope,tag){const k=hope/100,st=[[40,30],[90,70],[160,25],[250,55],[330,20],[420,65],[520,35],[560,80]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2" fill="#fff"/>`).join('');
+ return `<div class="sky" role="img" aria-label="مقياس الأمل ${hope} من 100"><div class="dawn" style="opacity:${k}"></div>
+ <svg viewBox="0 0 600 190" preserveAspectRatio="xMidYMax slice"><g class="stars" style="opacity:${1-k}">${st}</g>
+ <g class="sun" style="transform:translateY(${(1-k)*105}px)"><circle cx="300" cy="75" r="48" fill="#ffe29a" opacity=".3"/><circle cx="300" cy="75" r="31" fill="#ffd166"/></g>
+ <path d="M0 140Q120 85 250 140T600 120V190H0z" fill="#3b6d78"/><path d="M0 165Q180 120 340 165T600 155V190H0z" fill="#1f4652"/>
+ <path d="M285 190Q330 168 292 154T305 135" stroke="#ffe9bd" stroke-width="6" fill="none" stroke-linecap="round" stroke-dasharray="2 11"/></svg>
+ <span class="tag">${tag}</span></div>`}
+
+function show(html,color){app.style.setProperty('--accent',color||'#ffc65c');app.innerHTML=`<div class="screen">${html}</div>`;window.scrollTo(0,0)}
+
+function home(){screen='home';show(`${hud(false)}${sky(70,'كل خطوة تغيّر لون السماء')}
+ <div class="hero"><h1>قرارك يغير حياتك</h1><p>ست قصص افتراضية من واقع نعرفه. ضع نفسك في الموقف، اختر تصرفك، وشاهد أثره على إنسان آخر.</p><p style="color:var(--sun);font-weight:700;font-size:15px;margin-top:6px">مبادرة «معًا في كل خطوة» · من عمل الطالب محمد موسى أبو غرفة · السابع ب</p></div>
+ <div class="row"><button class="btn" data-a="map">${total()?'تابع اللعب':'ابدأ اللعب'}</button></div>
+ <div class="panel"><h3>كيف تلعب؟</h3><ul><li>اختر قصة، ففي كل قصة ثلاثة مواقف.</li><li>القرار الأفضل 30 نقطة، والجزئي 15، والمؤذي بلا نقاط.</li><li>مجموع قراراتك يحدد واحدة من ثلاث نهايات.</li><li>أعد القصة متى شئت، ونحتفظ بأفضل نتيجة لك.</li></ul></div>`)}
+
+function map(){screen='map';const done=Object.keys(save.best).length;
+ show(`${hud(false)}<h2>اختر قصة</h2><p>أكملت ${done} من ${STORIES.length}</p>
+ <div class="grid">${STORIES.map((s,i)=>{const b=save.best[s.id];return `<button class="cat" style="--c:${s.color}" data-a="story" data-i="${i}">
+ <span class="ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#1b1a33" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS[s.icon]}</svg></span>
+ <span>${s.name}</span><h3>${s.title}</h3><span>${b===undefined?'لم تُلعب بعد':`<span class="stars-row">${stars(starsFor(b))}</span> أفضل نتيجة: ${b} من 90`}</span></button>`}).join('')}</div>
+ ${done===STORIES.length?'<button class="btn" data-a="final">شاهد شهادتك</button>':''}
+ <div class="row"><button class="btn ghost" data-a="home">الصفحة الرئيسية</button>${done?'<button class="btn ghost" data-a="reset">ابدأ من الصفر</button>':''}</div>`)}
+
+function start(i){game={s:STORIES[i],i,step:0,score:0,hope:45,log:[]};intro()}
+function intro(){screen='intro';const s=game.s;show(`${hud(true)}${sky(game.hope,s.name)}<div class="panel"><h2 style="color:${s.color}">${s.title}</h2><p class="q">${s.hero}</p><p>ثلاثة قرارات تنتظرك. لا يوجد وقت محدد، فكّر على مهلك.</p><button class="btn" data-a="scene">ادخل القصة</button></div>`,s.color)}
+
+function scene(){screen='scene';const s=game.s,sc=s.scenes[game.step],last=game.log[game.log.length-1];
+ const order=[0,1,2].sort(()=>Math.random()-.5);
+ show(`${hud(true)}<div class="steps" aria-label="الموقف ${game.step+1} من 3">${s.scenes.map((_,i)=>`<i style="${i<=game.step?'background:'+s.color:''}"></i>`).join('')}</div>
+ ${sky(game.hope,`الموقف ${game.step+1} من 3 · ${sc.place}`)}
+ <div class="panel">${sc.after&&last?`<p class="echo">${sc.after[last.q===2?0:last.q===0?1:(game.score>=30?0:1)]}</p>`:''}<p class="q">${sc.text}</p><h3>ماذا ستفعل؟</h3>
+ ${order.map((c,n)=>`<button class="choice" data-a="pick" data-i="${c}"><b>${n+1}</b><span>${sc.choices[c][0]}</span></button>`).join('')}</div>`,s.color)}
+
+function pick(c){if(screen!=='scene')return;screen='result';
+ const s=game.s,[text,q,out,lesson]=s.scenes[game.step].choices[c],pts=[0,15,30][q];
+ game.score+=pts;game.hope=Math.max(0,Math.min(100,game.hope+[-22,5,19][q]));game.log.push({c,q,step:game.step});
+ const k=['var(--bad)','var(--mid)','var(--good)'][q],head=['قرار مؤلم','خطوة جيدة، وتنقصها خطوة','قرار يصنع فرقًا'][q];
+ show(`${hud(true)}${sky(45,'أثر قرارك')}<div class="panel result ${q===0?'shake':''}" style="--k:${k}" aria-live="polite"><h2>${head}</h2><p style="color:var(--soft)">اخترت: ${text}</p><p class="q">${out}</p><div class="lesson"><strong>الدرس: </strong>${lesson}</div><p>+${pts} نقطة في هذه القصة (${game.score} من 90)</p>
+ <button class="btn" data-a="next">${game.step<2?'الموقف التالي':'شاهد النهاية'}</button></div>`,s.color);
+ // تحريك الشمس من وضعها السابق إلى الجديد
+ const prev=game.hope-[-22,5,19][q],el=app.querySelector('.sky');
+ const set=h=>{el.querySelector('.dawn').style.opacity=h/100;el.querySelector('.stars').style.opacity=1-h/100;el.querySelector('.sun').style.transform=`translateY(${(1-h/100)*105}px)`};
+ set(Math.max(0,Math.min(100,prev)));el.getBoundingClientRect();setTimeout(()=>set(game.hope),120);el.setAttribute('aria-label',`مقياس الأمل ${game.hope} من 100`);
+ beep([[220,165],[392,440],[523,659,784]][q]);
+ if(pts)floating('+'+pts)}
+
+function next(){game.step++;game.step<3?scene():ending()}
+
+function ending(){screen='end';const s=game.s,old=save.best[s.id],before=levelIndex(total());
+ save.best[s.id]=Math.max(old||0,game.score);persist();
+ const up=levelIndex(total())>before,n=starsFor(game.score),e=s.endings[3-n];
+ const nextIdx=STORIES.findIndex(x=>save.best[x.id]===undefined);
+ show(`${hud(true)}${sky(game.hope,'النهاية')}
+ <div class="panel end"><div class="stars-row" aria-label="${n} من 3 نجوم">${stars(n)}</div><h2>${e[0]}</h2><p class="q">${e[1]}</p><p>نتيجتك: ${game.score} من 90</p>${up?`<div class="lesson"><strong>ارتقيت إلى المستوى ${levelIndex(total())+1}: ${LEVELS[levelIndex(total())][1]}</strong></div>`:''}</div>
+ <p class="msg" style="--c:${s.color}">«${s.message}»</p>
+ <div class="panel"><h3>حلول تستطيع المساهمة فيها</h3><ul>${s.solutions.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+ <details><summary>راجع قراراتك</summary>${game.log.map(l=>{const sc=s.scenes[l.step],best=sc.choices.find(x=>x[1]===2);return `<div><strong>${sc.place}</strong><p>اختيارك: ${sc.choices[l.c][0]}</p>${l.q<2?`<p style="color:var(--good)">القرار الأفضل: ${best[0]}</p>`:'<p style="color:var(--good)">اخترت القرار الأفضل.</p>'}</div>`}).join('')}</details>
+ <div class="row">${nextIdx>=0?`<button class="btn" data-a="story" data-i="${nextIdx}">القصة التالية</button>`:'<button class="btn" data-a="final">شاهد شهادتك</button>'}<button class="btn ghost" data-a="story" data-i="${game.i}">أعد القصة بقرارات أخرى</button><button class="btn ghost" data-a="map">كل القصص</button></div>`,s.color);
+ if(n===3){confetti();beep([523,659,784,1047])}}
+
+function final(){screen='final';const p=total();
+ show(`${hud(true)}${sky(Math.round(p/540*100),'نهاية الرحلة')}<div class="panel end" style="text-align:center"><p>شهادة لعبة «قرارك يغير حياتك»</p><h2>${LEVELS[levelIndex(p)][1]}</h2><p class="q">جمعت ${p} من 540 نقطة في القصص الست</p>
+ <div>${STORIES.map(s=>`<p>${s.name} <span class="stars-row">${stars(starsFor(save.best[s.id]||0))}</span></p>`).join('')}</div>
+ <p class="msg">قد لا تغيّر العالم كله بقرار، لكنك قد تغيّر عالم إنسان.</p></div>
+ <div class="panel"><h3>تحدّي هذا الأسبوع</h3><p>اختر عملًا واحدًا حقيقيًا: ادعُ زميلًا وحيدًا للجلوس معك، أو ساعد أحدًا في درسه، أو حدّث كبيرًا تثق به عن موقف يقلقك.</p></div>
+ <div class="row"><button class="btn" data-a="map">العودة إلى القصص</button></div>`);confetti();beep([523,659,784,1047])}
+
+function floating(t){const d=document.createElement('div');d.className='float';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),1400)}
+function confetti(){for(let i=0;i<70;i++){const d=document.createElement('i');d.className='conf';d.style.cssText=`left:${Math.random()*98}%;background:${STORIES[i%6].color};animation-duration:${2+Math.random()*2}s;animation-delay:${Math.random()*.6}s;transform:translateY(-30px)`;document.body.appendChild(d);setTimeout(()=>d.remove(),4800)}}
+
+app.addEventListener('click',ev=>{const b=ev.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,i=+b.dataset.i;
+ if(a==='sound'){save.sound=!save.sound;persist();b.textContent=save.sound?'الصوت: يعمل':'الصوت: صامت';b.setAttribute('aria-pressed',save.sound);beep([660]);return}
+ if(a==='reset'){if(b.dataset.sure){save.best={};persist();map()}else{b.dataset.sure=1;b.textContent='اضغط مجددًا لمسح تقدمك'}return}
+ if(a!=='pick')beep([440]);
+ ({home,map,story:()=>start(i),scene,pick:()=>pick(i),next,final})[a]()});
+document.addEventListener('keydown',e=>{if(screen==='scene'&&['1','2','3'].includes(e.key)){const b=app.querySelectorAll('.choice')[e.key-1];if(b)b.click()}});
+home();
+</script>
+
+</body></html>

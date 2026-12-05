@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>صانع القصص السحرية</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:"Segoe UI",Tahoma,"Noto Sans Arabic",Arial,sans-serif;font-size:18px;background:linear-gradient(160deg,#6c5ce7,#fd79a8);background-attachment:fixed;color:#2d3436;padding:8px 10px 30px}
+.card{background:#fff;border-radius:24px;padding:16px;margin:12px auto;max-width:720px;box-shadow:0 6px 18px rgba(0,0,0,.2)}
+h1,h2{margin:.3em 0}h1{font-size:1.9em;color:#6c5ce7}h2{font-size:1.2em}
+.btn{display:block;width:100%;font:inherit;font-size:1.1em;padding:14px 16px;margin:10px 0;border:0;border-radius:18px;background:#ffeaa7;color:#2d3436;cursor:pointer;min-height:56px;text-align:start;transition:transform .1s}
+.btn:active,.pick:active{transform:scale(.96)}
+.btn:focus-visible,.pick:focus-visible,.top button:focus-visible{outline:4px solid #0984e3}
+.btn.go{background:#00b894;color:#fff;text-align:center;font-weight:bold}
+.btn.off{opacity:.45;pointer-events:none}.btn.bad{background:#dfe6e9;opacity:.6;pointer-events:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:10px}
+.pick{border:3px solid transparent;background:#f1f2f6;border-radius:18px;padding:10px 4px;font:inherit;text-align:center;cursor:pointer;color:inherit}
+.pick b{display:block;font-size:2.3em}.pick.on{border-color:#6c5ce7;background:#dfe6ff}
+.stage{font-size:4.5em;text-align:center;animation:fl 3s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-10px)}}
+.top{display:flex;gap:8px;align-items:center;justify-content:space-between;max-width:720px;margin:6px auto;color:#fff;font-weight:bold}
+.top button{font:inherit;font-size:1.2em;border:0;border-radius:14px;min-width:48px;min-height:48px;background:#fff;cursor:pointer}
+.dots{text-align:center;font-size:1.3em;letter-spacing:4px}
+.txt{line-height:1.9;font-size:1.1em}
+.msg{text-align:center;font-weight:bold;color:#d63031;min-height:1.5em}
+.ft{text-align:center;color:#fff;font-size:.85em}
+.c{position:fixed;top:-2em;font-size:1.8em;animation:dr 3.5s linear forwards;pointer-events:none}
+@keyframes dr{to{transform:translateY(110vh) rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const $=id=>document.getElementById(id);
+const CH=[["ليلى","👧","f"],["يوسف","🧑‍🦽","m"],["ريم","🧕","f"],["آدم","🧒","m"],["بسمة","🧑‍🦯","f"],["نجم","🦊","m"]];
+const PL=[["جزيرة الألوان","🏝️","#00b894","#74b9ff","🦜","الببغاء ملوّن","قوس قزح الصغير"],
+["الغابة المضيئة","🌲","#00b894","#6c5ce7","🦉","البومة حكيمة","الفراشة المضيئة"],
+["كوكب النجوم","🚀","#2d3436","#6c5ce7","👽","النجمي لمعان","النجمة التائهة"],
+["مملكة البحر","🌊","#0984e3","#00cec9","🐬","الدلفين سنّاد","اللؤلؤة السحرية"],
+["قلعة الغيوم","🏰","#a29bfe","#fd79a8","🐉","التنين دفّوء","المفتاح الذهبي"]];
+const TH=[["المتضررون من المخدرات","🌱","ليس ذنبك ما يحدث في بيتك، وطلب المساعدة من شخص كبير موثوق شجاعة","سامر ذكيّ ومبدع، لكن أسرته تعاني من آثار المخدرات فيشعر بالحزن والخجل وكأنه وحده.","سامر","تذكّر: الطفل ليس مسؤولاً عن مشكلات الكبار، ومن حقه أن يشعر بالأمان وأن يطلب المساعدة من أهله الموثوقين أو معلمه أو مرشده.","m"],
+["أطفال دور الرعاية","🏠","البيت الحقيقي هو الناس الذين يحبوننا ويهتمون بنا","هدى تعيش في دار رعاية وتحلم بأن يسمعها أحد ويفرح بها.","هدى","تذكّر: كل طفل يستحق الحب والاهتمام والاحترام أينما عاش.","f"],
+["ذوو الإعاقة","🦽","الاختلاف قوة، ولكل إنسان قدرات رائعة","عمر يتنقل بكرسيه المتحرك ويرسم لوحات مذهلة، لكن الأماكن لا تناسبه دائماً.","عمر","تذكّر: الإعاقة لا تمنع الإبداع، ومسؤوليتنا أن نجعل الأماكن والفرص مناسبة للجميع.","m"],
+["الأسر محدودة الدخل","🧡","الفقر ليس عيباً، والكرامة لا تُقاس بالمال","لينا لا تملك حقيبة جديدة ولا ألعاباً كثيرة، لكنها تحكي أجمل الحكايات.","لينا","تذكّر: الأسرة التي تصبر وتجتهد تستحق الاحترام والدعم، والمشاركة بلطف تحفظ الكرامة.","f"],
+["الأيتام","🤍","اليتيم ليس وحيداً، فالمجتمع كله أسرته","يزن فقد أباه، ويشتاق لمن يلعب ويضحك معه.","يزن","تذكّر: اليتيم يحتاج إلى الحنان والصحبة والاحترام، لا إلى الشفقة.","m"],
+["الموهوبون","🌟","الموهبة تحتاج من يؤمن بها ويشجعها","ملك تعزف وتخترع أشياء مدهشة، لكن لا أحد يشجعها فتفقد حماسها.","ملك","تذكّر: التشجيع والفرصة يحوّلان الموهبة إلى إنجاز، وأنت مميز كما أنت!","f"],
+["اللاجئون والمهاجرون","🧳","الوطن قلوب تحتضنك، والتنوع يجمّل العالم","أحمد وصل حديثاً بعد رحلة طويلة، ويتكلم بلهجة مختلفة ويشتاق لبيته.","أحمد","تذكّر: اللغة والثقافة المختلفة ثروة، والترحيب باللاجئ والمهاجر يصنع مجتمعاً أجمل.","m"]];
+const D=[
+{t:"جلس {C} وحده وعلى وجهه حزن. ماذا ستفعل؟",o:[
+["🤗","أجلس بجانبه وأسمعه","k","ابتسم{cت} {C} وقال{cت}: «شكراً لأنك سمعتني!» وأضاءت نجمة صغيرة في يد{h}. ✨"],
+["🛡️","أدافع عنه وأقول: كلنا متساوون","c","وقف{ت} {n} بجانب {C} بشجاعة وقال{ت}: «كلنا متساوون!»، فاحترم الجميع {C}. 👏"],
+["💡","أفكر كيف أساعده فعلاً","w","فكّر{ت} {n} بذكاء واقترح{ت} حلاً جميلاً، ففرح{cت} {C} واستعاد{cت} ابتسامت{ch}! 🧠"]]},
+{t:"ظهر أمام{h} طريق مظلم وطويل. ماذا ستفعل؟",o:[
+["🔦","أمشي أولاً بشجاعة","c","أمسك{ت} {n} المصباح وسار{ت} في المقدمة، وتبعه الجميع بثقة! 🔦"],
+["📣","أنادي الجميع لنمشي معاً","k","اجتمع الأصدقاء حول{h} وغنّوا معاً، فصار الطريق دافئاً ومضيئاً! 🎶"],
+["🗺️","أرسم خريطة صغيرة أولاً","w","رسم{ت} {n} خريطة ذكية، فعرف الجميع أين الطريق الآمن! 🗺️"]]},
+{t:"وصل{ت} {n} إلى جسر خشبي مكسور فوق نهر. ماذا ستفعل؟",o:[
+["🌿","أبني الجسر من الأغصان","w","جمع{ت} {n} الأغصان ورتّبها بذكاء حتى صار جسراً متيناً! 🌉"],
+["🤝","أطلب المساعدة ونعمل معاً","k","تعاون الجميع، وكل واحد حمل غصناً، فاكتمل الجسر في لحظات! 🤗"],
+["🦘","أجرّب القفز فوق النهر","c","أخذ{ت} {n} نفَساً عميقاً وقفز{ت} بجرأة، ووصل{ت} إلى الضفة الأخرى! 🦘"]]},
+{t:"وجد{ت} {n} صندوقاً مضيئاً عليه رموز غريبة. ماذا ستفعل؟",o:[
+["📖","أقرأ الرموز بتمعّن","w","فهم{ت} {n} الرموز واحداً بعد الآخر، وانفتح الصندوق وحده! 🔓"],
+["🎁","أفتحه وأشارك ما فيه","k","وزّع{ت} {n} ما في الصندوق على الجميع، فعمّت الفرحة المكان! 🎉"],
+["🗝️","أفتحه بجرأة فوراً","c","فتح{ت} {n} الصندوق دون خوف، فخرجت منه ألوان مبهرة! 🌈"]]}];
+const R=[
+{q:"ما الشيء الذي كلما أخذتَ منه كبر؟",a:["الحفرة","البحر","الجبل"]},
+{q:"له أسنان ولا يعضّ، فما هو؟",a:["المشط","النمر","الكتاب"]},
+{q:"يكتب ولا يقرأ، فما هو؟",a:["القلم","الكتاب","الورقة"]},
+{q:"أضيء ليلاً في السماء بلا نار، فمن أنا؟",a:["القمر","الشمس","الغيمة"]},
+{q:"كان معك ٣ نجوم وأعطيت صديقك نجمتين. كم نجمة بقيت معك؟",a:["١","٢","٥"]},
+{q:"تسير بلا أرجل وتبكي بلا عيون، فمن أنا؟",a:["الغيمة","النهر","الريح"]}];
+const EN={k:["قلب من ذهب","💛","تجمّع سكان {p} حول {n} وهتفوا باسم{h}! بلطف{h} ومشاركت{h} أضاءت {o} من جديد."],
+c:["فارس الشجاعة","🦁","صفّق سكان {p} لشجاعة {n}! وقف{ت} حيث تراجع الآخرون، وبفضل{h} عادت {o} تلمع."],
+w:["حكيم الألغاز","🦉","دهش {f} من ذكاء {n}! حلّ{ت} الألغاز واحداً تلو الآخر، وبعقل{h} الكبير عادت {o} إلى مكانها."]};
+let S={sel:[null,null,null]},fs=18,mute=false,AC;
+const shuf=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+function T(s){const g=S.ch[2]==='f';return s.replace(/\{n\}/g,S.ch[0]).replace(/\{p\}/g,S.pl[0]).replace(/\{f\}/g,S.pl[5]).replace(/\{o\}/g,S.pl[6]).replace(/\{th\}/g,S.th[0]).replace(/\{ت\}/g,g?'ت':'').replace(/\{h\}/g,g?'ها':'ه').replace(/\{y\}/g,g?'ت':'ي').replace(/\{C\}/g,S.th[4]).replace(/\{cت\}/g,S.th[6]==='f'?'ت':'').replace(/\{ch\}/g,S.th[6]==='f'?'ها':'ه')}
+function bg(a,b){document.body.style.background="linear-gradient(160deg,"+a+","+b+")";document.body.style.backgroundAttachment="fixed"}
+function beep(f,d){if(mute)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;g.gain.value=.08;o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+(d||.15))}catch(e){}}
+function say(){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(S.cur||"");u.lang="ar-SA";u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+function found(){try{return JSON.parse(localStorage.getItem("msm")||"[]")}catch(e){return[]}}
+function save(id){try{const f=found();if(f.indexOf(id)<0){f.push(id);localStorage.setItem("msm",JSON.stringify(f))}}catch(e){}}
+function size(){fs=fs>=26?18:fs+4;document.body.style.fontSize=fs+"px"}
+function snd(){mute=!mute;$("sb").textContent=mute?"🔇":"🔊 "}
+function pick(k,i,ic,nm){return '<button class="pick'+(S.sel[k]===i?' on':'')+'" aria-pressed="'+(S.sel[k]===i)+'" onclick="sel('+k+','+i+')"><b>'+ic+'</b>'+nm+'</button>'}
+function sel(k,i){S.sel[k]=i;beep(600);home()}
+function rnd(){S.sel=[CH,PL,TH].map(a=>Math.floor(Math.random()*a.length));beep(800);home()}
+function home(){try{speechSynthesis.cancel()}catch(e){}
+const s=S.sel,ok=s.every(x=>x!==null);
+if(s[1]!==null)bg(PL[s[1]][2],PL[s[1]][3]);else bg("#6c5ce7","#fd79a8");
+$("app").innerHTML='<div class="card" style="text-align:center"><div class="stage">📖✨</div><h1>صانع القصص السحرية</h1><p>اختر بطلك ومكانك ومن تريد مساعدته… وابدأ مغامرتك! لكل طفل قصة مميزة 🌈</p></div>'+
+'<div class="card"><h2>1️⃣ اختر شخصيتك</h2><div class="grid">'+CH.map((c,i)=>pick(0,i,c[1],c[0])).join("")+'</div></div>'+
+'<div class="card"><h2>2️⃣ اختر المكان</h2><div class="grid">'+PL.map((c,i)=>pick(1,i,c[1],c[0])).join("")+'</div></div>'+
+'<div class="card"><h2>3️⃣ من تريد أن تساعد وتصادق؟</h2><div class="grid">'+TH.map((c,i)=>pick(2,i,c[1],c[0])).join("")+'</div></div>'+
+'<div class="card"><button class="btn go'+(ok?'':' off')+'" onclick="start()">▶ ابدأ المغامرة</button><button class="btn" onclick="rnd()" style="text-align:center">🎲 فاجئني!</button></div>'+
+'<p class="ft">النهايات المكتشفة: '+found().length+' من ٢١ ⭐<br>مبادرة «معًا في كل خطوة» · من عمل الطالب محمد موسى أبو غرفة · السابع ب</p>'}
+function start(){const s=S.sel;if(s.some(x=>x===null))return;
+S.ch=CH[s[0]];S.pl=PL[s[1]];S.th=TH[s[2]];S.k=S.c=S.w=0;S.stars=0;S.step=0;S.prev="";
+S.ds=[0,1+Math.floor(Math.random()*3)];S.r=R[Math.floor(Math.random()*R.length)];S.ro=shuf(S.r.a);beep(700);story()}
+function shell(inner){bg(S.pl[2],S.pl[3]);
+$("app").innerHTML='<div class="top"><button onclick="home()" aria-label="الرئيسية">🏠</button><span>'+S.ch[1]+' '+S.ch[0]+' · ⭐ '+S.stars+'</span><span><button id="sb" onclick="snd()" aria-label="الصوت">'+(mute?'🔇':'🔊 ')+'</button> <button onclick="size()" aria-label="حجم الخط">🔠</button></span></div>'+inner;window.scrollTo(0,0)}
+function dots(){return '<div class="dots">'+[0,1,2].map(i=>S.step>i?'⭐':'⚪').join("")+'</div>'}
+function art(){return '<div class="stage">'+S.ch[1]+S.pl[1]+'</div>'}
+function story(){const st=S.step;
+if(st===3)return ending();
+if(st===1){const t=(S.prev+" "+T("ثم ظهر {f} وقال: «لن تعبر قبل أن تحلّ لغزي!»")+" 🧩 "+S.r.q);S.cur=t;
+shell('<div class="card">'+art()+dots()+'<p class="txt">'+t+'</p><button class="btn" onclick="say()" style="text-align:center">🔊 اسمع القصة</button><div class="msg" id="m"></div>'+
+S.ro.map((a,i)=>'<button class="btn" id="r'+i+'" onclick="ans('+i+')">'+['🔵','🟢','🟠'][i]+' '+a+'</button>').join("")+'</div>');return}
+const d=D[S.ds[st===0?0:1]];
+const intro=st===0?T("في صباحٍ جميل وصل{ت} {n} إلى {p}، وهناك التقى بـ{C}. "+S.th[3]+" وقال {f}: «أنتما معاً أقوى! ساعدا بعضكما لتجدا {o}.»")+" ":S.prev+" ";
+const t=intro+T(d.t);S.cur=t;
+shell('<div class="card">'+art()+dots()+'<p class="txt">'+t+'</p><button class="btn" onclick="say()" style="text-align:center">🔊 اسمع القصة</button>'+
+d.o.map((o,j)=>'<button class="btn" onclick="pickOpt('+j+')">'+o[0]+' '+o[1]+'</button>').join("")+'</div>')}
+function pickOpt(j){const d=D[S.ds[S.step===0?0:1]],o=d.o[j];S[o[2]]++;S.stars++;S.prev=T(o[3]);S.step++;beep(660);story()}
+function ans(i){const ok=S.ro[i]===S.r.a[0],b=$("r"+i);
+if(ok){S.w++;S.stars+=2;S.prev="أحسنت! 🎉 "+T("فتح {f} الطريق وقال: «{n} ذكي{ة} حقاً!»").replace("ذكي{ة}",S.ch[2]==='f'?"ذكية":"ذكي");S.step++;beep(880,.3);story()}
+else{b.className="btn bad";$("m").textContent="قريب! حاول مرة أخرى 💪";beep(300,.2)}}
+function ending(){const m=Math.max(S.k,S.c,S.w),tr=S.k===m?"k":S.c===m?"c":"w",e=EN[tr];
+save(tr+S.sel[2]);
+const t=T(e[2])+" "+T("وصار {n} و{C} صديقين مقرّبين. وتعلّم{ت} {n} درساً جميلاً: «"+S.th[2]+"».")+" "+S.th[5]+" 🌈";S.cur=e[0]+". "+t;
+shell('<div class="card" style="text-align:center"><div class="stage">'+e[1]+'</div><h1>'+e[0]+'</h1><p class="txt" style="text-align:start">'+t+'</p><p style="font-size:1.4em">⭐ جمعت '+S.stars+' نجوم!</p><p>🏅 شارة: '+e[0]+' · النهايات المكتشفة: '+found().length+' من ٢١</p>'+
+'<button class="btn" onclick="say()" style="text-align:center">🔊 اسمع النهاية</button><button class="btn go" onclick="start()">🔁 أعد القصة بخيارات أخرى</button><button class="btn" onclick="home()" style="text-align:center">✨ قصة جديدة</button></div>');
+beep(523,.2);setTimeout(()=>beep(659,.2),200);setTimeout(()=>beep(784,.4),400);
+for(let i=0;i<26;i++){const c=document.createElement("span");c.className="c";c.textContent=["⭐","🎉","✨","🌟","🎈"][i%5];c.style.left=Math.random()*95+"%";c.style.animationDelay=Math.random()*1.5+"s";document.body.appendChild(c);setTimeout(()=>c.remove(),5500)}}
+home();
+</script>
+</body>
+</html>

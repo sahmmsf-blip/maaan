@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مصباح الكرامة</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef2f8;--ink:#1b2744;--mute:#5a6785;--card:#fff;--line:#d3dbea;--lamp:#e8a91c;--good:#1f7a5a;--mid:#9a6b0a;--bad:#b3433d;--btn:#1b2744;--btnink:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111a30;--ink:#eaf0ff;--mute:#9fb0d3;--card:#1a2646;--line:#2c3a62;--lamp:#f5c24a;--good:#58c79c;--mid:#e5b24d;--bad:#ef8a84;--btn:#f5c24a;--btnink:#111a30}}
+:root[data-theme="dark"]{--bg:#111a30;--ink:#eaf0ff;--mute:#9fb0d3;--card:#1a2646;--line:#2c3a62;--lamp:#f5c24a;--good:#58c79c;--mid:#e5b24d;--bad:#ef8a84;--btn:#f5c24a;--btnink:#111a30}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Tajawal,"Segoe UI",Tahoma,sans-serif;line-height:1.8;font-size:18px}
+main{max-width:640px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:30px;font-weight:800;margin:0 0 4px}
+.sub{color:var(--mute);margin:0 0 18px;font-size:16px}
+.lampbox{display:flex;align-items:center;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 16px;margin-bottom:16px}
+.lampbox svg{width:84px;height:84px;flex:none}
+.bar{flex:1}
+.bar b{font-size:15px;color:var(--mute);font-weight:500}
+.track{height:10px;border-radius:6px;background:var(--line);overflow:hidden;margin-top:6px}
+.fill{height:100%;width:0;background:var(--lamp);transition:width .5s}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.tag{display:inline-block;font-size:14px;color:var(--mute);border:1px solid var(--line);border-radius:20px;padding:0 12px;margin-bottom:8px}
+.story{font-size:20px;margin:6px 0 16px}
+.opt{display:block;width:100%;text-align:right;font:inherit;color:var(--ink);background:transparent;border:2px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--lamp)}
+.opt:focus-visible,.go:focus-visible{outline:3px solid var(--lamp);outline-offset:2px}
+.opt:disabled{cursor:default}
+.opt.s2{border-color:var(--good)}.opt.s1{border-color:var(--mid)}.opt.s0{border-color:var(--bad)}
+.opt.dim{opacity:.55}
+.fb{margin-top:6px;padding:12px 14px;border-radius:12px;background:var(--bg);font-size:17px}
+.fb strong{display:block;margin-bottom:2px}
+.go{margin-top:14px;font:inherit;font-weight:800;background:var(--btn);color:var(--btnink);border:0;border-radius:12px;padding:10px 22px;cursor:pointer}
+.res li{margin-bottom:6px}
+.foot{text-align:center;color:var(--mute);font-size:15px;margin-top:22px}
+</style>
+</head>
+<body>
+<main>
+<h1>مصباح الكرامة</h1>
+<p class="sub">في كل موقف قرارك يضيء المصباح أو يخفته. اختر ما يحفظ كرامة الإنسان. ١٧ موقفًا عن سبع فئات من الأطفال.</p>
+<div class="lampbox">
+<svg viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="g"><stop offset="0" stop-color="#f5c24a"/><stop offset="1" stop-color="#f5c24a" stop-opacity="0"/></radialGradient></defs>
+<circle id="glow" cx="50" cy="42" r="42" fill="url(#g)" opacity="0"/>
+<path d="M36 42a14 14 0 1 1 28 0c0 7-5 9-5 15H41c0-6-5-8-5-15z" fill="var(--lamp)" id="bulb" opacity=".35"/>
+<rect x="41" y="60" width="18" height="6" rx="2" fill="var(--mute)"/><rect x="44" y="68" width="12" height="5" rx="2" fill="var(--mute)"/></svg>
+<div class="bar"><b id="prog">الموقف 1 من 17</b><div class="track"><div class="fill" id="fill"></div></div></div>
+</div>
+<div id="stage"></div>
+<p class="foot">مبادرة «معًا في كل خطوة» · من عمل الطالب محمد موسى أبو غرفة · السابع ب</p>
+</main>
+<script>
+var S=[
+{t:"المتضررون من المخدرات",n:"سامر",q:"سامر صديقك القديم تعافى من الإدمان وطلب الانضمام إلى فريق كرة القدم. بعض الأولاد يتهامسون ويرفضون وجوده.",
+o:[["أرحّب به وأذكّرهم أن التعافي شجاعة وليس عيباً.",2,"أحسنت. الإدمان مرض، ودمج المتعافين يحميهم من الانتكاس."],["أصمت حتى لا أدخل في مشكلة.",1,"صمتك لا يؤذيه مباشرة، لكنه لا يدافع عنه. الوصمة تقوى حين لا يعترض أحد عليها."],["أوافقهم: لا نريد مشاكل.",0,"الوصمة تمنع المتعافين من طلب العلاج والعودة للحياة. الرفض يدفعهم للعزلة."]]},
+{t:"الأيتام",n:"ليلى",q:"في المدرسة نشاط عن يوم الأم، وليلى يتيمة الأم. المعلمة طلبت من الجميع رسم أمهاتهم.",
+o:[["أدعو ليلى للجلوس معي وأقترح نشاط «شخص أحبه» ليناسب الجميع.",2,"رائع. الأنشطة التي تشمل الجميع تحمي الطفل من الإحراج دون أن يُشعر بالفرق."],["أتجاهل الموقف.",1,"تجاهل الموقف يتركها وحدها مع شعورها. المبادرة اللطيفة أفضل."],["أنظر إليها وأقول: يا مسكينة!",0,"الشفقة المبالغ فيها تجرح. اليتيم يحتاج الكرامة والصحبة لا النظرة الدونية."]]},
+{t:"أطفال دور الرعاية",n:"يوسف",q:"يوسف يعيش في دار رعاية وسيغادرها قريباً لبلوغه 18 سنة. هو خائف ولا يعرف كيف سيبدأ.",
+o:[["أساعده على إعداد سيرة ذاتية وأعرّفه على مرشد يتابعه.",2,"ممتاز. برامج التأهيل للاستقلال وروابط المجتمع هي ما يحتاجه من يخرج من الدار."],["أقول له: كل شيء سيكون بخير.",1,"الطمأنة لطيفة، لكنها وحدها لا تعطيه مهارات ولا شبكة دعم."],["أقول: هذا شأنك وحدك.",0,"ترك الشاب وحده عند هذه النقطة يعرّضه لأخطر المخاطر."]]},
+{t:"الأطفال ذوو الإعاقة",n:"رنا",q:"رنا تستخدم كرسياً متحركاً. الرحلة المدرسية في مكان كله درج.",
+o:[["أقترح تغيير المكان إلى مكان يناسب الجميع.",2,"هذا هو الدمج الحقيقي: نغيّر البيئة بدل أن نطلب من رنا أن تتأقلم."],["نحملها على الدرج دون سؤالها.",1,"النية طيبة، لكن رنا لها الحق في أن تُسأل وأن تختار بنفسها."],["أقترح أن تبقى في المدرسة.",0,"الاستبعاد يعزلها. الإعاقة ليست في الطفلة بل في المكان."]]},
+{t:"الأسر فقيرة الدخل",n:"أحمد",q:"أحمد لا يملك ثمن الرحلة. المعلم ينوي سؤال الطلاب من لم يدفع بعد.",
+o:[["أحدّث المعلم على انفراد ليرتب له منحة بسرية.",2,"حفظ كرامة الطفل وعدم إظهار حاجته أمام زملائه هو جوهر المساعدة."],["أدفع عنه أمام الجميع.",1,"كرم جميل، لكن العلنية قد تُشعره بالنقص. الأفضل أن تكون المساعدة هادئة."],["أقول بصوت عالٍ: أحمد لم يدفع!",0,"هذا يفضح حاجته أمام الجميع ويؤذيه نفسياً."]]},
+{t:"الموهوبون",n:"سلمى",q:"سلمى تحل مسائل أصعب من صفها وتشعر بالملل، فتشاغب. المعلمة تعتقد أنها مهملة.",
+o:[["أقترح ربطها بمرشد ومسابقة وأن يُثرى منهجها.",2,"الموهبة غير المحفّزة قد تظهر كشغب. الإثراء والإرشاد يفتحان لها الطريق."],["أعطيها المزيد من نفس الواجبات.",1,"الكمية لا تحل الملل. هي تحتاج تحدياً جديداً لا تكراراً."],["أطلب منها الجلوس بهدوء.",0,"إسكات الموهبة يطفئها. الموهوب يحتاج بيئة تقدّر الإبداع."]]},
+{t:"اللاجئون والمهاجرون",n:"عمر",q:"عمر وصل حديثاً إلى صفك ولا يتقن اللغة بعد. يجلس وحيداً في الاستراحة.",
+o:[["أصاحبه وأعلّمه كلمات، وأتعلم منه كلمات من لغته.",2,"التبادل الثقافي يبني تقبّلاً متبادلاً ويجعل عمر شريكاً لا ضيفاً."],["أدلّه على الإدارة وأبتعد.",1,"مساعدة عملية، لكنه ما زال وحده. الصحبة تعني الكثير لمن فقد وطنه."],["أضحك على لهجته مع أصدقائي.",0,"السخرية تزيد الصدمة والغربة، وقد تدفعه لترك المدرسة."]]},
+{"t": "الأطفال ذوو الإعاقة", "n": "", "q": "زميلك في الفصل يستخدم كرسياً متحركاً، والنشاط الجماعي سيُقام في طابق لا يصله إلا الدرج. ماذا تفعل؟", "o": [["أقترح نقل النشاط إلى مكان يصل إليه الجميع", 2, "أحسنت! إزالة العائق أفضل من استبعاد الشخص."], ["أتركه يحضر لاحقاً عندما ننتهي", 0, "هذا يعزله. المشكلة في المكان وليست فيه."], ["أترك القرار كله للمعلم وأنتظر", 1, "خطوة مقبولة، لكن المبادرة منك كانت أقوى."]]},
+{"t": "المتضررون من المخدرات", "n": "", "q": "صديق قديم تعافى من الإدمان ويبحث عن عمل. تملك متجراً صغيراً ويحتاج إلى عامل. ماذا تفعل؟", "o": [["أمنحه فترة تجريبية مع تشجيع ودعم", 2, "رائع! الثقة والعمل من أقوى عوامل الثبات في التعافي."], ["أرفضه فوراً بسبب ماضيه", 0, "الوصمة تغلق الباب أمام من يحاول البدء من جديد."], ["أطلب أولاً تقريراً من مركز العلاج ثم أقرر", 1, "حذر معقول، لكن الدعم الإنساني مهم أيضاً."]]},
+{"t": "الموهوبون", "n": "", "q": "طفلة في الحي ترسم لوحات جميلة، لكن أسرتها ترى الرسم مضيعة للوقت. ماذا تفعل؟", "o": [["أعرض لوحاتها في معرض المدرسة وأحدّث أسرتها بلطف", 2, "ممتاز! الاعتراف العلني بالموهبة يقنع الأسرة ويقوّي الطفلة."], ["أمدحها سراً دون أي خطوة أخرى", 1, "المديح جميل، لكنه يحتاج إلى فرصة لتظهر الموهبة."], ["أنصحها بترك الرسم لإرضاء أسرتها", 0, "هكذا تضيع المواهب. التشجيع أولى من الإحباط."]]},
+{"t": "الأطفال ذوو الإعاقة", "n": "", "q": "شخص أصم يسأل موظف البنك عن خدمة، والموظف لا يعرف لغة الإشارة. ماذا يفعل الموظف؟", "o": [["يكتب له على ورقة أو هاتف ويرتب مترجماً لاحقاً", 2, "مثالي! التواصل بوسيلة بديلة يحفظ كرامته."], ["يرفع صوته أكثر", 0, "رفع الصوت لا يفيد، فالمشكلة في وسيلة التواصل."], ["يطلب منه إحضار شخص يساعده", 1, "قد يفيد، لكنه يحرمه من الاستقلالية."]]},
+{"t": "المتضررون من المخدرات", "n": "", "q": "أمٌّ تخبرك بخجل أن ابنها يتعاطى المخدرات، وتخاف من نظرة الناس. بماذا تردّ؟", "o": [["أطمئنها وأدلّها على جهة علاج سرية وداعمة", 2, "أحسنت! الإدمان مرض يُعالج، والدعم المبكر ينقذ حياة."], ["أستمع فقط ولا أقترح شيئاً", 1, "الاستماع مهم، لكن الدلالة على المساعدة أهم."], ["أقول إن هذا بسبب تقصيرها في التربية", 0, "اللوم يزيد الخجل ويؤخر طلب المساعدة."]]},
+{"t": "الموهوبون", "n": "", "q": "شاب يبرمج تطبيقات مبهرة لكنه لا يملك حاسوباً حديثاً ولا مرشداً. ماذا تفعل؟", "o": [["أبحث معه عن مسابقة أو منحة وأعرّفه على مرشد", 2, "رائع! الموهبة تحتاج إلى أدوات وطريق."], ["أكتفي بكلمة تشجيع", 1, "التشجيع جيد، لكن الفرص الفعلية أفضل."], ["أقول له إن الموهبة وحدها تكفي", 0, "الموهبة بلا دعم قد تضيع."]]},
+{"t": "الأطفال ذوو الإعاقة", "n": "", "q": "تتقدم لوظيفة مكتبية امرأة ذات إعاقة بصرية وهي مؤهلة جداً. ماذا تفعل كصاحب عمل؟", "o": [["أقابلها وأوفّر برنامج قارئ شاشة", 2, "ممتاز! التقنية تتيح لها العمل بكفاءة."], ["أقبلها لكن بوظيفة أقل من مؤهلاتها", 1, "أنت تعطيها فرصة، لكن دون تقدير حقيقي لكفاءتها."], ["أرفضها خوفاً من التكلفة", 0, "التكلفة صغيرة أمام الكفاءة التي تخسرها."]]},
+{"t": "المتضررون من المخدرات", "n": "", "q": "صديقك المتعافي انتكس مرة واحدة وهو يشعر بالعار ويتجنبك. ماذا تفعل؟", "o": [["أبقى بجانبه وأذكّره أن الانتكاسة ليست النهاية وأرافقه للعلاج", 2, "جميل! كثير من المتعافين يمرون بانتكاسة ثم يكملون الطريق."], ["أنصحه بقوة بالعودة للعلاج ثم أبتعد", 1, "النصيحة صحيحة، لكنه يحتاج إلى وجودك."], ["أقاطعه حتى يتغير", 0, "المقاطعة تعمّق العزلة وتزيد الخطر."]]},
+{"t": "الموهوبون", "n": "", "q": "معلم يلاحظ طالباً خجولاً يكتب شعراً جميلاً في دفتره. ماذا يفعل؟", "o": [["يشجعه ويمنحه فرصة القراءة أمام الفصل إن رغب", 2, "أحسنت! الاختيار الحر يبني الثقة."], ["يمدحه ثم ينسى الموضوع", 1, "المديح يكفي ليوم، لكن الاستمرار يصنع الفرق."], ["يطلب منه التركيز على المواد الدراسية فقط", 0, "هكذا تنطفئ المواهب الصغيرة."]]},
+{"t": "الأطفال ذوو الإعاقة", "n": "", "q": "صديق لديه إعاقة ذهنية خفيفة يريد الانضمام إلى فريق كرة الحي. ماذا تقترح؟", "o": [["نعدّل بعض القواعد البسيطة ليلعب معنا", 2, "رائع! الدمج يستفيد منه الجميع."], ["نجعله مشجعاً فقط", 1, "هذا أفضل من لا شيء، لكنه يريد اللعب فعلاً."], ["نقول له إن اللعبة لا تناسبه", 0, "لا تحكم عنه، فاسأله وجرّبه."]]}
+];
+var i=0,score=0,log=[],stage=document.getElementById("stage");
+function sh(a){a=a.slice();for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1));var t=a[k];a[k]=a[j];a[j]=t}return a}
+function lamp(){var p=score/(2*S.length);document.getElementById("glow").setAttribute("opacity",p);document.getElementById("bulb").setAttribute("opacity",.35+.65*p);document.getElementById("fill").style.width=(p*100)+"%"}
+function show(){
+var s=S[i];document.getElementById("prog").textContent="الموقف "+(i+1)+" من "+S.length;
+var h='<div class="card"><span class="tag">'+s.t+'</span><p class="story">'+(s.n?'<b>'+s.n+':</b> ':'')+s.q+'</p><div id="opts"></div><div id="fb"></div></div>';
+stage.innerHTML=h;
+var box=document.getElementById("opts");
+sh(s.o).forEach(function(o){var b=document.createElement("button");b.className="opt";b.textContent=o[0];b.onclick=function(){pick(o,box)};box.appendChild(b)})}
+function pick(o,box){
+score+=o[1];log.push([S[i].t,o[1]]);lamp();
+Array.prototype.forEach.call(box.children,function(b){b.disabled=true;if(b.textContent===o[0])b.className="opt s"+o[1];else b.className="opt dim"});
+var last=i===S.length-1;
+var lab=o[1]===2?"قرار يحفظ الكرامة":o[1]===1?"قرار مقبول لكنه ناقص":"قرار يؤذي";
+document.getElementById("fb").innerHTML='<div class="fb"><strong>'+lab+'</strong>'+o[2]+'</div><button class="go" id="nx">'+(last?"اعرف نتيجتك":"الموقف التالي")+'</button>';
+var nx=document.getElementById("nx");nx.focus();nx.onclick=function(){last?end():(i++,show())}}
+function end(){
+document.getElementById("prog").textContent="النتيجة";
+var m=score>=S.length*2-3?"مصباحك ساطع! أنت صديق حقيقي لكل من يحتاج.":score>=Math.round(S.length*1.3)?"مصباحك مضيء. تحتاج فقط أن تتحقق دائماً من كرامة من تساعده.":"المصباح ما زال خافتاً، لكن كل قرار جديد يضيئه. جرّب مرة أخرى.";
+var g={},ord=[];log.forEach(function(l){if(!g[l[0]]){g[l[0]]=[0,0];ord.push(l[0])}g[l[0]][0]+=l[1];g[l[0]][1]+=2});var li=ord.map(function(k){return"<li>"+k+": "+g[k][0]+" من "+g[k][1]+"</li>"}).join("");
+stage.innerHTML='<div class="card res"><h2 style="margin:0 0 6px">'+score+' من '+(2*S.length)+'</h2><p>'+m+'</p><ul>'+li+'</ul><p><b>الخلاصة:</b> الكرامة قبل المساعدة، والدمج أفضل من العزل، والكلمة الطيبة قد تغيّر حياة إنسان.</p><button class="go" id="again">العب من جديد</button></div>';
+document.getElementById("again").onclick=function(){i=0;score=0;log=[];lamp();show()}}
+lamp();show();
+</script>
+</body>
+</html>

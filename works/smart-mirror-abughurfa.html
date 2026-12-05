@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المرآة الذكية – أنا أستطيع</title>
+<style>
+:root{--bg:#0b1030;--card:#171e4d;--line:#39458f;--txt:#f4f6ff;--soft:#b9c2f0;--cyan:#4ee6ff;--pink:#ff7ac8;--gold:#ffd166;--ok:#4be3a0;--no:#ff8a8a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;background:radial-gradient(circle at 80% 0,#35206b,transparent 55%),radial-gradient(circle at 0 100%,#07486a,transparent 55%),var(--bg);color:var(--txt);min-height:100vh;line-height:1.8}
+.wrap{max-width:820px;margin:auto;padding:12px 16px 40px}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.pill{background:var(--card);border:1px solid var(--line);border-radius:30px;padding:4px 14px;color:var(--gold);font-weight:700}
+button{font:inherit;color:var(--txt);cursor:pointer;border:2px solid var(--line);background:#222b66;border-radius:14px;padding:10px 16px;transition:transform .15s,border-color .15s}
+button:hover:not(:disabled){transform:translateY(-2px);border-color:var(--cyan)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold)}
+button:disabled{cursor:default;opacity:.6}
+.main{background:linear-gradient(90deg,#1fc8e8,#7b61ff);border:0;font-weight:700;font-size:1.1rem;padding:12px 28px}
+.mirror{margin:14px auto;border:5px solid transparent;border-radius:46% 46% 24px 24px/18% 18% 24px 24px;background:linear-gradient(160deg,#1d2a66,#101745) padding-box,linear-gradient(135deg,var(--cyan),#8b6cff,var(--pink)) border-box;box-shadow:0 0 34px #4ee6ff55;padding:26px 18px;text-align:center;position:relative;overflow:hidden}
+.mirror::after{content:"";position:absolute;top:-60%;left:-60%;width:40%;height:220%;background:linear-gradient(90deg,transparent,#ffffff22,transparent);transform:rotate(25deg);animation:shine 6s infinite;pointer-events:none}
+@keyframes shine{0%{left:-60%}45%,100%{left:140%}}
+.face{font-size:4.2rem;animation:float 3s ease-in-out infinite;line-height:1.3}
+@keyframes float{50%{transform:translateY(-8px)}}
+h1{font-size:1.8rem;color:var(--cyan)}h2{font-size:1.3rem;color:var(--cyan)}h3{color:var(--gold);margin-bottom:6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin-top:14px;animation:in .35s}
+@keyframes in{from{opacity:0;transform:translateY(12px)}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:14px}
+.stage{display:flex;flex-direction:column;align-items:center;text-align:center}
+.stage b{font-size:2.4rem}.stage.done{border-color:var(--ok)}
+.opts{display:grid;gap:10px;margin-top:10px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.cols .opts{margin:0;align-content:start}
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:12px}
+.ok{background:#12664a!important;border-color:var(--ok)!important;opacity:1!important}
+.no{background:#6d2740!important;border-color:var(--no)!important;animation:shake .3s}
+.sel{border-color:var(--gold)!important;background:#4a4170}
+@keyframes shake{25%{transform:translateX(6px)}75%{transform:translateX(-6px)}}
+.fb{margin-top:12px;min-height:1.8em;font-weight:700;text-align:center}
+.center{text-align:center;margin-top:14px}
+.bar{height:10px;background:#252d63;border-radius:10px;margin-top:10px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--pink));transition:width .4s}
+.mem{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.mem button{height:86px;padding:4px;font-size:.95rem;line-height:1.4}
+.path{font-size:1.7rem;text-align:center;letter-spacing:4px;direction:rtl}
+.bubble{border-radius:40px;animation:float 3.5s ease-in-out infinite}
+input{font:inherit;width:100%;padding:10px 14px;border-radius:14px;border:2px solid var(--line);background:#0e1440;color:var(--txt)}
+.row{display:flex;gap:8px;margin-top:10px}
+.conf{position:fixed;top:-30px;font-size:1.5rem;animation:fall 2.4s linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+ul{padding-right:22px}
+.cert{border:4px double var(--gold);text-align:center}
+small{color:var(--soft)}
+@media(max-width:480px){h1{font-size:1.45rem}.mem{grid-template-columns:repeat(3,1fr)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{header,.noprint,.mirror{display:none}body{background:#fff;color:#000}.card{background:#fff;color:#000}h2,h3,small{color:#000}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <span class="pill">⭐ <span id="score">0</span> نقطة</span>
+  <span class="pill">🏅 <span id="count">0</span>/6</span>
+  <div>
+    <button id="homeBtn">🏠 الرئيسية</button>
+    <button id="soundBtn" aria-label="تشغيل أو إيقاف الصوت">🔊</button>
+    <button id="resetBtn">🔄 إعادة اللعب</button>
+  </div>
+</header>
+<main id="app" aria-live="polite"></main>
+<p class="center"><small>مبادرة «معًا في كل خطوة» – مدرسة جميل شاكر الثانوية للبنين · من عمل الطالب محمد موسى أبو غرفة · السابع ب<br>المرآة تستخدم ذكاءً اصطناعياً محاكياً، ولا ترسل أو تحفظ أي بيانات.</small></p>
+</div>
+
+<script>
+"use strict";
+const STAGES=[
+{cat:"الأيتام",name:"سامي",icon:"🧒",badge:"💛 وسام الأمل",type:"pick",
+ story:"سامي (12 سنة) فقد والده. اليوم في المدرسة يوم أولياء الأمور، فجلس وحيداً وقال: «ليس لي أحد يفرح بنجاحي».",
+ title:"ابنِ دائرة الدعم",help:"اختر كل ما يساعد سامي (4 اختيارات صحيحة).",
+ items:[["👩‍🏫 معلم يثق به",1],["👨‍👩‍👦 قريب يهتم به",1],["🤝 صديق يشاركه يومه",1],["🧭 المرشد التربوي",1],["🚪 العزلة الدائمة",0],["🤐 إخفاء حزنه عن الجميع",0],["😠 من يسخر منه",0]],
+ qs:[["ماذا تقول لسامي؟",["انسَ الأمر ولا تفكر فيه","أنا معك، وإن أحببت أن تتحدث فأنا أسمعك","غيرك حاله أصعب منك"],1,"الإصغاء بلا استعجال يشعره أنه ليس وحده."],
+     ["كيف تشركه في يوم المدرسة؟",["أدعوه لينضم إلى مجموعتي","أسأله أمام الجميع عن والده","أتركه وحده دائماً"],0,"الدعوة اللطيفة تحفظ كرامته وتمنحه انتماءً."]],
+ sols:["الحزن طبيعي، والحديث عنه مع شخص موثوق يخففه.","كفالة المشاعر مهمة: السؤال والاهتمام والدعوة للمشاركة.","كل طفل يستحق من يفرح بنجاحه."],
+ cheer:"قلبك الكبير أضاء المرآة!"},
+{cat:"الأطفال في دور الرعاية",name:"ليث",icon:"👦",badge:"🤝 وسام الصداقة",type:"order",
+ story:"ليث يعيش في دار رعاية، وانتقل إلى مدرسة جديدة. يريد صديقاً لكنه يخاف أن يُرفض.",
+ title:"خطوات الصداقة",help:"اضغط الخطوات بالترتيب الصحيح.",
+ items:["😊 ابتسم وألقِ التحية","🗣️ عرّف بنفسك","❓ اسأل زميلك عما يحب","⚽ اقترح نشاطاً مشتركاً","🌱 حافظ على الصداقة بالاحترام"],
+ qs:[["زميل سأل ليث بسخرية: «أين بيتك؟». ما التصرف الأفضل؟",["يضربه","يرد بهدوء أنه أمر خاص، ويخبر معلماً إن تكرر","يترك المدرسة"],1,"الهدوء ووضع الحدود وطلب المساعدة قوة."],
+     ["كيف تكون زميلاً داعماً لليث؟",["أعامله باحترام كأي صديق","أنشر قصته بين الطلاب","أشفق عليه أمام الآخرين"],0,"هو يحتاج صديقاً لا شفقة، وقصته ملكه وحده."]],
+ sols:["البداية الصغيرة (تحية) تفتح أبواباً كبيرة.","من حقك أن تحتفظ بخصوصيتك.","الأنشطة الجماعية تصنع الصداقات."],
+ cheer:"أنت تعرف كيف تفتح باب الصداقة!"},
+{cat:"الأطفال ذوو الإعاقة",name:"كريم",icon:"🧑‍🦽",badge:"♿ وسام الدمج",type:"match",
+ story:"كريم يستخدم كرسياً متحركاً ويحب العلوم. مدرسته تخطط لمعرض علمي، وهو يتساءل: «هل سأتمكن من المشاركة؟».",
+ title:"أزل العوائق",help:"اختر عائقاً من اليمين ثم الحل المناسب له من اليسار.",
+ items:[["🪜 درج عند المدخل","منحدر آمن"],["🔝 طاولة تجارب عالية","طاولة بارتفاع مناسب"],["👂 زميل ضعيف السمع","شرح مكتوب ومرئي"],["👁️ زميل ضعيف البصر","خط كبير وقراءة صوتية"]],
+ qs:[["رأيت كريم أمام باب ثقيل. ماذا تفعل؟",["أدفع كرسيه دون إذنه","أسأله: هل تحب أن أساعدك؟","أتجاهله"],1,"السؤال قبل المساعدة يحترم استقلاله."],
+     ["ما دور كريم الأنسب في المعرض؟",["متفرج فقط","الدور الذي يختاره حسب اهتمامه وقدراته","لا يشارك حتى لا يتعب"],1,"المشاركة حق، والاختيار له."]],
+ sols:["العائق غالباً في المكان، ويمكننا تغييره.","اسأل أولاً ثم ساعد.","ركّز على قدرات الشخص."],
+ cheer:"بفضلك صار المعرض للجميع!"},
+{cat:"الموهوبون الذين لا يجدون التحفيز",name:"يزن",icon:"🧠",badge:"🚀 وسام الإبداع",type:"memory",
+ story:"يزن سريع الفهم ويحب الاختراع، لكنه صار يشعر بالملل ويقول: «لا أحد يهتم بأفكاري».",
+ title:"طابق الموهبة مع طريقها",help:"اقلب بطاقتين: الموهبة وما ينمّيها.",
+ items:[["🎨 الرسم","معرض فني"],["💻 البرمجة","صنع لعبة"],["🔬 العلوم","تجربة ومشروع"],["✍️ الكتابة","مجلة المدرسة"],["🔢 الرياضيات","نادي الألغاز"],["⚽ الرياضة","فريق وتدريب"]],
+ qs:[["ماذا يفعل يزن عندما يشعر بالملل؟",["يطلب من معلمه تحدياً أو مشروعاً إضافياً","يشاغب في الحصة","يترك موهبته"],0,"طلب التحدي يحوّل الملل إلى إنجاز."],
+     ["فشلت تجربة يزن الأولى. ما معنى ذلك؟",["أنه غير موهوب","فرصة ليتعلم ويعدّل ويحاول","أن عليه التوقف"],1,"المحاولة المتكررة طريق المخترعين."]],
+ sols:["ضع هدفاً صغيراً كل أسبوع.","ابحث عن نادٍ أو مرشد في مجالك.","علّم غيرك ما تتقنه."],
+ cheer:"شرارة الإبداع اشتعلت!"},
+{cat:"المهاجرون واللاجئون",name:"آدم",icon:"👦🏽",badge:"🌍 وسام الترحيب",type:"bubbles",
+ story:"آدم وصل حديثاً بعد أن اضطرت أسرته لترك بلدها. لهجته مختلفة، ويخاف أن يتكلم في الصف.",
+ title:"فقاعات الترحيب",help:"فرقع فقاعات الكلمات المرحِّبة فقط (5 فقاعات).",
+ items:[["أهلاً بك 👋",1],["اجلس معنا",1],["لهجتك غريبة",0],["علّمنا كلمة من بلدك",1],["ارجع من حيث جئت",0],["سأريك المدرسة",1],["لا تلعب معنا",0],["نحن سعداء بوجودك",1]],
+ qs:[["أخطأ آدم في كلمة فضحك بعضهم. ماذا تفعل؟",["أضحك معهم","أدعمه وأطلب منهم احترامه","أصمت وأبتعد"],1,"موقف شجاع واحد قد يغير يومه كله."],
+     ["كيف تساعده في دروسه؟",["أحل واجباته بدلاً عنه","أراجع معه وأشرح الكلمات الجديدة","أقول له: تدبر أمرك"],1,"المساعدة الحقيقية تجعله أقوى."]],
+ sols:["اختلاف اللهجة ثراء وليس عيباً.","كن رفيق الأسبوع الأول لكل طالب جديد.","لا تُلحّ عليه ليحكي ذكريات مؤلمة."],
+ cheer:"بكلماتك صار للغريب مكان!"},
+{cat:"الأطفال المتضررون من المخدرات",name:"عمر",icon:"🧑",badge:"🛡️ وسام الشجاعة",type:"path",
+ story:"عمر تأثرت حياته لأن أحد أفراد أسرته يعاني من المخدرات. يشعر بالقلق والخجل، ويظن أن الذنب ذنبه.",
+ title:"طريق الأمان",help:"اختر القرار الآمن في كل محطة لتصل إلى بر الأمان.",
+ items:[["يشعر عمر أن ما يحدث بسببه.",["صحيح، هو المسؤول","ليس ذنبه، فالأطفال لا يسببون إدمان الكبار"],1],
+        ["القلق يمنعه من النوم والدراسة.",["يخبر المرشد أو قريباً يثق به","يحتفظ بالسر وحده دائماً"],0],
+        ["شخص عرض عليه مادة مجهولة وقال: «ستنسى همومك».",["يجربها مرة واحدة","يقول: لا، ويبتعد، ويخبر شخصاً بالغاً موثوقاً"],1],
+        ["شعر أنه في خطر داخل البيت.",["يذهب إلى مكان آمن ويطلب النجدة من بالغ أو الطوارئ","يحاول مواجهة الخطر وحده"],0]],
+ qs:[["كيف نعامل من تأثرت أسرته بالمخدرات؟",["باحترام ودون أحكام","نبتعد عنه","نتحدث عن أسرته"],0,"لا أحد يُلام على ظروف لم يخترها."],
+     ["الإدمان مشكلة…",["لا حل لها","يمكن علاجها بمساعدة المختصين","نخفيها فقط"],1,"العلاج ممكن، وطلب المساعدة بداية الطريق."]],
+ sols:["ليس ذنبك، ولست وحدك.","قل «لا» بوضوح وابتعد.","أخبر بالغاً تثق به، وعند الخطر اتصل بالطوارئ."],
+ cheer:"شجاعتك درع يحميك ويحمي غيرك!"}
+];
+
+let score=0,done={},sound=true,audio=null,run=0;
+const app=document.getElementById("app");
+const $=s=>app.querySelector(s);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const rand=a=>a[Math.floor(Math.random()*a.length)];
+
+function beep(good){
+  if(!sound)return;
+  try{
+    audio=audio||new (window.AudioContext||window.webkitAudioContext)();
+    const o=audio.createOscillator(),g=audio.createGain();
+    o.frequency.value=good?740:220;g.gain.value=.06;
+    o.connect(g);g.connect(audio.destination);o.start();
+    g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+.25);o.stop(audio.currentTime+.26);
+  }catch(e){}
+}
+function header(){
+  document.getElementById("score").textContent=score;
+  document.getElementById("count").textContent=Object.keys(done).length;
+}
+function confetti(){
+  for(let i=0;i<26;i++){
+    const s=document.createElement("span");s.className="conf";s.textContent=rand(["⭐","✨","🎉","💙","🌟"]);
+    s.style.left=Math.random()*95+"vw";s.style.animationDelay=Math.random()*.7+"s";
+    document.body.appendChild(s);setTimeout(()=>s.remove(),3400);
+  }
+}
+function mirror(face,title,text){
+  return `<section class="mirror"><div class="face">${face}</div><h1>${title}</h1><p id="say">${text}</p></section>`;
+}
+function show(html){app.innerHTML=html;run++;window.scrollTo(0,0)}
+function el(tag,text,cls,fn){const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;if(fn)e.onclick=()=>fn(e);return e}
+
+/* ---------- الرئيسية ---------- */
+function home(){
+  const n=Object.keys(done).length;
+  show(mirror("🪞","المرآة الذكية – أنا أستطيع",n===6?"أضأت المرآة كلها! شهادتك جاهزة 🎓":"مرحباً يا بطل! اختر مرحلة، وساعد أصحابنا ليقول كل منهم: أنا أستطيع.")
+   +`<div class="bar"><i style="width:${n/6*100}%"></i></div><div class="grid"></div>
+   <div class="center">${n===6?'<button class="main" id="cert">🎓 شهادتي</button> ':''}<button id="chat">💬 تحدّث مع المرآة</button></div>`);
+  STAGES.forEach((s,i)=>{
+    const b=el("button","","card stage"+(done[i]!==undefined?" done":""),()=>intro(i));
+    b.innerHTML=`<b>${s.icon}</b><h3>${i+1}. ${s.cat}</h3><span>${done[i]!==undefined?"✅ "+s.badge+" · "+done[i]+" نقطة":"▶ العب مع "+s.name}</span>`;
+    $(".grid").appendChild(b);
+  });
+  $("#chat").onclick=chat;
+  if(n===6)$("#cert").onclick=certificate;
+}
+
+/* ---------- المرحلة ---------- */
+let cur,pts,mistakes;
+function intro(i){
+  cur=i;pts=0;mistakes=0;const s=STAGES[i];
+  show(mirror(s.icon,"قصة "+s.name,s.story)+`<div class="card center"><h3>كيف تظن أن ${s.name} يشعر؟</h3><div class="chips"></div><p class="fb"></p></div>`);
+  ["😢 حزين","😟 قلق","😶 وحيد","😤 محبط"].forEach(m=>$(".chips").appendChild(el("button",m,"",b=>{
+    app.querySelectorAll(".chips button").forEach(x=>x.disabled=true);b.classList.add("ok");
+    $(".fb").textContent=`🤖 المرآة: ربما يشعر بأنه ${m.split(" ")[1]} فعلاً. المشاعر تختلف، والمهم أن نسأله ونصغي إليه.`;
+    $(".card").appendChild(el("button","ابدأ التحدي ◀","main",challenge));
+  })));
+}
+function gain(p){pts+=p;score+=p;header();beep(true)}
+function good(msg){gain(10);fb("✅ "+(msg||rand(["أحسنت!","رائع!","اختيار موفق!","أنت تستطيع!"])),"var(--ok)")}
+function bad(btn,msg){
+  mistakes++;beep(false);
+  if(btn){btn.classList.add("no");setTimeout(()=>btn.classList.remove("no"),600)}
+  fb("💡 "+(msg||"فكّر مرة أخرى، المحاولة جزء من التعلم."),"var(--gold)");
+}
+function fb(t,c){const f=$(".fb");f.textContent=t;f.style.color=c}
+function next(label,fn){
+  const d=el("div","","center");d.appendChild(el("button",label,"main",fn));$("#game").appendChild(d);
+  d.scrollIntoView({block:"nearest"});
+}
+const finishChallenge=()=>next("إلى الأسئلة ◀",()=>question(0));
+
+function challenge(){
+  const s=STAGES[cur];
+  show(mirror(s.icon,s.title,s.help)+`<div class="card" id="game"><div id="area"></div><p class="fb"></p></div>`);
+  GAMES[s.type](s,$("#area"));
+}
+const GAMES={
+ pick(s,area){
+  let left=s.items.filter(x=>x[1]).length;const box=el("div","","chips");area.appendChild(box);
+  shuffle(s.items).forEach(([t,ok])=>box.appendChild(el("button",t,"",b=>{
+    if(!ok)return bad(b,"هذا لا يدعمه. ابحث عمّن يمنحه الأمان.");
+    b.disabled=true;b.classList.add("ok");good();
+    if(--left===0){box.querySelectorAll("button").forEach(x=>x.disabled=true);finishChallenge()}
+  })));
+ },
+ order(s,area){
+  let n=0;const list=el("div","","opts"),box=el("div","","chips");area.append(box,list);
+  let mix=shuffle(s.items);if(mix[0]===s.items[0])mix.push(mix.shift());
+  mix.forEach(t=>box.appendChild(el("button",t,"",b=>{
+    if(t!==s.items[n])return bad(b,"ليست هذه الخطوة التالية، فكّر: ماذا يأتي أولاً؟");
+    b.remove();list.appendChild(el("div",(++n)+". "+t,"card ok"));good();
+    if(n===s.items.length)finishChallenge();
+  })));
+ },
+ match(s,area){
+  let chosen=null,n=0;const cols=el("div","","cols"),a=el("div","","opts"),b=el("div","","opts");cols.append(a,b);area.appendChild(cols);
+  shuffle(s.items).forEach(p=>a.appendChild(el("button",p[0],"",x=>{
+    a.querySelectorAll("button").forEach(y=>y.classList.remove("sel"));x.classList.add("sel");chosen={p,x};fb("الآن اختر الحل المناسب.","var(--soft)");
+  })));
+  shuffle(s.items).forEach(p=>b.appendChild(el("button",p[1],"",x=>{
+    if(!chosen)return fb("👈 اختر العائق أولاً.","var(--gold)");
+    if(chosen.p!==p)return bad(x);
+    [x,chosen.x].forEach(e=>{e.disabled=true;e.classList.remove("sel");e.classList.add("ok")});chosen=null;good();
+    if(++n===s.items.length)finishChallenge();
+  })));
+ },
+ memory(s,area){
+  let open=[],found=0,lock=false;const grid=el("div","","mem");area.appendChild(grid);
+  const cards=shuffle(s.items.flatMap((p,k)=>[{t:p[0],k},{t:p[1],k}]));
+  cards.forEach(c=>grid.appendChild(el("button","❓","",b=>{
+    if(lock||open.some(o=>o.b===b))return;
+    b.textContent=c.t;b.classList.add("sel");open.push({b,c});
+    if(open.length<2)return;
+    const [x,y]=open;
+    if(x.c.k===y.c.k){
+      [x.b,y.b].forEach(e=>{e.classList.remove("sel");e.classList.add("ok");e.disabled=true});open=[];good();
+      if(++found===s.items.length)finishChallenge();
+    }else{
+      lock=true;beep(false);fb("💡 تذكّر أماكن البطاقات وحاول مجدداً.","var(--gold)");
+      setTimeout(()=>{[x.b,y.b].forEach(e=>{e.textContent="❓";e.classList.remove("sel")});open=[];lock=false},1000);
+    }
+  })));
+ },
+ bubbles(s,area){
+  let left=s.items.filter(x=>x[1]).length;const box=el("div","","chips");area.appendChild(box);
+  shuffle(s.items).forEach(([t,ok],i)=>{
+    const b=el("button",t,"bubble",x=>{
+      if(!ok)return bad(x,"هذه الكلمة تجرح. اختر كلمة ترحّب.");
+      x.disabled=true;x.classList.add("ok");good();
+      if(--left===0){box.querySelectorAll("button").forEach(y=>y.disabled=true);finishChallenge()}
+    });
+    b.style.animationDelay=(i*.3)+"s";box.appendChild(b);
+  });
+ },
+ path(s,area){
+  let n=0;
+  const draw=()=>{
+    area.innerHTML="";
+    area.appendChild(el("div",s.items.map((_,i)=>i<n?"🟢":i===n?"🚶":"⚪").join("")+"🏡","path"));
+    if(n===s.items.length){area.appendChild(el("h3","وصل عمر إلى بر الأمان! 🏡","center"));return finishChallenge()}
+    const [q,opts,c]=s.items[n];area.appendChild(el("h3",q,"center"));
+    const box=el("div","","opts");area.appendChild(box);
+    opts.forEach((o,i)=>box.appendChild(el("button",o,"",b=>{
+      if(i!==c)return bad(b,"هذا الطريق غير آمن. جرّب الآخر.");
+      n++;good();draw();
+    })));
+  };draw();
+ }
+};
+
+function question(k){
+  const s=STAGES[cur],[q,opts,c,why]=s.qs[k];let first=true;
+  show(mirror("🤔",`السؤال ${k+1} من ${s.qs.length}`,q)+`<div class="card" id="game"><div class="opts"></div><p class="fb"></p></div>`);
+  shuffle(opts.map((t,i)=>({t,i}))).forEach(o=>$(".opts").appendChild(el("button",o.t,"",b=>{
+    if(o.i!==c){first=false;b.disabled=true;return bad(b)}
+    app.querySelectorAll(".opts button").forEach(x=>x.disabled=true);b.classList.add("ok");
+    gain(first?20:10);fb("✅ "+why,"var(--ok)");
+    next(k+1<s.qs.length?"السؤال التالي ◀":"الحلول والمكافأة 🎁",()=>k+1<s.qs.length?question(k+1):reward());
+  })));
+}
+
+function reward(){
+  const s=STAGES[cur];
+  const stars=mistakes===0?3:mistakes<=3?2:1;
+  pts+=stars*10;score+=stars*10;
+  /* عند إعادة مرحلة نحتفظ بأفضل نتيجة فقط */
+  const old=done[cur]||0,best=Math.max(old,pts);
+  score=score-pts-old+best;done[cur]=best;header();confetti();beep(true);
+  const nextI=STAGES.findIndex((_,i)=>done[i]===undefined);
+  show(mirror("🏆",s.cheer,`${"⭐".repeat(stars)}<br>حصلت على ${s.badge} و${pts} نقطة`)
+   +`<div class="card"><h3>حلول إيجابية تأخذها معك</h3><ul>${s.sols.map(x=>`<li>${x}</li>`).join("")}</ul></div>
+   <div class="card center"><h3>${s.name} يقول الآن:</h3><h2>«أنا أستطيع!» 💪</h2></div>
+   <div class="center" id="game"></div>`);
+  if(nextI>=0)next("المرحلة التالية ◀",()=>intro(nextI));else next("🎓 استلم شهادتك",certificate);
+  next("🗺️ خريطة المراحل",home);
+  window.scrollTo(0,0);
+}
+
+function certificate(){
+  show(mirror("🎓","أنت سفير «أنا أستطيع»",`أنهيت المراحل الست وجمعت ${score} نقطة!`)
+  +`<div class="card cert"><h2>شهادة تقدير</h2><p>تُمنح إلى</p><h2 id="who">البطل المتعاون</h2>
+   <p>لمشاركته في مبادرة «معاً في كل خطوة»<br>مدرسة جميل شاكر الثانوية للبنين</p><p>${STAGES.map(s=>s.badge).join(" · ")}</p></div>
+   <div class="card noprint"><label for="nm">اكتب اسمك على الشهادة (اختياري):</label><input id="nm" maxlength="40">
+   <h3 style="margin-top:12px">اختر وعدك:</h3><div class="chips" id="pl"></div><p class="fb"></p>
+   <div class="center"><button id="print">🖨️ طباعة الشهادة</button> <button class="main" id="again">🔄 إعادة اللعب</button></div></div>`);
+  $("#nm").oninput=e=>$("#who").textContent=e.target.value.trim()||"البطل المتعاون";
+  ["أرحّب بكل طالب جديد","لا أسخر من أحد","أساعد وأطلب المساعدة"].forEach(p=>$("#pl").appendChild(el("button",p,"",b=>{
+    app.querySelectorAll("#pl button").forEach(x=>x.classList.remove("ok"));b.classList.add("ok");fb("🤝 وعدك: "+p,"var(--ok)");
+  })));
+  $("#print").onclick=()=>{try{window.print()}catch(e){fb("استخدم أمر الطباعة من المتصفح.","var(--gold)")}};
+  $("#again").onclick=reset;confetti();
+}
+
+/* ---------- الذكاء الاصطناعي المحاكى ---------- */
+const norm=t=>t.replace(/[\u064B-\u0652ـ]/g,"").replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي");
+const RULES=[
+ [["انتحر","انتحار","اموت","الموت","اقتل","اوذي نفسي","ااذي نفسي","اذي نفسي","ما بدي اعيش","لا اريد ان اعيش"],"أنا قلقة عليك، وسلامتك مهمة جداً. أنا لعبة ولا أكفي وحدي: أخبر الآن شخصاً بالغاً قريباً منك (أحد أهلك أو المرشد أو معلمك) ولا تبقَ وحدك. وإن كنت في خطر فاتصل بالطوارئ فوراً."],
+ [["يضربني","ضربني","يعنفني","تحرش","يلمسني","يهددني","خطر"],"ما يحدث ليس ذنبك. من حقك أن تكون آمناً. أخبر فوراً بالغاً تثق به أو المرشد التربوي، وعند الخطر اتصل بالطوارئ."],
+ [["مخدر","حبوب","ادمان","دخان"],"قل «لا» وابتعد، وأخبر بالغاً تثق به. طلب المساعدة شجاعة وليس وشاية."],
+ [["حزين","زعلان","ابكي","فقدت","مشتاق"],"أنا أسمعك. الحزن شعور طبيعي. من الشخص الذي ترتاح للحديث معه؟ جرّب أن تخبره اليوم."],
+ [["وحيد","لوحدي","اصدقاء","صديق"],"الشعور بالوحدة صعب. ابدأ بخطوة صغيرة: تحية لزميل، أو انضمام لنشاط في المدرسة."],
+ [["خايف","خائف","قلق","متوتر","امتحان"],"خذ نفساً عميقاً: شهيق 4 ثوانٍ ثم زفير 6، وكررها ثلاث مرات. ثم قسّم مشكلتك إلى خطوات صغيرة."],
+ [["تنمر","يسخر","يضحكون"],"لا أحد يستحق السخرية. لا ترد بالعنف، وأخبر معلماً أو المرشد."],
+ [["فشل","لا استطيع","ما بقدر","غبي","صعب"],"قلها معي: لا أستطيع… بعد! كل مهارة تبدأ بمحاولات. ما أصغر خطوة تقدر عليها الآن؟"],
+ [["موهبه","ارسم","برمج","اختراع","احب"],"جميل! الاهتمام بداية الموهبة. خصص لها 20 دقيقة اليوم وشارك ما تصنعه."],
+ [["سعيد","فرحان","مبسوط","نجحت"],"فرحتني! شارك فرحتك مع من تحب، وتذكّر ما الذي ساعدك على النجاح."],
+ [["شكرا","يعطيك"],"العفو يا بطل! أنت تستطيع 💙"]
+];
+function reply(t){
+  const n=norm(t),r=RULES.find(([keys])=>keys.some(k=>n.includes(norm(k))));
+  return r?r[1]:"شكراً لأنك شاركتني. أنا مرآة محاكية وقد لا أفهم كل شيء. صف لي شعورك بكلمة مثل: حزين، خائف، وحيد، سعيد. وللأمور المهمة تحدّث مع شخص بالغ تثق به.";
+}
+function chat(){
+  show(mirror("🤖","تحدّث مع المرآة","كيف تشعر اليوم؟ اختر أو اكتب. لا تكتب اسمك أو معلومات خاصة.")
+   +`<div class="card"><div class="chips"></div><form class="row"><input id="msg" placeholder="اكتب هنا…" aria-label="رسالتك" maxlength="200"><button class="main">إرسال</button></form><p class="fb"></p></div>`);
+  const send=t=>{
+    const id=run,say=$("#say");say.textContent="… المرآة تفكر";
+    setTimeout(()=>{if(id===run)say.textContent=reply(t)},400);
+  };
+  ["أنا حزين","أنا خائف","أشعر أني وحيد","لا أستطيع","أنا سعيد"].forEach(t=>$(".chips").appendChild(el("button",t,"",()=>send(t))));
+  $("form").onsubmit=e=>{e.preventDefault();const v=$("#msg").value.trim();if(v){send(v);$("#msg").value=""}else fb("اكتب رسالة أولاً.","var(--gold)")};
+}
+
+/* ---------- الأزرار العامة ---------- */
+function reset(){score=0;done={};header();home()}
+const resetBtn=document.getElementById("resetBtn");let armed=0;
+resetBtn.onclick=()=>{
+  if(armed){clearTimeout(armed);armed=0;resetBtn.textContent="🔄 إعادة اللعب";return reset()}
+  resetBtn.textContent="⚠️ اضغط للتأكيد";
+  armed=setTimeout(()=>{armed=0;resetBtn.textContent="🔄 إعادة اللعب"},3000);
+};
+/* مغادرة مرحلة قبل إنهائها لا تحتسب نقاطها */
+document.getElementById("homeBtn").onclick=()=>{score=Object.values(done).reduce((a,b)=>a+b,0);header();home()};
+document.getElementById("soundBtn").onclick=e=>{sound=!sound;e.currentTarget.textContent=sound?"🔊":"🔇"};
+home();
+</script>
+</body>
+</html>
