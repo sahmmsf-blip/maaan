@@ -1,0 +1,1593 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>ساحة الظهيرة · ١٥ نقطة</title>
+<style>
+:root {
+  --bg: #060c18;
+  --ink: #eef3ff;
+  --gold: #f2c96b;
+  --gold-soft: rgba(242, 201, 107, 0.24);
+  --card: rgba(11, 19, 36, 0.92);
+  --line: rgba(242, 201, 107, 0.34);
+  --good: #6ee7b7;
+  --warn: #fbbf24;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Tahoma, "Segoe UI", Arial, sans-serif;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#glCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+}
+
+/* Top HUD bar */
+.top-wrap {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  z-index: 15;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.hud-box {
+  pointer-events: auto;
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  background: rgba(10, 18, 35, 0.85);
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  padding: 8px 16px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.48);
+  backdrop-filter: blur(10px);
+}
+
+.timer {
+  font-variant-numeric: tabular-nums;
+  font-weight: bold;
+  color: #e6eefc;
+  font-size: 15px;
+  text-align: right;
+}
+
+.counter {
+  font-weight: bold;
+  color: #ffffff;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  letter-spacing: 0.3px;
+}
+
+.counter .star {
+  color: var(--gold);
+  font-size: 15px;
+}
+
+.npc-label {
+  color: var(--gold);
+  font-weight: bold;
+  font-size: 13.5px;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bar-track {
+  width: 100%;
+  max-width: 720px;
+  height: 4px;
+  margin: 0 auto;
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #d89e34, #f6d07a);
+  transition: width 0.32s ease;
+}
+
+/* Circular icon buttons */
+.circle-btn {
+  position: fixed;
+  z-index: 16;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: rgba(12, 21, 40, 0.86);
+  border: 1.5px solid var(--line);
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.48);
+  backdrop-filter: blur(8px);
+  font-size: 18px;
+  transition: transform 0.14s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.circle-btn:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.circle-btn:active {
+  transform: scale(0.93);
+}
+
+#btnReset {
+  top: 74px;
+  left: 14px;
+}
+
+#btnCustom {
+  top: 74px;
+  right: 14px;
+  font-size: 16px;
+}
+
+#btnAudio {
+  bottom: 18px;
+  left: 14px;
+}
+
+/* Virtual touch joystick bottom center */
+#joyZone {
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 118px;
+  height: 118px;
+  border-radius: 50%;
+  background: rgba(12, 21, 40, 0.48);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  z-index: 15;
+  touch-action: none;
+  display: grid;
+  place-items: center;
+}
+
+#joyKnob {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, rgba(246, 208, 122, 0.9), rgba(216, 158, 52, 0.58));
+  border: 1.5px solid rgba(255, 255, 255, 0.48);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+  transform: translate(0px, 0px);
+}
+
+/* Stacked action buttons bottom right: تفاعل above قفز */
+.action-stack {
+  position: fixed;
+  bottom: 18px;
+  right: 14px;
+  z-index: 16;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.act-btn {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: rgba(12, 22, 42, 0.88);
+  border: 1.5px solid var(--line);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: bold;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.52);
+  backdrop-filter: blur(8px);
+  transition: transform 0.14s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.act-btn:active:not(:disabled) {
+  transform: scale(0.94);
+}
+
+.act-btn.ready {
+  border-color: var(--gold);
+  color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(242, 201, 107, 0.24), 0 10px 26px rgba(0, 0, 0, 0.58);
+}
+
+.act-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.jump-btn {
+  width: 64px;
+  height: 64px;
+  font-size: 13px;
+}
+
+/* Toast notification */
+#toast {
+  position: fixed;
+  top: 128px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(11, 22, 42, 0.94);
+  border: 1.5px solid var(--gold);
+  color: #ffffff;
+  padding: 8px 18px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: bold;
+  z-index: 25;
+  opacity: 0;
+  transition: opacity 0.24s ease;
+  pointer-events: none;
+  white-space: nowrap;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.52);
+}
+
+#toast.show {
+  opacity: 1;
+}
+
+/* Character Customizer Drawer */
+#customDrawer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 35;
+  background: linear-gradient(180deg, rgba(12, 21, 40, 0.96), rgba(7, 13, 26, 0.99));
+  border-top: 1.5px solid var(--line);
+  border-radius: 24px 24px 0 0;
+  padding: 16px 18px 24px;
+  max-height: 68vh;
+  overflow-y: auto;
+  display: none;
+  box-shadow: 0 -16px 50px rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(14px);
+}
+
+#customDrawer.open {
+  display: block;
+}
+
+.drawer-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.drawer-head b {
+  color: var(--gold);
+  font-size: 16px;
+}
+
+.close-drawer {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--line);
+  color: #ffffff;
+  border-radius: 999px;
+  padding: 5px 14px;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.sec-title {
+  color: #cdd8ed;
+  font-size: 13px;
+  margin: 10px 0 7px;
+  text-align: right;
+}
+
+.pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pill {
+  background: rgba(16, 28, 52, 0.88);
+  border: 1.5px solid rgba(255, 255, 255, 0.18);
+  color: #e4ecfa;
+  border-radius: 999px;
+  padding: 7px 14px;
+  font: inherit;
+  font-size: 12.5px;
+  cursor: pointer;
+}
+
+.pill.active {
+  border-color: var(--gold);
+  color: var(--gold);
+  background: rgba(242, 201, 107, 0.17);
+  font-weight: bold;
+}
+
+.swatch-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+  padding: 4px 0;
+}
+
+.swatch {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  cursor: pointer;
+  transition: transform 0.14s ease, border-color 0.14s ease;
+}
+
+.swatch.active {
+  border-color: var(--gold);
+  transform: scale(1.14);
+  box-shadow: 0 0 0 2px rgba(242, 201, 107, 0.35);
+}
+
+/* Problem & Choice Modal */
+#modalBackdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(4, 9, 18, 0.74);
+  backdrop-filter: blur(6px);
+  z-index: 40;
+  display: none;
+  place-items: center;
+  padding: 16px;
+}
+
+#modalBackdrop.open {
+  display: grid;
+}
+
+.card {
+  width: min(560px, 100%);
+  background: var(--card);
+  border: 1.5px solid var(--line);
+  border-radius: 22px;
+  padding: 20px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.78);
+  max-height: 85vh;
+  overflow-y: auto;
+}
+
+.tag {
+  display: inline-block;
+  background: var(--gold-soft);
+  border: 1px solid var(--line);
+  color: var(--gold);
+  border-radius: 999px;
+  padding: 3px 11px;
+  font-size: 11.5px;
+  margin-bottom: 8px;
+}
+
+.card h2 {
+  margin: 0 0 8px;
+  font-size: 20px;
+  color: #ffffff;
+}
+
+.card p {
+  margin: 0 0 14px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: #d6e0f3;
+}
+
+.opts {
+  display: grid;
+  gap: 8px;
+}
+
+.opt {
+  text-align: right;
+  background: rgba(22, 36, 64, 0.9);
+  border: 1.5px solid rgba(255, 255, 255, 0.15);
+  color: var(--ink);
+  border-radius: 14px;
+  padding: 12px 14px;
+  font: inherit;
+  font-size: 13.5px;
+  line-height: 1.5;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.opt:hover {
+  border-color: var(--gold);
+  background: rgba(32, 50, 86, 0.96);
+}
+
+.primary-btn {
+  width: 100%;
+  margin-top: 10px;
+  background: linear-gradient(135deg, #e5b754, #b98225);
+  color: #18140c;
+  font-weight: bold;
+  border: none;
+  border-radius: 14px;
+  padding: 12px 16px;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+/* End Overlay */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at 50% 35%, rgba(20, 34, 62, 0.92), rgba(5, 10, 20, 0.97));
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  text-align: center;
+}
+
+.overlay.hidden {
+  display: none;
+}
+
+.end-box {
+  width: min(500px, 100%);
+  background: rgba(11, 20, 38, 0.94);
+  border: 1.5px solid var(--line);
+  border-radius: 24px;
+  padding: 26px 22px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.78);
+}
+
+.end-box h1 {
+  margin: 6px 0 10px;
+  font-size: 26px;
+  color: var(--gold);
+}
+
+.end-box p {
+  margin: 0 0 18px;
+  font-size: 14px;
+  line-height: 1.75;
+  color: #d4def0;
+}
+</style>
+</head>
+<body>
+<a href="index.html" style="position:fixed;bottom:84px;left:12px;z-index:60;background:rgba(10,18,35,.86);color:#f2c96b;border:1.5px solid rgba(242,201,107,.36);border-radius:999px;padding:6px 12px;font:bold 12px Tahoma,Arial,sans-serif;text-decoration:none;line-height:1.5">↩ الألعاب<br><span style="font-weight:normal;color:#dfe6f5;font-size:10.5px">من عمل أمجد عطا الله · السابع ب</span></a>
+
+<canvas id="glCanvas"></canvas>
+
+<!-- Top HUD Bar -->
+<div class="top-wrap">
+  <div class="hud-box">
+    <div class="timer" id="timer">02:00</div>
+    <div class="counter"><span id="pts">0/15</span><span class="star">✦</span></div>
+    <div class="npc-label" id="npcLabel">مجهول</div>
+  </div>
+  <div class="bar-track"><div class="bar-fill" id="barFill"></div></div>
+</div>
+
+<!-- Circular Utility Buttons -->
+<button type="button" class="circle-btn" id="btnReset" title="إعادة" aria-label="إعادة">↻</button>
+<button type="button" class="circle-btn" id="btnCustom" title="تخصيص الشخصية" aria-label="تخصيص الشخصية">👤</button>
+<button type="button" class="circle-btn" id="btnAudio" title="الصوت" aria-label="الصوت">♪</button>
+
+<!-- Bottom Center Virtual Joystick -->
+<div id="joyZone" aria-label="عصا التحكم"><div id="joyKnob"></div></div>
+
+<!-- Bottom Right Action Buttons -->
+<div class="action-stack">
+  <button type="button" class="act-btn" id="btnInteract" disabled>تفاعل</button>
+  <button type="button" class="act-btn jump-btn" id="btnJump">قفز</button>
+</div>
+
+<!-- Toast Banner -->
+<div id="toast" role="status" aria-live="polite"></div>
+
+<!-- Character Customizer Drawer -->
+<div id="customDrawer" aria-label="تخصيص الشخصية">
+  <div class="drawer-head">
+    <b>تخصيص الشخصية</b>
+    <button type="button" class="close-drawer" id="closeDrawer">إغلاق</button>
+  </div>
+
+  <div class="sec-title">الهيكل</div>
+  <div class="pill-row" id="bodyPills">
+    <button type="button" class="pill" data-v="slim">نحيف</button>
+    <button type="button" class="pill active" data-v="medium">متوسط</button>
+    <button type="button" class="pill" data-v="wide">عريض</button>
+  </div>
+
+  <div class="sec-title">الشعر</div>
+  <div class="pill-row" id="hairPills">
+    <button type="button" class="pill active" data-v="short">قصير</button>
+    <button type="button" class="pill" data-v="medium">متوسط</button>
+    <button type="button" class="pill" data-v="braids">ضفائر</button>
+    <button type="button" class="pill" data-v="bun">كعكة</button>
+    <button type="button" class="pill" data-v="wavy">مموج</button>
+    <button type="button" class="pill" data-v="cap">غطاء رأس</button>
+  </div>
+
+  <div class="sec-title">لون الشعر</div>
+  <div class="swatch-row" id="hairSwatches"></div>
+
+  <div class="sec-title">لون البشرة</div>
+  <div class="swatch-row" id="skinSwatches"></div>
+
+  <div class="sec-title">لون الزي</div>
+  <div class="swatch-row" id="outfitSwatches"></div>
+</div>
+
+<!-- Problem & Choice Modal -->
+<div id="modalBackdrop" role="dialog" aria-modal="true">
+  <div class="card" id="modalCard"></div>
+</div>
+
+<!-- End Overlay -->
+<div class="overlay hidden" id="endOverlay">
+  <div class="end-box" id="endBox"></div>
+</div>
+
+<script>
+(() => {
+  const canvas = document.getElementById('glCanvas');
+  const gl = canvas.getContext('webgl', { antialias: true });
+  if (!gl) {
+    document.body.innerHTML = '<div style="padding:30px;color:#fff;text-align:center">المتصفح لا يدعم WebGL</div>';
+    return;
+  }
+
+  /* ---------------- Web Audio Synthesized SFX ---------------- */
+  let audioCtx = null;
+  let muted = false;
+
+  function ensureAudio() {
+    if (muted) return null;
+    try {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function playTone(freq, dur, type = 'sine', vol = 0.08, delay = 0) {
+    const ac = ensureAudio();
+    if (!ac) return;
+    try {
+      const now = ac.currentTime + delay;
+      const osc = ac.createOscillator();
+      const gain = ac.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(vol, now + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+      osc.connect(gain);
+      gain.connect(ac.destination);
+      osc.start(now);
+      osc.stop(now + dur + 0.03);
+    } catch (e) {
+      // Ignore audio errors
+    }
+  }
+
+  function sfxSolve() {
+    playTone(523.25, 0.14, 'triangle', 0.09, 0);
+    playTone(659.25, 0.14, 'triangle', 0.09, 0.11);
+    playTone(783.99, 0.24, 'sine', 0.10, 0.22);
+  }
+
+  function sfxRetry() {
+    playTone(280, 0.14, 'sawtooth', 0.05, 0);
+    playTone(230, 0.18, 'sawtooth', 0.05, 0.11);
+  }
+
+  function sfxJump() {
+    playTone(320, 0.11, 'sine', 0.06, 0);
+  }
+
+  function sfxClick() {
+    playTone(520, 0.08, 'triangle', 0.05, 0);
+  }
+
+  const btnAudio = document.getElementById('btnAudio');
+  btnAudio.onclick = () => {
+    muted = !muted;
+    btnAudio.style.opacity = muted ? '0.45' : '1';
+    btnAudio.textContent = muted ? '🔇' : '♪';
+    if (!muted) playTone(587.33, 0.12, 'sine', 0.07);
+  };
+
+  /* ---------------- WebGL Shaders & Mesh Builder ---------------- */
+  const vsSrc = `
+    attribute vec3 aPos;
+    attribute vec3 aCol;
+    uniform mat4 uMVP;
+    varying vec3 vCol;
+    void main() {
+      vCol = aCol;
+      gl_Position = uMVP * vec4(aPos, 1.0);
+    }
+  `;
+
+  const fsSrc = `
+    precision mediump float;
+    varying vec3 vCol;
+    void main() {
+      gl_FragColor = vec4(vCol, 1.0);
+    }
+  `;
+
+  function compileShader(type, src) {
+    const sh = gl.createShader(type);
+    gl.shaderSource(sh, src);
+    gl.compileShader(sh);
+    return sh;
+  }
+
+  const prog = gl.createProgram();
+  gl.attachShader(prog, compileShader(gl.VERTEX_SHADER, vsSrc));
+  gl.attachShader(prog, compileShader(gl.FRAGMENT_SHADER, fsSrc));
+  gl.linkProgram(prog);
+  gl.useProgram(prog);
+
+  const aPosLoc = gl.getAttribLocation(prog, 'aPos');
+  const aColLoc = gl.getAttribLocation(prog, 'aCol');
+  const uMVPLoc = gl.getUniformLocation(prog, 'uMVP');
+  const vBuf = gl.createBuffer();
+  const cBuf = gl.createBuffer();
+
+  let verts = [];
+  let cols = [];
+
+  function clearMesh() {
+    verts = [];
+    cols = [];
+  }
+
+  // Counter-clockwise quad emitted as two triangles with outward winding
+  function pushQuad(a, b, c, d, col) {
+    for (const pt of [a, b, c, a, c, d]) {
+      verts.push(pt[0], pt[1], pt[2]);
+      cols.push(col[0], col[1], col[2]);
+    }
+  }
+
+  function addBox(cx, cy, cz, sx, sy, sz, col) {
+    const x0 = cx - sx * 0.5, x1 = cx + sx * 0.5;
+    const y0 = cy - sy * 0.5, y1 = cy + sy * 0.5;
+    const z0 = cz - sz * 0.5, z1 = cz + sz * 0.5;
+    const shades = [1.0, 0.76, 0.92, 0.65, 0.90, 0.72];
+    const faces = [
+      [[x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]], // +Z front
+      [[x1, y0, z0], [x0, y0, z0], [x0, y1, z0], [x1, y1, z0]], // -Z back
+      [[x0, y1, z1], [x1, y1, z1], [x1, y1, z0], [x0, y1, z0]], // +Y top
+      [[x0, y0, z0], [x1, y0, z0], [x1, y0, z1], [x0, y0, z1]], // -Y bottom
+      [[x1, y0, z1], [x1, y0, z0], [x1, y1, z0], [x1, y1, z1]], // +X right
+      [[x0, y0, z0], [x0, y0, z1], [x0, y1, z1], [x0, y1, z0]]  // -X left
+    ];
+    for (let i = 0; i < 6; i++) {
+      const sh = shades[i];
+      pushQuad(faces[i][0], faces[i][1], faces[i][2], faces[i][3], [
+        Math.min(1, col[0] * sh),
+        Math.min(1, col[1] * sh),
+        Math.min(1, col[2] * sh)
+      ]);
+    }
+  }
+
+  function addRing(cx, cy, cz, radius, segs, thickness, col) {
+    for (let i = 0; i < segs; i++) {
+      const a0 = (i / segs) * Math.PI * 2;
+      const a1 = ((i + 1) / segs) * Math.PI * 2;
+      const midA = (a0 + a1) * 0.5;
+      const x = cx + Math.sin(midA) * radius;
+      const z = cz + Math.cos(midA) * radius;
+      const segLen = 2 * radius * Math.sin(Math.PI / segs) * 1.16;
+      addBox(x, cy, z, segLen, thickness, thickness, col);
+    }
+  }
+
+  function addDiamond(cx, cy, cz, size, col) {
+    addBox(cx, cy, cz, size, size * 1.35, size, col);
+  }
+
+  /* ---------------- Right-Handed Camera & Projection Math ---------------- */
+  function matMul(a, b) {
+    const o = new Float32Array(16);
+    for (let r = 0; r < 4; r++) {
+      for (let c = 0; c < 4; c++) {
+        o[c * 4 + r] =
+          a[r] * b[c * 4] +
+          a[4 + r] * b[c * 4 + 1] +
+          a[8 + r] * b[c * 4 + 2] +
+          a[12 + r] * b[c * 4 + 3];
+      }
+    }
+    return o;
+  }
+
+  function perspective(fov, aspect, near, far) {
+    const f = 1 / Math.tan(fov * 0.5);
+    const nf = 1 / (near - far);
+    return new Float32Array([
+      f / aspect, 0, 0, 0,
+      0, f, 0, 0,
+      0, 0, (far + near) * nf, -1,
+      0, 0, 2 * far * near * nf, 0
+    ]);
+  }
+
+  // Right-handed lookAt with explicit positive world up [0, 1, 0]
+  function lookAtUpright(eye, ctr, worldUp = [0, 1, 0]) {
+    // Forward direction from eye to target
+    let fx = ctr[0] - eye[0];
+    let fy = ctr[1] - eye[1];
+    let fz = ctr[2] - eye[2];
+    const fl = Math.hypot(fx, fy, fz) || 1;
+    fx /= fl;
+    fy /= fl;
+    fz /= fl;
+
+    // Right vector = normalize(forward x worldUp)
+    let rx = fy * worldUp[2] - fz * worldUp[1];
+    let ry = fz * worldUp[0] - fx * worldUp[2];
+    let rz = fx * worldUp[1] - fy * worldUp[0];
+    let rl = Math.hypot(rx, ry, rz);
+    if (rl < 1e-6) {
+      rx = 1; ry = 0; rz = 0;
+      rl = 1;
+    } else {
+      rx /= rl;
+      ry /= rl;
+      rz /= rl;
+    }
+
+    // Camera up vector = right x forward
+    const ux = ry * fz - rz * fy;
+    const uy = rz * fx - rx * fz;
+    const uz = rx * fy - ry * fx;
+
+    const dot = (ax, ay, az, bx, by, bz) => ax * bx + ay * by + az * bz;
+
+    return new Float32Array([
+      rx, ux, -fx, 0,
+      ry, uy, -fy, 0,
+      rz, uz, -fz, 0,
+      -dot(rx, ry, rz, eye[0], eye[1], eye[2]),
+      -dot(ux, uy, uz, eye[0], eye[1], eye[2]),
+       dot(fx, fy, fz, eye[0], eye[1], eye[2]),
+      1
+    ]);
+  }
+
+  /* ---------------- Character Customizer State ---------------- */
+  const hairPalette = [
+    { hex: '#f4f6fa', rgb: [0.95, 0.96, 0.98] },
+    { hex: '#233863', rgb: [0.14, 0.22, 0.39] },
+    { hex: '#8892a2', rgb: [0.53, 0.57, 0.64] },
+    { hex: '#4a2e1b', rgb: [0.29, 0.18, 0.11] },
+    { hex: '#14171f', rgb: [0.08, 0.09, 0.12] }
+  ];
+
+  const skinPalette = [
+    { hex: '#593722', rgb: [0.35, 0.22, 0.13] },
+    { hex: '#825333', rgb: [0.51, 0.33, 0.20] },
+    { hex: '#b58156', rgb: [0.71, 0.51, 0.34] },
+    { hex: '#dcb085', rgb: [0.86, 0.69, 0.52] },
+    { hex: '#f3d4b5', rgb: [0.95, 0.83, 0.71] }
+  ];
+
+  const outfitPalette = [
+    { hex: '#6d1d2b', rgb: [0.43, 0.11, 0.17] },
+    { hex: '#4a2c70', rgb: [0.29, 0.17, 0.44] },
+    { hex: '#25523b', rgb: [0.15, 0.32, 0.23] },
+    { hex: '#525a66', rgb: [0.32, 0.35, 0.40] },
+    { hex: '#1e325c', rgb: [0.12, 0.20, 0.36] }
+  ];
+
+  const player = {
+    x: 0,
+    y: 0,
+    z: 11.5,
+    vy: 0,
+    yaw: Math.PI, // Facing -Z (away from trailing camera into courtyard)
+    walkPhase: 0,
+    body: 'medium',
+    hair: 'short',
+    hairIdx: 3,
+    skinIdx: 3,
+    outfitIdx: 4
+  };
+
+  function buildSwatches(containerId, list, key) {
+    const wrap = document.getElementById(containerId);
+    wrap.innerHTML = '';
+    list.forEach((item, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'swatch' + (player[key] === idx ? ' active' : '');
+      btn.style.background = item.hex;
+      btn.onclick = () => {
+        player[key] = idx;
+        wrap.querySelectorAll('.swatch').forEach(s => s.classList.remove('active'));
+        btn.classList.add('active');
+        sfxClick();
+      };
+      wrap.appendChild(btn);
+    });
+  }
+
+  buildSwatches('hairSwatches', hairPalette, 'hairIdx');
+  buildSwatches('skinSwatches', skinPalette, 'skinIdx');
+  buildSwatches('outfitSwatches', outfitPalette, 'outfitIdx');
+
+  document.querySelectorAll('#bodyPills .pill').forEach(btn => {
+    btn.onclick = () => {
+      document.querySelectorAll('#bodyPills .pill').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      player.body = btn.dataset.v;
+      sfxClick();
+    };
+  });
+
+  document.querySelectorAll('#hairPills .pill').forEach(btn => {
+    btn.onclick = () => {
+      document.querySelectorAll('#hairPills .pill').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      player.hair = btn.dataset.v;
+      sfxClick();
+    };
+  });
+
+  const drawer = document.getElementById('customDrawer');
+  document.getElementById('btnCustom').onclick = () => {
+    drawer.classList.toggle('open');
+    sfxClick();
+  };
+  document.getElementById('closeDrawer').onclick = () => {
+    drawer.classList.remove('open');
+    sfxClick();
+  };
+
+  /* ---------------- 15 Marginalized / Overlooked Students ---------------- */
+  const students = [
+    {
+      name: 'طارق', group: 'ذوي الإعاقة الحركية', x: -8.5, z: 7.4,
+      shirt: [0.22, 0.56, 0.78], skin: [0.80, 0.62, 0.45], hair: [0.12, 0.14, 0.18],
+      problem: 'الرصيف المرتفع عند مدخل الساحة يعيق حركة كرسيّه، والطلاب يمرون دون تعديل الممر.',
+      choices: [
+        { label: 'أستدعي مشرف الساحة لوضع منحدر سهل وأسأل طارق عن المسار الأنسب له', good: true, fb: 'تهيئة الممر وسؤاله مباشرة يحفظان استقلاله ومشاركته.' },
+        { label: 'أدفعه بسرعة دون استئذان أو تعديل الممر', good: false, fb: 'التصرف دون سؤال قد يربكه، والممر يظل عائقاً لغيره.' },
+        { label: 'أقول له انتظر حتى تنتهي الفسحة', good: false, fb: 'تأجيل مشاركته يقصيه عن وقت الاستراحة مع زملائه.' }
+      ]
+    },
+    {
+      name: 'ليان', group: 'ضائقة مالية', x: -5.2, z: 3.5,
+      shirt: [0.74, 0.36, 0.44], skin: [0.88, 0.70, 0.54], hair: [0.28, 0.17, 0.10],
+      problem: 'تجلس بعيداً عن المقصف وقت الظهيرة وتتحجج بالشبع لأنها تخجل من قلة مصروفها.',
+      choices: [
+        { label: 'أشاركها بطاقة دعم غذائي هادئة وسريّة دون لفت أنظار أحد', good: true, fb: 'السرية والاحترام يحفظان كرامتها دون إحراج.' },
+        { label: 'أسألها بصوت عالٍ أمام الجميع لماذا لا تشتري طعاماً', good: false, fb: 'السؤال العلني يسبب إحراجاً شديداً للطالب.' },
+        { label: 'أتركها وحدها وأكتفي بالمشاهدة', good: false, fb: 'الحياد السلبي يبقيها وحيدة في موقف محرج.' }
+      ]
+    },
+    {
+      name: 'كرم', group: 'يتعرض للتنمر', x: -2.6, z: -2.5,
+      shirt: [0.34, 0.66, 0.52], skin: [0.68, 0.49, 0.35], hair: [0.10, 0.11, 0.15],
+      problem: 'تتكرر عليه تعليقات ساخرة من مجموعة قرب المظلة بسبب صوته الهادئ، وهو يحاول تجاهلهم.',
+      choices: [
+        { label: 'أقف بجانبه بوضوح وأرفض السخرية وأبلّغ المرشد التربوي بالواقعة', good: true, fb: 'المساندة الآمنة والتبليغ المسؤول يوقفان الإساءة.' },
+        { label: 'أضحك مجاملة حتى لا أكون الهدف التالي', good: false, fb: 'الضحك المجامل يمنح المتنمر شعوراً بالقبول.' },
+        { label: 'أقول له: لا تهتم بهم، هذا أمر عادي', good: false, fb: 'التنمر المتكرر ليس أمراً عادياً ويحتاج دعماً حقيقياً.' }
+      ]
+    },
+    {
+      name: 'سلمى', group: 'خجولة جداً', x: 3.2, z: 6.8,
+      shirt: [0.58, 0.44, 0.78], skin: [0.84, 0.65, 0.48], hair: [0.18, 0.12, 0.08],
+      problem: 'تريد الانضمام لنشاط الرسم الجماعي لكن المجموعة تتحدث بصوت مرتفع فتتردد ولا تقترب.',
+      choices: [
+        { label: 'أعرّفها بهدوء على عضو أو اثنين ونبدأ بمهمة صغيرة مريحة لها', good: true, fb: 'البدء التدريجي والهادئ يمنح الخجول أماناً حقيقياً.' },
+        { label: 'أسحبها إلى وسط المجموعة وأطلب منها التحدث أمام الكل', good: false, fb: 'الإجبار المفاجئ يزيد توتر الشخص الخجول.' },
+        { label: 'أفترض أنها لا تحب الرسم وأتركها', good: false, fb: 'الخجل لا يعني عدم الرغبة في المشاركة.' }
+      ]
+    },
+    {
+      name: 'آدم', group: 'متفوق منعزل', x: 7.4, z: 4.2,
+      shirt: [0.25, 0.58, 0.72], skin: [0.56, 0.38, 0.27], hair: [0.09, 0.10, 0.13],
+      problem: 'يجلس وحده بكتاب علمي ويظن زملاؤه أنه متعالٍ، بينما يتمنى لو يشاركه أحد لعبة أو فكرة.',
+      choices: [
+        { label: 'أدعوه لمشاركة فريقه في تحدٍّ جماعي وأتعرّف إلى اهتماماته بعيداً عن الدرجات', good: true, fb: 'كسر الصورة النمطية يفتح باب الصداقة الحقيقية.' },
+        { label: 'أطلب منه حل واجباتي المدرسية مقابل الجلوس معه', good: false, fb: 'استغلال التفوق يعمّق العزلة ولا يبني علاقة متوازنة.' },
+        { label: 'أبتعد عنه لأنني أظنه لا يريد مخالطة أحد', good: false, fb: 'الافتراض المسبق يثبّت سوء الفهم.' }
+      ]
+    },
+    {
+      name: 'رعد', group: 'صعوبات تعلم', x: -9.2, z: -1.8,
+      shirt: [0.76, 0.56, 0.28], skin: [0.74, 0.54, 0.39], hair: [0.25, 0.16, 0.10],
+      problem: 'تاه في تعليمات مسابقة الساحة المكتوبة بسرعة ويخجل أن يسأل لئلا يُوصف بالبطء.',
+      choices: [
+        { label: 'أشرح له الخطوات واحدة تلو الأخرى بهدوء ووضوح دون استعجال', good: true, fb: 'تبسيط الخطوات ومنح الوقت المناسب يزيلان العائق.' },
+        { label: 'أقول له: اقرأ الورقة فهي واضحة جداً', good: false, fb: 'ما يبدو واضحاً للبعض قد يكون معقداً لمن يواجه صعوبة تعلم.' },
+        { label: 'أحل المهمة عنه بالكامل حتى ننتهي بسرعة', good: false, fb: 'الحل نيابة عنه يحرمه من تجربة النجاح بنفسه.' }
+      ]
+    },
+    {
+      name: 'نور', group: 'طالب جديد', x: 8.8, z: -1.5,
+      shirt: [0.78, 0.44, 0.58], skin: [0.89, 0.72, 0.56], hair: [0.42, 0.27, 0.15],
+      problem: 'انتقل للمدرسة حديثاً ولا يعرف أين تقع المكتبة أو غرفة النشاط أو من يرافقه.',
+      choices: [
+        { label: 'أرحب به وأصحبه في جولة تعريفية وأعرّفه على أصدقاء في الساحة', good: true, fb: 'الترحيب والتعريف يجعل البداية في مكان جديد أكثر طمأنينة.' },
+        { label: 'أشير بيدي من بعيد وأقول: هناك في الزاوية', good: false, fb: 'الإشارة السريعة لا تكفي لشخص لا يعرف المكان بعد.' },
+        { label: 'أسأله عن مدرسته القديمة وسبب نقله أمام الجميع', good: false, fb: 'الأسئلة الشخصية المفاجئة قد تسبب حرجاً.' }
+      ]
+    },
+    {
+      name: 'فراس', group: 'مختلف في الاهتمامات', x: -6.5, z: -7.5,
+      shirt: [0.54, 0.66, 0.35], skin: [0.64, 0.45, 0.32], hair: [0.14, 0.15, 0.18],
+      problem: 'يحب الفلك وصناعة النماذج الورقية بينما يركّز الباقون على كرة القدم فقط فيتعرض للوم.',
+      choices: [
+        { label: 'أحترم اهتمامه وأربط فكرته بنشاط الساحة ليجد مساحة تبرز موهبته', good: true, fb: 'تقدير الاختلاف يثري الفريق ويمنح كل شخص قيمة.' },
+        { label: 'أطلب منه ترك هوايته والاهتمام بالكرة مثل الجميع', good: false, fb: 'فرض التطابق يلغي التنوع الإبداعي.' },
+        { label: 'أتجاهل حديثه عندما يذكر الفلك', good: false, fb: 'تجاهل اهتمامات الآخر يبعده عن التفاعل.' }
+      ]
+    },
+    {
+      name: 'دانا', group: 'قليلة المشاركة الاجتماعية', x: 1.8, z: -7.8,
+      shirt: [0.68, 0.48, 0.36], skin: [0.78, 0.58, 0.42], hair: [0.20, 0.13, 0.09],
+      problem: 'دائماً تُنسى عند تقسيم الفرق الرياضية ولا يُنتبه لوجودها إلا متأخراً.',
+      choices: [
+        { label: 'أحرص منذ البداية على إشراكها في فريق له دور واضح ومناسب لها', good: true, fb: 'الإشراك المبكر والمنظم يمنع التهميش غير المقصود.' },
+        { label: 'أختارها في اللحظة الأخيرة بعد اكتمال الفرق', good: false, fb: 'الاختيار المتأخر يشعر الفرد بأنه فائض أو غير مرحّب به.' },
+        { label: 'أستبعدها من اللعبة تلقائياً حتى لا أتعبها', good: false, fb: 'الاستبعاد التلقائي يحرمها من حق المشاركة.' }
+      ]
+    },
+    {
+      name: 'مراد', group: 'ظروف أسرية ضاغطة', x: 6.2, z: -7.2,
+      shirt: [0.38, 0.48, 0.72], skin: [0.60, 0.42, 0.30], hair: [0.11, 0.12, 0.15],
+      problem: 'يبدو مرهقاً وساهماً اليوم ولا يريد الحديث عن ظروف بيته التي أرهقته الليلة الماضية.',
+      choices: [
+        { label: 'أعرض عليه مساندة هادئة وأقترح التحدث مع المرشد المدرسي بخصوصية وبدون ضغط', good: true, fb: 'الاحتواء دون ضغط أو فضول يحترم خصوصية الظرف الأسري.' },
+        { label: 'ألحّ عليه ليعرفني كل تفاصيل مشكلته في البيت', good: false, fb: 'الضغط لمعرفة الأسرار يزيد العبء على من يمر بظرف صعب.' },
+        { label: 'أقول إنه مهمل ولا يركز في يومه', good: false, fb: 'الحكم بالتقصير يغفل عن الأثر الحقيقي للضغط النفسي.' }
+      ]
+    },
+    {
+      name: 'شهد', group: 'حساسية صوتية وضوضاء', x: -3.5, z: 9.8,
+      shirt: [0.46, 0.68, 0.66], skin: [0.86, 0.68, 0.51], hair: [0.30, 0.19, 0.12],
+      problem: 'تتعب بشدة من صخب الصفارات والضجيج العالي قرب ملعب الساحة وتبحث عن ركن هادئ.',
+      choices: [
+        { label: 'أرافقها إلى ركن هادئ ومظلل وأحترم حاجتها للهدوء لبضع دقائق', good: true, fb: 'توفير بيئة هادئة يساعد على استعادة التوازن والراحة.' },
+        { label: 'أطلب منها الوقوف قرب مكبّر الصوت لتعتاد الضجيج', good: false, fb: 'التعرض المفاجئ للضوضاء الشديدة يزيد الإرهاق.' },
+        { label: 'أخبرها أنها تبالغ في الانزعاج', good: false, fb: 'التقليل من إحساس الشخص لا يحل المشكلة.' }
+      ]
+    },
+    {
+      name: 'يزن', group: 'يتحدث بلكنة مختلفة', x: 4.5, z: 9.6,
+      shirt: [0.72, 0.46, 0.32], skin: [0.72, 0.52, 0.37], hair: [0.15, 0.16, 0.20],
+      problem: 'يقلّد البعض طريقته في نطق بعض الكلمات ضاحكين فيتردد في الكلام أثناء النقاش.',
+      choices: [
+        { label: 'أنهي السخرية فوراً وأؤكد أن تنوّع اللهجات أمر طبيعي وجميل', good: true, fb: 'حماية حرية التعبير تحفظ ثقة الطالب بنفسه.' },
+        { label: 'أقلّد نطقه مازحاً لتلطيف الجو', good: false, fb: 'تقليد طريقة كلامه حتى لو بابتسامة قد يجرحه.' },
+        { label: 'أطلب منه أن يتكلم مثل البقية فقط', good: false, fb: 'محو الاختلاف اللغوي يضعف الانتماء.' }
+      ]
+    },
+    {
+      name: 'تالا', group: 'تعتمد على مساعدة بصرية', x: -10.2, z: 3.2,
+      shirt: [0.64, 0.38, 0.68], skin: [0.85, 0.66, 0.50], hair: [0.22, 0.14, 0.09],
+      problem: 'تواجه صعوبة في قراءة لوحة الإعلانات البعيدة تحت وهج شمس الظهيرة المباشر.',
+      choices: [
+        { label: 'أقرأ لها الإعلان بوضوح أو أساعدها للوصول إلى ظل مريح لقراءته', good: true, fb: 'تقديم مساعدة عملية ميسّرة يزيل العقبة فوراً.' },
+        { label: 'أقول لها إن اللوحة معلّقة أمام عينيها', good: false, fb: 'وجود الشيء في المكان لا يعني سهولة رؤيته للجميع.' },
+        { label: 'أتركها تحدّق في الشمس حتى تتبيّن الحروف', good: false, fb: 'إجهاد النظر تحت الشمس المباشرة غير مريح ومؤذٍ.' }
+      ]
+    },
+    {
+      name: 'هاني', group: 'عائد بعد غياب طويل', x: 10.1, z: 2.4,
+      shirt: [0.30, 0.62, 0.46], skin: [0.67, 0.48, 0.35], hair: [0.12, 0.13, 0.16],
+      problem: 'عاد للساحة بعد غياب بسبب وعكة صحية ويشعر أنه متأخر عن أخبار الأنشطة والفرق.',
+      choices: [
+        { label: 'أرحب بعودته بحفاوة وأطلعه على ما فاته بلطف وأشركه في نشاط خفيف', good: true, fb: 'الترحيب بالعودة وإشراكه بلطف يعيدان دمجه بسلاسة.' },
+        { label: 'أعاتبه على غيابه الطويل أمام زملائه', good: false, fb: 'العتاب العلني يثقل العودة بعد غياب صحي.' },
+        { label: 'أخبره أنه فاتته كل الفرص لهذا الأسبوع', good: false, fb: 'إغلاق الباب أمام العائد يكرّس الانقطاع.' }
+      ]
+    },
+    {
+      name: 'لمى', group: 'تفضل العمل الفردي أحياناً', x: 0.4, z: -10.2,
+      shirt: [0.76, 0.62, 0.30], skin: [0.82, 0.63, 0.47], hair: [0.34, 0.22, 0.13],
+      problem: 'تحب إنجاز جزء من المهمة بهدوء بمفردها أولاً ثم مشاركة النتيجة، بينما يضغط البعض للعمل الجماعي الفوري.',
+      choices: [
+        { label: 'أحترم أسلوبها ونرتّب خطة تجمع بين وقت عمل هادئ لها ومشاركة مع الفريق', good: true, fb: 'المرونة في أساليب العمل تتيح لكل فرد تقديم أفضل ما لديه.' },
+        { label: 'أخبرها أن العمل الفردي أنانية ولا ينفع هنا', good: false, fb: 'تفضيل الهدوء أو التركيز الفردي ليس أنانية.' },
+        { label: 'أجبرها على الكلام والعمل وسط الزحام رغماً عنها', good: false, fb: 'الضغط غير المراعي يقلل من جودة المشاركة.' }
+      ]
+    }
+  ];
+
+  const solved = new Array(students.length).fill(false);
+  let activeStudentIdx = -1;
+  let modalOpen = false;
+  let gameEnded = false;
+  let timeLeft = 120;
+
+  /* ---------------- 3D Upright Character & Courtyard Builder ---------------- */
+  // Characters stand upright along +Y: feet at y + 0, legs y+0..y+0.68, torso y+0.66..y+1.38, head y+1.40..y+1.92
+  function drawCharacter(x, y, z, yaw, opts, walkPhase = 0, isSolved = false) {
+    const cosY = Math.cos(yaw), sinY = Math.sin(yaw);
+    const boxRot = (lx, ly, lz, sx, sy, sz, col) => {
+      const wx = x + lx * cosY + lz * sinY;
+      const wy = y + ly;
+      const wz = z - lx * sinY + lz * cosY;
+      const rsx = Math.abs(sx * cosY) + Math.abs(sz * sinY);
+      const rsz = Math.abs(sx * sinY) + Math.abs(sz * cosY);
+      addBox(wx, wy, wz, rsx, sy, rsz, col);
+    };
+
+    const bodyScale = opts.body === 'slim' ? 0.82 : (opts.body === 'wide' ? 1.24 : 1.0);
+    const swing = Math.sin(walkPhase) * 0.22;
+
+    // Ground ring resting directly on the ground plane
+    const ringCol = isSolved ? [0.43, 0.91, 0.72] : [0.95, 0.79, 0.42];
+    addRing(x, y + 0.03, z, 0.62 * bodyScale, 18, 0.05, ringCol);
+
+    // Legs (bottom at y + 0.0)
+    boxRot(-0.14 * bodyScale, 0.34, swing * 0.6, 0.18 * bodyScale, 0.68, 0.22, [0.16, 0.22, 0.34]);
+    boxRot(0.14 * bodyScale, 0.34, -swing * 0.6, 0.18 * bodyScale, 0.68, 0.22, [0.16, 0.22, 0.34]);
+
+    // Torso
+    boxRot(0, 1.02, 0, 0.56 * bodyScale, 0.72, 0.34 * bodyScale, opts.shirt);
+
+    // Arms & hands
+    boxRot(-0.40 * bodyScale, 1.00, -swing * 0.5, 0.18 * bodyScale, 0.62, 0.20, opts.shirt);
+    boxRot(0.40 * bodyScale, 1.00, swing * 0.5, 0.18 * bodyScale, 0.62, 0.20, opts.shirt);
+    boxRot(-0.40 * bodyScale, 0.66, -swing * 0.5, 0.15 * bodyScale, 0.15, 0.16, opts.skin);
+    boxRot(0.40 * bodyScale, 0.66, swing * 0.5, 0.15 * bodyScale, 0.15, 0.16, opts.skin);
+
+    // Head on top of torso
+    const headY = 1.66;
+    boxRot(0, headY, 0, 0.52, 0.52, 0.52, opts.skin);
+
+    // Eyes on +Z front face
+    boxRot(-0.12, headY + 0.04, 0.265, 0.075, 0.085, 0.03, [0.05, 0.06, 0.09]);
+    boxRot(0.12, headY + 0.04, 0.265, 0.075, 0.085, 0.03, [0.05, 0.06, 0.09]);
+
+    // Hair / headwear styles on top of head
+    const hCol = opts.hair;
+    if (opts.hairStyle === 'cap') {
+      boxRot(0, headY + 0.24, 0.03, 0.56, 0.14, 0.62, hCol);
+    } else if (opts.hairStyle === 'bun') {
+      boxRot(0, headY + 0.27, 0, 0.54, 0.12, 0.54, hCol);
+      boxRot(0, headY + 0.36, -0.14, 0.22, 0.22, 0.22, hCol);
+    } else if (opts.hairStyle === 'braids') {
+      boxRot(0, headY + 0.27, 0, 0.55, 0.12, 0.55, hCol);
+      boxRot(-0.30, headY - 0.10, -0.05, 0.11, 0.55, 0.12, hCol);
+      boxRot(0.30, headY - 0.10, -0.05, 0.11, 0.55, 0.12, hCol);
+    } else if (opts.hairStyle === 'medium') {
+      boxRot(0, headY + 0.27, 0, 0.56, 0.14, 0.56, hCol);
+      boxRot(0, headY + 0.02, -0.27, 0.54, 0.42, 0.10, hCol);
+    } else if (opts.hairStyle === 'wavy') {
+      boxRot(0, headY + 0.28, 0, 0.58, 0.16, 0.58, hCol);
+      boxRot(-0.27, headY + 0.08, 0, 0.10, 0.28, 0.52, hCol);
+      boxRot(0.27, headY + 0.08, 0, 0.10, 0.28, 0.52, hCol);
+    } else {
+      boxRot(0, headY + 0.27, -0.02, 0.55, 0.12, 0.52, hCol);
+    }
+  }
+
+  function buildScene(t) {
+    clearMesh();
+
+    // Ground below (y <= 0)
+    addBox(0, -0.25, 0, 32, 0.5, 32, [0.16, 0.23, 0.33]);
+    addBox(0, 0.01, 0, 4.4, 0.03, 28, [0.22, 0.30, 0.42]);
+    addBox(0, 0.01, 0, 28, 0.03, 4.4, [0.22, 0.30, 0.42]);
+    addRing(0, 0.04, 0, 5.8, 32, 0.08, [0.26, 0.35, 0.48]);
+    addRing(0, 0.04, 0, 9.6, 36, 0.08, [0.24, 0.32, 0.44]);
+
+    // Central monument & orb above pedestal
+    addRing(0, 0.06, 0, 3.3, 28, 0.14, [0.26, 0.35, 0.48]);
+    addBox(0, 0.22, 0, 2.2, 0.44, 2.2, [0.14, 0.21, 0.32]);
+    addBox(0, 1.35, 0, 1.15, 1.85, 1.15, [0.12, 0.18, 0.28]);
+    addBox(0, 2.65 + Math.sin(t * 2.2) * 0.08, 0, 0.85, 0.85, 0.85, [0.97, 0.83, 0.49]);
+
+    // Courtyard benches
+    const benches = [
+      [-4.5, 0, 5.2], [4.5, 0, 5.2],
+      [-4.5, 0, -5.2], [4.5, 0, -5.2]
+    ];
+    for (const [bx, by, bz] of benches) {
+      addBox(bx, by + 0.32, bz, 2.2, 0.14, 0.72, [0.46, 0.30, 0.18]);
+      addBox(bx, by + 0.68, bz - 0.30, 2.2, 0.58, 0.12, [0.40, 0.26, 0.16]);
+      addBox(bx - 0.85, by + 0.16, bz, 0.14, 0.32, 0.65, [0.18, 0.22, 0.28]);
+      addBox(bx + 0.85, by + 0.16, bz, 0.14, 0.32, 0.65, [0.18, 0.22, 0.28]);
+    }
+
+    // Trees with trunks on ground and foliage above
+    const trees = [
+      [-12.5, -12.5], [12.5, -12.5], [-12.5, 12.5], [12.5, 12.5],
+      [0, -13.2], [-13.2, 0], [13.2, 0]
+    ];
+    for (const [tx, tz] of trees) {
+      addBox(tx, 0.9, tz, 0.55, 1.8, 0.55, [0.36, 0.23, 0.14]);
+      addBox(tx, 2.4, tz, 2.1, 1.5, 2.1, [0.17, 0.42, 0.31]);
+      addBox(tx, 3.3, tz, 1.45, 1.1, 1.45, [0.22, 0.50, 0.37]);
+    }
+
+    // Perimeter walls standing upright on ground
+    addBox(0, 1.2, -15.2, 31, 2.4, 0.5, [0.11, 0.17, 0.27]);
+    addBox(0, 1.2, 15.2, 31, 2.4, 0.5, [0.11, 0.17, 0.27]);
+    addBox(-15.2, 1.2, 0, 0.5, 2.4, 31, [0.10, 0.16, 0.25]);
+    addBox(15.2, 1.2, 0, 0.5, 2.4, 31, [0.10, 0.16, 0.25]);
+
+    // 15 Students standing upright with markers above their heads
+    for (let i = 0; i < students.length; i++) {
+      const st = students[i];
+      const isNear = i === activeStudentIdx;
+      const bob = isNear ? Math.sin(t * 6) * 0.06 : Math.sin(t * 1.8 + i) * 0.02;
+      const lookYaw = Math.atan2(player.x - st.x, player.z - st.z);
+
+      drawCharacter(st.x, bob, st.z, lookYaw, {
+        body: 'medium',
+        hair: st.hair,
+        hairStyle: i % 2 === 0 ? 'short' : 'medium',
+        skin: st.skin,
+        shirt: st.shirt
+      }, isNear ? t * 4 : 0, solved[i]);
+
+      if (!solved[i]) {
+        const mY = 2.46 + Math.sin(t * 3.2 + i) * 0.11;
+        const mSize = isNear ? 0.34 : 0.24;
+        addDiamond(st.x, mY, st.z, mSize, isNear ? [1.0, 0.86, 0.45] : [0.92, 0.74, 0.36]);
+      } else {
+        addBox(st.x, 2.38, st.z, 0.24, 0.24, 0.24, [0.43, 0.91, 0.72]);
+      }
+    }
+
+    // Customizable player character standing upright
+    drawCharacter(player.x, player.y, player.z, player.yaw, {
+      body: player.body,
+      hair: hairPalette[player.hairIdx].rgb,
+      hairStyle: player.hair,
+      skin: skinPalette[player.skinIdx].rgb,
+      shirt: outfitPalette[player.outfitIdx].rgb
+    }, player.walkPhase, false);
+
+    // Halo floating above player's head
+    const haloY = player.y + 2.26 + Math.sin(t * 3.5) * 0.03;
+    addRing(player.x, haloY, player.z, 0.36, 20, 0.055, [0.94, 0.78, 0.42]);
+  }
+
+  /* ---------------- Controls, HUD & Modal ---------------- */
+  const keys = {};
+  window.addEventListener('keydown', e => {
+    keys[e.code] = true;
+    if (e.code === 'Space') {
+      e.preventDefault();
+      triggerJump();
+    }
+    if (e.code === 'KeyE') {
+      e.preventDefault();
+      triggerInteract();
+    }
+  });
+  window.addEventListener('keyup', e => {
+    keys[e.code] = false;
+  });
+
+  // Virtual touch joystick: +1 right on screen, +1 up on screen (forward)
+  let joyScreenX = 0;
+  let joyScreenY = 0;
+  let joyActive = false;
+  let joyPointerId = null;
+  const joyZone = document.getElementById('joyZone');
+  const joyKnob = document.getElementById('joyKnob');
+  const maxJoyR = 36;
+
+  function updateJoy(clientX, clientY) {
+    const rect = joyZone.getBoundingClientRect();
+    const cx = rect.left + rect.width * 0.5;
+    const cy = rect.top + rect.height * 0.5;
+    let dx = clientX - cx;
+    let dy = clientY - cy;
+    const dist = Math.hypot(dx, dy);
+    if (dist > maxJoyR) {
+      dx = (dx / dist) * maxJoyR;
+      dy = (dy / dist) * maxJoyR;
+    }
+    joyKnob.style.transform = `translate(${dx}px, ${dy}px)`;
+    joyScreenX = dx / maxJoyR;
+    joyScreenY = -dy / maxJoyR;
+  }
+
+  joyZone.addEventListener('pointerdown', e => {
+    e.stopPropagation();
+    ensureAudio();
+    joyActive = true;
+    joyPointerId = e.pointerId;
+    joyZone.setPointerCapture(e.pointerId);
+    updateJoy(e.clientX, e.clientY);
+  });
+
+  joyZone.addEventListener('pointermove', e => {
+    if (!joyActive || e.pointerId !== joyPointerId) return;
+    updateJoy(e.clientX, e.clientY);
+  });
+
+  function endJoy(e) {
+    if (e.pointerId !== joyPointerId) return;
+    joyActive = false;
+    joyPointerId = null;
+    joyScreenX = 0;
+    joyScreenY = 0;
+    joyKnob.style.transform = 'translate(0px, 0px)';
+  }
+
+  joyZone.addEventListener('pointerup', endJoy);
+  joyZone.addEventListener('pointercancel', endJoy);
+
+  // Orbit camera on canvas drag
+  let camYaw = 0;
+  let camPitch = 0.36;
+  let dragActive = false;
+  let dragId = null;
+  let lastX = 0;
+  let lastY = 0;
+
+  canvas.addEventListener('pointerdown', e => {
+    if (modalOpen || gameEnded) return;
+    ensureAudio();
+    dragActive = true;
+    dragId = e.pointerId;
+    lastX = e.clientX;
+    lastY = e.clientY;
+  });
+
+  window.addEventListener('pointermove', e => {
+    if (!dragActive || e.pointerId !== dragId) return;
+    const dx = e.clientX - lastX;
+    const dy = e.clientY - lastY;
+    lastX = e.clientX;
+    lastY = e.clientY;
+    camYaw -= dx * 0.0065;
+    camPitch = Math.max(0.14, Math.min(0.85, camPitch + dy * 0.005));
+  });
+
+  window.addEventListener('pointerup', e => {
+    if (e.pointerId === dragId) dragActive = false;
+  });
+
+  function triggerJump() {
+    if (gameEnded || modalOpen) return;
+    if (player.y <= 0.001 && player.vy === 0) {
+      player.vy = 6.6;
+      sfxJump();
+    }
+  }
+
+  document.getElementById('btnJump').onclick = triggerJump;
+
+  const btnInteract = document.getElementById('btnInteract');
+  const npcLabel = document.getElementById('npcLabel');
+  const ptsEl = document.getElementById('pts');
+  const barFill = document.getElementById('barFill');
+  const timerEl = document.getElementById('timer');
+  const modalBackdrop = document.getElementById('modalBackdrop');
+  const modalCard = document.getElementById('modalCard');
+  const toastEl = document.getElementById('toast');
+
+  let toastTimer = null;
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 1800);
+  }
+
+  function getSolvedCount() {
+    return solved.filter(Boolean).length;
+  }
+
+  function updateHUD() {
+    const cnt = getSolvedCount();
+    ptsEl.textContent = `${cnt}/15`;
+    barFill.style.width = `${(cnt / 15) * 100}%`;
+
+    const mins = Math.floor(Math.max(0, timeLeft) / 60);
+    const secs = Math.floor(Math.max(0, timeLeft) % 60);
+    timerEl.textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+
+    if (activeStudentIdx >= 0) {
+      const st = students[activeStudentIdx];
+      npcLabel.textContent = `${st.name} · ${st.group}`;
+      btnInteract.disabled = solved[activeStudentIdx];
+      btnInteract.classList.toggle('ready', !solved[activeStudentIdx]);
+      btnInteract.textContent = solved[activeStudentIdx] ? 'تم الحل' : 'تفاعل';
+    } else {
+      npcLabel.textContent = 'مجهول';
+      btnInteract.disabled = true;
+      btnInteract.classList.remove('ready');
+      btnInteract.textContent = 'تفاعل';
+    }
+  }
+
+  function triggerInteract() {
+    if (gameEnded || modalOpen) return;
+    if (activeStudentIdx < 0 || solved[activeStudentIdx]) return;
+    sfxClick();
+    openProblemModal(activeStudentIdx);
+  }
+
+  btnInteract.onclick = triggerInteract;
+
+  function openProblemModal(idx) {
+    const st = students[idx];
+    modalOpen = true;
+    modalCard.innerHTML = `
+      <div class="tag">${st.group}</div>
+      <h2>${st.name}</h2>
+      <p>${st.problem}</p>
+      <div class="opts">
+        ${st.choices.map((ch, i) => `<button type="button" class="opt" data-i="${i}">${ch.label}</button>`).join('')}
+      </div>
+    `;
+
+    modalCard.querySelectorAll('.opt').forEach(btn => {
+      btn.onclick = () => {
+        const ch = st.choices[+btn.dataset.i];
+        if (ch.good) {
+          solved[idx] = true;
+          sfxSolve();
+          updateHUD();
+          showToast('+1 نقطة');
+          modalCard.innerHTML = `
+            <div class="tag" style="color:var(--good);border-color:rgba(110,231,183,.45);background:rgba(110,231,183,.14)">تم الحل · +1 نقطة</div>
+            <h2>أحسنت مع ${st.name}</h2>
+            <p>${ch.fb}</p>
+            <button type="button" class="primary-btn" id="closeWin">متابعة في الساحة</button>
+          `;
+          document.getElementById('closeWin').onclick = () => {
+            modalOpen = false;
+            modalBackdrop.classList.remove('open');
+            if (getSolvedCount() >= 15) finishGame(true);
+          };
+        } else {
+          sfxRetry();
+          modalCard.innerHTML = `
+            <div class="tag" style="color:var(--warn);border-color:rgba(251,191,36,.45);background:rgba(251,191,36,.14)">جرّب حلاً آخر</div>
+            <h2>فكّر في أثر هذا الخيار</h2>
+            <p>${ch.fb}</p>
+            <button type="button" class="primary-btn" id="retryChoice">العودة للخيارات</button>
+          `;
+          document.getElementById('retryChoice').onclick = () => openProblemModal(idx);
+        }
+      };
+    });
+
+    modalBackdrop.classList.add('open');
+  }
+
+  function finishGame(allDone) {
+    gameEnded = true;
+    modalOpen = false;
+    modalBackdrop.classList.remove('open');
+    const cnt = getSolvedCount();
+    const endBox = document.getElementById('endBox');
+    endBox.innerHTML = `
+      <div style="font-size:38px">${allDone ? '🌟' : '⏱️'}</div>
+      <h1>${allDone ? 'اكتملت النقاط الخمس عشرة!' : 'انتهى وقت الجولة'}</h1>
+      <p>جمعت <b>${cnt} / 15</b> نقطة في ساحة الظهيرة. كل خطوة راعت الكرامة والإنصاف جعلت الساحة أوسع وأكثر أماناً للجميع.</p>
+      <button type="button" class="primary-btn" id="playAgainBtn">العب مرة أخرى</button>
+    `;
+    document.getElementById('endOverlay').classList.remove('hidden');
+    document.getElementById('playAgainBtn').onclick = resetGame;
+  }
+
+  function resetGame() {
+    for (let i = 0; i < solved.length; i++) solved[i] = false;
+    player.x = 0;
+    player.y = 0;
+    player.z = 11.5;
+    player.vy = 0;
+    player.yaw = Math.PI;
+    player.walkPhase = 0;
+    camYaw = 0;
+    camPitch = 0.36;
+    timeLeft = 120;
+    gameEnded = false;
+    modalOpen = false;
+    modalBackdrop.classList.remove('open');
+    document.getElementById('endOverlay').classList.add('hidden');
+    updateHUD();
+    showToast('بدأت جولة جديدة');
+  }
+
+  document.getElementById('btnReset').onclick = () => {
+    sfxClick();
+    resetGame();
+  };
+
+  /* ---------------- Main Simulation & Upright WebGL Render Loop ---------------- */
+  let lastTime = performance.now();
+  let elapsed = 0;
+
+  function tick(now) {
+    const dt = Math.min(0.05, (now - lastTime) / 1000);
+    lastTime = now;
+    elapsed += dt;
+
+    // Upright third-person camera behind and slightly above player, looking at player's upper body
+    const camDist = 7.4;
+    const horizDist = Math.cos(camPitch) * camDist;
+    const eyeX = player.x + Math.sin(camYaw) * horizDist;
+    const eyeY = player.y + 1.55 + Math.sin(camPitch) * camDist;
+    const eyeZ = player.z + Math.cos(camYaw) * horizDist;
+    const targetX = player.x;
+    const targetY = player.y + 1.35;
+    const targetZ = player.z;
+
+    // Horizontal forward & screen-right in right-handed XZ plane
+    let fwdX = targetX - eyeX;
+    let fwdZ = targetZ - eyeZ;
+    const fwdLen = Math.hypot(fwdX, fwdZ) || 1;
+    fwdX /= fwdLen;
+    fwdZ /= fwdLen;
+
+    // right = forward x (0, 1, 0) = (-fwdZ, 0, fwdX)
+    const rightX = -fwdZ;
+    const rightZ = fwdX;
+
+    if (!gameEnded && !modalOpen) {
+      timeLeft = Math.max(0, timeLeft - dt);
+      if (timeLeft <= 0) {
+        finishGame(false);
+      }
+
+      let screenRight = joyScreenX;
+      let screenFwd = joyScreenY;
+      if (keys['KeyD'] || keys['ArrowRight']) screenRight += 1;
+      if (keys['KeyA'] || keys['ArrowLeft']) screenRight -= 1;
+      if (keys['KeyW'] || keys['ArrowUp']) screenFwd += 1;
+      if (keys['KeyS'] || keys['ArrowDown']) screenFwd -= 1;
+
+      const len = Math.hypot(screenRight, screenFwd);
+      if (len > 0.05) {
+        const sr = screenRight / Math.max(1, len);
+        const sf = screenFwd / Math.max(1, len);
+
+        const worldVx = rightX * sr + fwdX * sf;
+        const worldVz = rightZ * sr + fwdZ * sf;
+
+        const speed = 6.2;
+        player.x = Math.max(-13.8, Math.min(13.8, player.x + worldVx * speed * dt));
+        player.z = Math.max(-13.8, Math.min(13.8, player.z + worldVz * speed * dt));
+
+        // Keep outside central monument pedestal
+        const distCenter = Math.hypot(player.x, player.z);
+        if (distCenter < 2.2) {
+          const push = 2.2 / (distCenter || 0.001);
+          player.x *= push;
+          player.z *= push;
+        }
+
+        player.yaw = Math.atan2(worldVx, worldVz);
+        player.walkPhase += dt * 11;
+      }
+
+      // Jump physics along +Y
+      if (player.y > 0 || player.vy > 0) {
+        player.vy -= 17.5 * dt;
+        player.y += player.vy * dt;
+        if (player.y <= 0) {
+          player.y = 0;
+          player.vy = 0;
+        }
+      }
+
+      // Nearest student detection
+      let bestIdx = -1;
+      let bestDist = 2.55;
+      for (let i = 0; i < students.length; i++) {
+        const d = Math.hypot(player.x - students[i].x, player.z - students[i].z);
+        if (d < bestDist) {
+          bestDist = d;
+          bestIdx = i;
+        }
+      }
+      if (bestIdx !== activeStudentIdx) {
+        activeStudentIdx = bestIdx;
+      }
+      updateHUD();
+    }
+
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+    const w = Math.floor(canvas.clientWidth * dpr);
+    const h = Math.floor(canvas.clientHeight * dpr);
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width = w;
+      canvas.height = h;
+      gl.viewport(0, 0, w, h);
+    }
+
+    buildScene(elapsed);
+
+    gl.enable(gl.DEPTH_TEST);
+    gl.clearColor(0.035, 0.065, 0.125, 1.0);
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+
+    const view = lookAtUpright([eyeX, eyeY, eyeZ], [targetX, targetY, targetZ], [0, 1, 0]);
+    const proj = perspective(0.82, canvas.width / Math.max(1, canvas.height), 0.1, 80);
+    const mvp = matMul(proj, view);
+
+    gl.uniformMatrix4fv(uMVPLoc, false, mvp);
+
+    gl.bindBuffer(gl.ARRAY_BUFFER, vBuf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(verts), gl.DYNAMIC_DRAW);
+    gl.enableVertexAttribArray(aPosLoc);
+    gl.vertexAttribPointer(aPosLoc, 3, gl.FLOAT, false, 0, 0);
+
+    gl.bindBuffer(gl.ARRAY_BUFFER, cBuf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(cols), gl.DYNAMIC_DRAW);
+    gl.enableVertexAttribArray(aColLoc);
+    gl.vertexAttribPointer(aColLoc, 3, gl.FLOAT, false, 0, 0);
+
+    gl.drawArrays(gl.TRIANGLES, 0, verts.length / 3);
+
+    requestAnimationFrame(tick);
+  }
+
+  updateHUD();
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
