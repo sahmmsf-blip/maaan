@@ -1,0 +1,142 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>بلغتي وهويتي… فهل يتّسع لي الصف؟</title>
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@600;700&family=Readex+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F5F2FF;--ink:#231747;--mut:#5E5782;--sea:#6A3DE8;--amb:#D6336C;--card:#fff;--ln:#D9D0F2;--ok:#138A5B;--no:#C2352E;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#150F2B;--ink:#F0ECFF;--mut:#B5ABDB;--sea:#A58BFF;--amb:#FF7FA6;--card:#211846;--ln:#3A2E6B;--ok:#4CD6A0;--no:#FF8C84;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#150F2B;--ink:#F0ECFF;--mut:#B5ABDB;--sea:#A58BFF;--amb:#FF7FA6;--card:#211846;--ln:#3A2E6B;--ok:#4CD6A0;--no:#FF8C84;color-scheme:dark}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.85 'Readex Pro',Tahoma,sans-serif;background-image:radial-gradient(circle at 90% -10%,color-mix(in srgb,var(--sea) 20%,transparent),transparent 45%),radial-gradient(circle at 5% 105%,color-mix(in srgb,var(--amb) 16%,transparent),transparent 40%)}
+.app{display:flex;flex-direction:column;height:100%;position:relative;z-index:1}
+.tb{display:flex;justify-content:space-between;align-items:center;padding:8px 16px;background:linear-gradient(90deg,#6A3DE8,#D6336C);color:#fff;font:600 16px 'Reem Kufi',Tahoma}
+.tb span{display:flex;gap:6px}.tbn{background:#fff3;color:#fff;border:1px solid #fff6;border-radius:99px;padding:3px 12px;font:500 13px 'Readex Pro',Tahoma;cursor:pointer}
+.route{display:flex;gap:4px;padding:12px 16px 4px}
+.route button{flex:1;height:10px;border:0;border-radius:5px;background:var(--ln);cursor:pointer;padding:0}
+.route .v{background:var(--sea)}.route .on{background:var(--amb)}
+main{flex:1;overflow:auto;padding:8px 20px 24px}
+.s{display:none;max-width:780px;margin:0 auto}.s.on{display:block;animation:fi .5s both}
+@keyframes fi{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.stamp{display:inline-block;border:2px solid var(--ac);color:var(--ac);border-radius:6px;padding:0 12px;transform:rotate(-3deg);font:600 14px 'Reem Kufi',Tahoma;margin:14px 0 6px}
+h1,h2{font-family:'Reem Kufi',Tahoma,sans-serif;line-height:1.4;margin:.2em 0 .4em}
+h1{font-size:clamp(34px,9vw,60px);background:linear-gradient(90deg,var(--sea),var(--amb));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:clamp(28px,6vw,44px);color:var(--ac)}
+.lead{font-size:20px;color:var(--mut)}
+.g,.op{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:18px 0}
+.c{font:inherit;color:inherit;text-align:right;background:var(--card);border:1.5px solid var(--ln);border-top:6px solid var(--ac);border-radius:16px;padding:14px 16px;cursor:pointer;box-shadow:0 3px 0 var(--ln);transition:transform .2s}
+.c:hover{transform:translateY(-3px)}
+.c[aria-expanded="true"]{background:color-mix(in srgb,var(--ac) 10%,var(--card));border-color:var(--ac)}
+.c i{font-style:normal;font-size:30px;width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:color-mix(in srgb,var(--ac) 16%,transparent);margin-bottom:6px}
+.c b{display:block;font-weight:600}.c small{color:var(--mut)}
+.c em{display:none;font-style:normal;margin-top:6px}.c[aria-expanded="true"] em{display:block}.c[aria-expanded="true"] small{display:none}
+.c.ok{border-color:var(--ok);border-width:3px;border-top-color:var(--ok)}.c.no{border-color:var(--no);border-width:3px;border-top-color:var(--no)}
+.btn{font:600 16px 'Readex Pro',Tahoma,sans-serif;background:var(--ac,var(--sea));color:#fff;border:0;border-radius:999px;padding:10px 26px;cursor:pointer}
+.btn:disabled{opacity:.35;cursor:default}
+.ans,.note{border-right:4px solid var(--ac);padding:8px 14px;background:var(--card);border-radius:8px;margin:14px 0}
+[hidden]{display:none!important}
+.st{padding:0;margin:16px 0;list-style:none;counter-reset:n}
+.st li{counter-increment:n;border-right:3px solid var(--ac);padding:2px 14px;margin:0 0 12px}
+.st li::before{content:counter(n) "• ";color:var(--ac);font-weight:600}
+.qq{font-size:21px;font-weight:600}
+.nv{display:flex;justify-content:space-between;padding:10px 20px 14px;max-width:820px;width:100%;margin:0 auto;box-sizing:border-box}
+.nv .btn{background:var(--sea)}
+a{color:var(--sea)}
+:focus-visible{outline:3px solid var(--amb);outline-offset:2px}
+.kb,.ask,.vt{border-radius:14px;padding:10px 16px;margin:14px 0}
+.kb{background:color-mix(in srgb,var(--ac) 14%,transparent);font-size:19px}
+.ask{background:linear-gradient(90deg,color-mix(in srgb,var(--ac) 22%,transparent),transparent);border:2px dashed var(--ac);font-size:20px}
+.vt{background:var(--card);border:1.5px solid var(--ln)}.vg{display:grid;gap:8px;margin:10px 0}.v1{display:flex;align-items:center;gap:10px}
+.vb{min-width:150px}.vb span{background:#fff4;border-radius:99px;padding:0 9px;margin-inline-start:6px}
+.vbar{flex:1;height:14px;border-radius:9px;background:var(--ln);overflow:hidden}.vbar i{display:block;height:100%;width:0;background:var(--ac);transition:width .4s}
+.vz{background:none;border:0;color:var(--mut);cursor:pointer;font:inherit;font-size:14px}
+.cf{margin:18px 0;display:flex;gap:8px;flex-wrap:wrap}.cf input{flex:1;min-width:180px;font:inherit;padding:9px 14px;border-radius:999px;border:1.5px solid var(--ln);background:var(--card);color:var(--ink)}
+.cert{margin:18px auto;max-width:520px;text-align:center;padding:28px 20px;border:3px double var(--amb);border-radius:16px;background:var(--card)}.cert h2{color:var(--sea);margin:0}.cert b{display:block;font:700 34px 'Reem Kufi',Tahoma;color:var(--amb);margin:8px 0}
+.fl{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.fl span{position:absolute;bottom:-60px;opacity:.3;animation:up linear infinite}
+@keyframes up{0%{transform:translate(0,0) rotate(-15deg)}50%{transform:translate(var(--x),-60vh) rotate(15deg)}100%{transform:translate(0,-120vh) rotate(-15deg)}}
+body.pres{font-size:22px}body.pres main{padding:12px 6vw}body.pres .s{max-width:1150px}body.pres .c{padding:24px}body.pres .lead{font-size:28px}body.pres .kb,body.pres .ask{font-size:26px}
+@media print{body *{visibility:hidden}.cert,.cert *{visibility:visible}.cert{position:fixed;inset:0;margin:auto;height:fit-content}}
+@media(prefers-reduced-motion:reduce){.fl{display:none}}
+</style></head><body><div class="fl" id="F" aria-hidden="true"></div><div class="app">
+<div class="tb"><b>🌍 لغتي وهويتي</b><span><button class="tbn" id="tm">⏱️ نقاش 60ث</button><button class="tbn" id="pm">🖥️ وضع العرض</button></span></div>
+<div class="route" id="R"></div><main id="M"></main>
+<nav class="nv"><button class="btn" id="pv">السابق</button><button class="btn" id="nx">التالي</button></nav></div>
+<script>
+const D=[
+{t:'h',h:'بلغتي وهويتي… فهل يتّسع لي الصف؟',p:'رحلة تفاعلية من 16 محطة عن الأطفال من الأقليات العرقية واللغوية، وعن حقهم في أن يتعلموا ويفخروا بلغتهم وهويتهم ويشاركوا مع الجميع.'},
+{h:'ما هو مشروعنا؟',p:'مدرسة تتّسع لكل لغة وكل أصل.',i:[['💡','فكرتنا','أن نتعلم كيف نحترم التنوع ونزيل الحواجز أمام أطفال الأقليات.'],['🎯','هدفنا','أن يشعر كل طفل بأن لغته واسمه وثقافته موضع احترام.'],['👥','لمن؟','للطلبة والمعلمين والأهل وكل من يتعامل مع الأطفال.'],['🌱','ماذا نريد منكم؟','أن تتعلموا وتتفاعلوا وتلتزموا بخطوة تحترم التنوع.']]},
+{h:'من هم الأقليات؟',p:'الأقلية تُعرف بالعدد لا بالقيمة. اضغط على كل بطاقة.',i:[['🌍','عرقية','جماعة تجمعها أصول وتاريخ مشترك، مثل الأمازيغ والأكراد والشركس في بعض البلدان.'],['🗣️','لغوية','جماعة لغتها الأم تختلف عن لغة التدريس أو لغة أغلبية البلد.'],['🎭','ثقافية','عادات وأزياء وأغانٍ وأطعمة لها طابع خاص.'],['⚖️','أقلية وأكثرية','الفرق في العدد فقط، والحقوق والكرامة واحدة للجميع.']]},
+{h:'كلمات نحتاج أن نفهمها',i:[['🪪','الهوية','ما يشعر به الإنسان عن انتمائه: لغته واسمه وأصله وثقافته.'],['🌈','التنوع','وجود لغات وأصول وثقافات مختلفة في مجتمع واحد.'],['📖','لغة الأم','اللغة الأولى التي ينشأ عليها الطفل في بيته.'],['🚫','التمييز','معاملة طفل بشكل أسوأ بسبب أصله أو لغته.']]},
+{h:'لغة الأم كنز',p:'حين يدخل الطفل المدرسة بلغة لا يفهمها يتعثر، وليس لأنه أقل ذكاء.',i:[['👶','البداية','تدعم اليونسكو التعليم بلغة الأم في السنوات الأولى لأنه يسهّل الفهم.'],['🌉','جسر','لغة الأم تساعد على تعلم لغة المدرسة، ولا تتعارض معها.'],['❤️','انتماء','الطفل الذي تُحترم لغته يشعر بالأمان والثقة.'],['🧠','قدرة','إتقان أكثر من لغة ثروة للطفل والمجتمع.']]},
+{h:'أين الحواجز؟',p:'الحاجز ليس في الطفل، بل فيما حوله.',i:[['🗯️','لغة التدريس','شرح بلغة لا يفهمها الطفل ولا يجد من يترجم له.'],['📚','منهج لا يراهم','كتب وأمثلة لا تذكر تاريخهم وثقافتهم وأبطالهم.'],['😔','سخرية','تقليد لهجته أو اسمه أو لباسه.'],['🏔️','بعد وغياب أوراق','مناطق نائية، أو أوراق ثبوتية ناقصة تمنع التسجيل.']]},
+{t:'s',h:'حكاية ديار',s:['ديار في الصف الأول، ولغته الأولى الكردية، ولا يتحدث العربية إلا قليلًا.','المعلم يشرح بسرعة، وديار يخجل أن يسأل.','يُعدّ «ضعيفًا»، فيتوقف عن رفع يده.'],q:'أين المشكلة؟',a:'ليست في ديار، بل في غياب الدعم اللغوي. المطلوب معلم صبور، وكلمات مصورة، وزميل يترجم، وتعلم تدريجي للغة المدرسة مع احترام لغته الأم.'},
+{t:'s',h:'حكاية تيفاوت',s:['تيفاوت طفلة أمازيغية، وأهلها يتحدثون الأمازيغية في البيت.','في الصف، تضحك زميلات من لهجتها ومن اسمها «الغريب».','تبدأ بتغيير طريقة كلامها، وتخجل من أن تقول اسمها.'],q:'كيف نساعدها؟',a:'نشرح لزميلاتها معنى اسمها وجمال لغتها، ونمنع السخرية، ونعطيها فرصة لتعرّف بثقافتها في الصف، فتصبح لغتها مصدر فخر لا خجل.'},
+{h:'خرافات وحقائق',p:'اضغط على الخرافة لتعرف الحقيقة.',i:[['❌','«التنوع يهدد وحدة الوطن»','الحقيقة: الاحترام والمساواة يقويان الوحدة، والإقصاء هو ما يفرّق.'],['❌','«من يتحدث لغة أخرى لا يتقن لغة البلد»','الحقيقة: ثنائية اللغة نعمة، وكثيرون يتقنون اللغتين.'],['❌','«الأفضل أن ينسى لغته ليندمج»','الحقيقة: الدمج الحقيقي يحفظ الهوية ويمنح المشاركة.'],['❌','«أطفال الأقليات أقل قدرة»','الحقيقة: القدرات متساوية، والفرق في الفرص والدعم.']]},
+{h:'ماذا يخسر الجميع؟',p:'حين نقصي طفلًا بسبب لغته أو أصله، نخسر جميعًا.',i:[['📉','التعلم','يتأخر أو ينقطع عن المدرسة.'],['💔','الثقة','يخجل من اسمه وأهله وجذوره.'],['🗂️','التراث','تضيع لغات وحكايات وأغانٍ قد لا تعود.'],['🏫','الصف','يخسر أصدقاء وأفكارًا وثقافات تغني الجميع.']]},
+{h:'ماذا يقول الحق؟',p:'اتفاقية حقوق الطفل:',i:[['⚖️','المادة 2: عدم التمييز','لكل طفل حقوقه دون تمييز بسبب أصله أو لغته.'],['🎓','المادة 28: التعليم','حق كل طفل في التعليم على أساس تكافؤ الفرص.'],['🪪','المادة 29: تنمية الشخصية','أن يحترم التعليم هوية الطفل ولغته وقيمه الثقافية.'],['🗣️','المادة 30: حق الأقلية','لطفل الأقلية أن يتمتع بثقافته ويستخدم لغته مع جماعته.']],n:'وهناك إعلان للأمم المتحدة عام 1992 بشأن حقوق الأشخاص المنتمين إلى أقليات قومية أو إثنية ودينية ولغوية. للمزيد: <a href="https://www.unicef.org" target="_blank" rel="noopener">اليونيسف</a> و<a href="https://www.ohchr.org" target="_blank" rel="noopener">المفوضية السامية لحقوق الإنسان</a>.'},
+{t:'c',h:'ماذا تفعل أنت؟',p:'زميل جديد يتحدث بلهجة مختلفة ولغته الأم غير لغتنا، وبعض الطلبة يقلّدونه ويضحكون.',o:[['أضحك معهم كي أنسجم','هذا يؤذيه ويجعله ينعزل. الشجاعة أن تقف مع الصواب.',0],['أوقف السخرية وأدعوه ليعلمنا كلمات من لغته','أحسنت! الفضول الطيب والاحترام هما بداية الصداقة والدمج.',1],['أتجاهل فهذا لا يخصني','صمتك قد يتركه وحيدًا. كلمة طيبة تصنع فرقًا.',0]]},
+{t:'q',h:'اختبروا معلوماتكم',q:[['الأقلية تعني أن قيمتها أقل من الأكثرية.',0,'الفرق في العدد فقط، والحقوق متساوية.'],['لغة الأم تساعد الطفل على تعلم لغة المدرسة.',1,'نعم، فهي جسر وليست عقبة.'],['السخرية من اللهجة أو الاسم تمييز مؤذٍ.',1,'نعم، وقد تدفع الطفل لإخفاء هويته.'],['الأفضل أن ينسى الطفل لغته الأم ليندمج.',0,'الدمج الحقيقي يحفظ الهوية ويمنح المشاركة.'],['المادة 30 تحمي حق طفل الأقلية في ثقافته ولغته.',1,'نعم، نصت عليها اتفاقية حقوق الطفل.']]},
+{h:'كيف نفتح الباب؟',p:'الاحترام مسؤولية مشتركة.',i:[['👂','نصغي','نسمع الطفل وأسرته ونتعلم منهم.'],['📚','نغني المنهج','نذكر تنوع الثقافات واللغات في الدروس والأنشطة.'],['🧑‍🏫','نتدرب','نتعلم طرق دعم من لا يتقنون لغة التدريس.'],['🛡️','نحمي','نمنع السخرية والتنمر ونضع آلية واضحة للشكوى.'],['🤝','نشارك','الأسرة والمدرسة والمجتمع والجمعيات، كلٌّ بدوره.']]},
+{t:'p',h:'خطوتي هذا الأسبوع',p:'اختر خطوة واحدة والتزم بها:',o:['أنطق اسم زميل بشكل صحيح وأسأله عن معناه','أتعلم كلمة أو تحية بلغة زميل','أرفض السخرية من أي لهجة أو لغة','أدعو زميلًا جديدًا ليجلس معنا','أشارك معلومة صحيحة عن حقوق الأقليات']},
+{t:'e',h:'لكل لغة جمال… ولكل طفل مكان',p:'حين نحترم لغة الطفل وهويته، لا نمنحه معروفًا، بل نعيد إليه حقه.'}];
+const X={0:{k:'لكل طفل لغة وهوية تستحقان الاحترام.',ask:'من منكم يعرف كلمة بلغة غير لغته الأم؟',poll:['أعرف','لا أعرف']},
+1:{k:'نريد مدرسة لا تقصي أحدًا.',ask:'ما أول ما يخطر ببالكم عند سماع كلمة «أقلية»؟'},
+2:{k:'الأقلية في العدد لا في القيمة.',ask:'ما اللغات التي نسمعها حولنا؟'},
+3:{k:'فهم الكلمات يغيّر النظرة.',ask:'ما الفرق بين الدمج والذوبان؟'},
+4:{k:'لغة الأم جسر لا عقبة.',ask:'كيف نساعد من لا يفهم لغة الدرس؟'},
+5:{k:'الحاجز حول الطفل لا فيه.',ask:'أي حاجز تراه في مدرستنا؟'},
+6:{k:'الدعم اللغوي يفتح الباب.',poll:['معلم صبور','زميل يترجم','كلمات مصورة']},
+7:{k:'الاسم واللغة مصدر فخر.',ask:'ما معنى اسمك أنت؟'},
+8:{k:'المعلومة الصحيحة تُسقط الخرافة.',ask:'أي خرافة سمعتموها من قبل؟'},
+9:{k:'الإقصاء يخسّر الجميع.',ask:'ماذا نخسر حين تضيع لغة؟'},
+10:{k:'الهوية حق لا منّة.',ask:'من يذكر مادة سمعها اليوم؟'},
+11:{k:'الاحترام والفضول الطيب يبنيان الصداقة.',poll:['أضحك معهم','أوقف السخرية','أتجاهل']},
+12:{k:'أنت الآن أكثر وعيًا.',ask:'من حصل على 5 من 5؟'},
+13:{k:'لكل واحد منا دور.',ask:'ما دورك أنت في احترام التنوع؟'},
+14:{k:'خطوة صغيرة تبدأ اليوم.',ask:'من التزم بخطوة؟ شاركنا بها.'},
+15:{k:'شكرًا لإصغائكم!'}},PAL=['#6A3DE8','#D6336C','#0B9C9A','#F08C00','#2F9E44','#1C7ED6'];
+const $=s=>document.querySelector(s),M=$('#M'),R=$('#R'),N=D.length;let cur=0,vis=new Set([0]);
+const card=a=>`<button class="c" aria-expanded="false"><i>${a[0]}</i><b>${a[1]}</b><small>اضغط لتعرف المزيد</small><em>${a[2]}</em></button>`;
+const ops=(o,c)=>`<div class="op">${o.map((x,j)=>`<button class="c ${c}" data-j="${j}">${c=='ch'?x[0]:x}</button>`).join('')}</div><p class="ans" hidden></p>`;
+M.innerHTML=D.map((d,i)=>{let b=`<section class="s" style="--ac:${PAL[i%6]}"><span class="stamp">محطة ${i+1} من ${N}</span>`;
+ if(d.t=='h')b+=`<h1>${d.h}</h1><p class="lead">${d.p}</p><button class="btn" data-go="1">ابدأ الرحلة</button><p style="margin-top:18px;font-weight:600;color:var(--ac)">من عمل الطالب عبد الله عامر الصوالحي · الثامن أ</p>`;
+ else if(d.t=='e')b+=`<h1>${d.h}</h1><p class="lead">${d.p}</p><div class="cf"><input class="nm" maxlength="40" placeholder="اكتب اسمك لشهادتك" aria-label="اسمك"><button class="btn" data-cert="1">🏅 اصنع شهادتي</button></div><div class="cert" hidden><h2>شهادة سفير التنوع</h2><p>تُمنح إلى</p><b></b><p>تقديرًا لالتزامه باحترام لغة كل طفل وهويته وحقه في مكان آمن في الصف.</p></div><button class="btn pr" data-pr="1" hidden>🖨️ اطبع الشهادة</button> <button class="btn" data-go="0">ابدأ من جديد</button>`;
+ else if(d.t=='s')b+=`<h2>${d.h}</h2><ol class="st">${d.s.map(x=>`<li>${x}</li>`).join('')}</ol><p><b>${d.q}</b></p><button class="btn rv">اكشف الإجابة</button><p class="ans" hidden>${d.a}</p>`;
+ else if(d.t=='c')b+=`<h2>${d.h}</h2><p>${d.p}</p>${ops(d.o,'ch')}`;
+ else if(d.t=='p')b+=`<h2>${d.h}</h2><p>${d.p}</p>${ops(d.o,'pl')}`;
+ else if(d.t=='q')b+=`<h2>${d.h}</h2><div class="qz"></div>`;
+ else b+=`<h2>${d.h}</h2>${d.p?`<p>${d.p}</p>`:''}<div class="g">${d.i.map(card).join('')}</div>${d.n?`<p class="note">${d.n}</p>`:''}`;
+ const x=X[i]||{};if(x.k)b=b.replace('</span>','</span><div class="kb">💡 <b>الفكرة بجملة:</b> '+x.k+'</div>');
+ if(x.poll)b+='<div class="vt"><b>🗳️ تصويت الصف:</b> اضغط عند كل يد مرفوعة<div class="vg">'+x.poll.map(l=>`<div class="v1"><button class="btn vb">${l} <span>0</span></button><div class="vbar"><i></i></div></div>`).join('')+'</div><button class="vz">إعادة التصفير</button></div>';
+ if(x.ask)b+=`<div class="ask">🙋 <b>اسأل الطلاب:</b> ${x.ask}</div>`;
+ return b+'</section>'}).join('');
+const S=[...M.children];
+function Q(el,d){const q=el.querySelector('.qz');let n=0,s=0;(function r(){
+ if(n>=d.q.length){q.innerHTML=`<p class="ans">نتيجتك: ${s} من ${d.q.length}. ${s>=4?'ممتاز، أنت سفير للتنوع!':'أحسنت! راجع المحطات وأعد المحاولة.'}</p><button class="btn">أعد الاختبار</button>`;q.querySelector('.btn').onclick=()=>{n=s=0;r()};return}
+ const x=d.q[n];q.innerHTML=`<p><b>سؤال ${n+1} من ${d.q.length}</b></p><p class="qq">${x[0]}</p><div class="op"><button class="c" data-a="1">صح</button><button class="c" data-a="0">خطأ</button></div><p class="ans" hidden></p><button class="btn" hidden>التالي</button>`;
+ const b=q.querySelectorAll('.op .c'),a=q.querySelector('.ans'),nx=q.querySelector('.btn');
+ b.forEach(k=>k.onclick=()=>{const ok=(k.dataset.a==1)==!!x[1];if(ok)s++;b.forEach(y=>y.disabled=true);k.classList.add(ok?'ok':'no');a.hidden=false;a.textContent=(ok?'إجابة صحيحة. ':'ليس تمامًا. ')+x[2];nx.hidden=false;nx.onclick=()=>{n++;r()}})})()}
+D.forEach((d,i)=>d.t=='q'&&Q(S[i],d));
+function go(n){cur=Math.max(0,Math.min(N-1,n));S.forEach((s,i)=>s.classList.toggle('on',i==cur));vis.add(cur);
+ R.innerHTML=D.map((_,i)=>`<button aria-label="المحطة ${i+1}" class="${i==cur?'on':vis.has(i)?'v':''}"></button>`).join('');
+ $('#pv').disabled=cur==0;$('#nx').disabled=cur==N-1;M.scrollTop=0}
+R.onclick=e=>{const b=e.target.closest('button');if(b)go([...R.children].indexOf(b))};
+$('#pv').onclick=()=>go(cur-1);$('#nx').onclick=()=>go(cur+1);
+M.onclick=e=>{const t=e.target.closest('button');if(!t)return;const sec=t.closest('.s'),d=D[S.indexOf(sec)];
+ if(t.classList.contains('vb')){const v=t.closest('.vt');t.dataset.n=+(t.dataset.n||0)+1;t.querySelector('span').textContent=t.dataset.n;const bs=[...v.querySelectorAll('.vb')],tot=bs.reduce((a,b)=>a+ +(b.dataset.n||0),0);bs.forEach(b=>b.parentNode.querySelector('.vbar i').style.width=Math.round(+(b.dataset.n||0)/tot*100)+'%')}
+ else if(t.classList.contains('vz')){t.closest('.vt').querySelectorAll('.vb').forEach(b=>{b.dataset.n=0;b.querySelector('span').textContent=0;b.parentNode.querySelector('.vbar i').style.width=0})}
+ else if(t.dataset.go)go(+t.dataset.go?1:0);
+ else if(t.dataset.cert){const c=sec.querySelector('.cert');c.querySelector('b').textContent=sec.querySelector('.nm').value.trim()||'سفير التنوع';c.hidden=false;sec.querySelector('.pr').hidden=false;c.scrollIntoView({behavior:'smooth',block:'center'})}
+ else if(t.dataset.pr)window.print();
+ else if(t.classList.contains('rv')){sec.querySelector('.ans').hidden=false;t.hidden=true}
+ else if(t.hasAttribute('aria-expanded'))t.setAttribute('aria-expanded',t.getAttribute('aria-expanded')!='true');
+ else if(t.classList.contains('ch')){const o=d.o[+t.dataset.j],a=sec.querySelector('.ans');sec.querySelectorAll('.ch').forEach(x=>x.classList.remove('ok','no'));t.classList.add(o[2]?'ok':'no');a.hidden=false;a.textContent=o[1]}
+ else if(t.classList.contains('pl')){sec.querySelectorAll('.pl').forEach(x=>x.classList.remove('ok'));t.classList.add('ok');const a=sec.querySelector('.ans');a.hidden=false;a.textContent='التزامك: «'+t.textContent+'». شاركه مع صفك، وابدأ به هذا الأسبوع.'}};
+document.onkeydown=e=>{if(e.target.tagName=='INPUT')return;if(e.key=='ArrowLeft'||e.key=='PageDown'||e.key==' ')go(cur+1);if(e.key=='ArrowRight'||e.key=='PageUp')go(cur-1)};
+let x0=0;M.ontouchstart=e=>x0=e.touches[0].clientX;M.ontouchend=e=>{const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>90)go(cur+(d<0?1:-1))};
+const em=['🌍','🗣️','📖','🤝','🌈','🎶','✏️','🏫','💬','🪪'];
+$('#F').innerHTML=Array.from({length:14},(_,i)=>`<span style="left:${(i*7+Math.random()*4)%96}%;font-size:${22+Math.random()*22}px;animation-duration:${14+Math.random()*14}s;animation-delay:-${Math.random()*20}s;--x:${(Math.random()-.5)*80}px">${em[i%em.length]}</span>`).join('');
+$('#pm').onclick=()=>{document.body.classList.toggle('pres');(document.body.classList.contains('pres')?document.documentElement.requestFullscreen():document.exitFullscreen()).catch(()=>{})};
+let ti;$('#tm').onclick=()=>{clearInterval(ti);let n=60;const b=$('#tm');b.textContent='⏱️ '+n;ti=setInterval(()=>{n--;b.textContent=n>0?'⏱️ '+n:'⏰ انتهى الوقت!';if(n<=0){clearInterval(ti);setTimeout(()=>b.textContent='⏱️ نقاش 60ث',3000)}},1000)};
+go(0);
+</script></body></html>
