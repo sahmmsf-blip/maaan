@@ -92,7 +92,7 @@ section{padding:72px 0}
 .hf-full:hover{filter:brightness(1.08)}
 .hf-sent{position:relative;color:#B9C4D2;font:600 12px 'Cairo',Tahoma,sans-serif;white-space:nowrap}.hf-sent b{color:#7CE0B5}
 .hp-logo{position:absolute;top:44%;left:calc(100% + 30px);width:clamp(110px,9vw,150px);transform:translateY(-50%);filter:drop-shadow(0 12px 22px rgba(0,0,0,.35));animation:hlFloat 6s ease-in-out infinite;pointer-events:none}
-.nv{position:relative;cursor:pointer;overflow:hidden}.nv img{display:block;transition:transform .4s}.nv:hover img{transform:scale(1.04)}.nv-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;background:rgba(255,255,255,.95);color:#D9601F;display:grid;place-items:center;font-size:22px;padding-left:4px;box-shadow:0 10px 26px rgba(0,0,0,.45)}
+.nv{position:relative;cursor:pointer;overflow:hidden}.nv img{display:block;transition:transform .4s}.nv:hover img{transform:scale(1.04)}.nv-play{position:absolute;left:16.5%;top:50%;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.95);color:#D9601F;display:grid;place-items:center;font-size:22px;padding-left:4px;box-shadow:0 10px 26px rgba(0,0,0,.45)}
 .hp-modal{position:fixed;inset:0;z-index:1000;background:rgba(3,5,10,.92);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:grid;place-items:center;padding:16px}.hp-modal[hidden]{display:none}
 .hp-mbox{position:relative;height:min(90vh,880px);aspect-ratio:9/16;max-width:94vw}.hp-mbox video{width:100%;height:100%;border-radius:20px;background:#000;object-fit:contain;box-shadow:0 0 0 1px rgba(244,165,116,.35),0 30px 80px rgba(0,0,0,.6)}
 .hp-x{position:absolute;top:-14px;left:-14px;z-index:2;width:42px;height:42px;border-radius:50%;border:0;background:#fff;color:#14213D;font-size:18px;font-weight:800;cursor:pointer}
@@ -127,6 +127,7 @@ section{padding:72px 0}
 .cat .more{margin-top:auto;color:var(--teal);font-weight:700;font-size:15px}
 /* activities */
 .acts{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.act .done{display:inline-block;margin-bottom:8px;background:rgba(15,110,107,.12);color:#0F6E6B;border-radius:999px;padding:2px 12px;font-size:12.5px;font-weight:800}
 .act{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px}
 .act .ic{width:66px;height:66px;border-radius:18px;background:#FFF3E9;display:grid;place-items:center;font-size:40px;line-height:1;margin-bottom:14px}
 .act h3{font-size:19px;margin:0 0 6px;line-height:1.4}
@@ -548,10 +549,10 @@ footer .dev{text-align:center;font-size:11.5px;color:#6F7F96;margin-top:18px;pad
   <h2 class="sec-title">المرحلة الأولى: «بصوت الآخر»</h2>
   <p class="sec-lead">يعرّف طلبتنا المدرسة بالفئات العشر بصوت الفئة نفسها، من خلال أربعة أنشطة.</p>
   <div class="acts">
-   <div class="act"><div class="ic">📻</div><h3>الإذاعة الصباحية</h3><p>رسالة «أنا… وأريدكم أن تعرفوا» بضمير المتكلم عن كل فئة.</p></div>
-   <div class="act"><div class="ic">🧱</div><h3>جدار الأصوات</h3><p>لوحة لكل فئة: من نحن، ماذا نريدك أن تفهم، كيف تكون سندًا.</p></div>
-   <div class="act"><div class="ic">❓</div><h3>صح أم خطأ</h3><p>مسابقات تصحّح الأفكار الخاطئة عن كل فئة.</p></div>
-   <div class="act"><div class="ic">🎙</div><h3>بودكاست طلابي</h3><p>حوار عن ما تغيّر في نظرتنا بعد التجربة.</p></div>
+   <div class="act"><span class="done">✓ أُنجز · 29–30/11</span><div class="ic">📻</div><h3>الإذاعة الصباحية</h3><p>إذاعتان على يومين متتاليين أوصلتا أصوات الفئات العشر كلها إلى طابور الصباح.</p></div>
+   <div class="act"><span class="done">✓ أُنجز · 30/11</span><div class="ic">❓</div><h3>صح أم خطأ</h3><p>ورشة تفاعلية أعدّها الطلبة لتصحيح الأفكار الخاطئة عن كل فئة.</p></div>
+   <div class="act"><span class="done">✓ أُنجز · 29/11</span><div class="ic">🎙</div><h3>بودكاست «خُطوة»</h3><p>حلقة حوارية سجّلها أربعة من طلبتنا عن ذوي الإعاقة والموهوبين وغير الملتحقين بالمدرسة.</p></div>
+   <div class="act"><span class="done">✓ أُرسل · 9/12</span><div class="ic">🎬</div><h3>الفيلم التوثيقي</h3><p>«بصوت الآخر»: فيلم يرويه سفير المبادرة ويوثّق كل ما عملته المدرسة.</p></div>
   </div>
   <div class="phases">
    <div class="phase"><h3>المرحلة الثانية: الإنتاج الإبداعي</h3>
@@ -680,8 +681,8 @@ const API_URL = SB_URL;
 /* أخبار الشريط الافتراضية: تظهر إلى أن تُضاف أخبار في Google Sheet */
 const DEFAULT_TICKER = [
  "انطلاق المرحلة الأولى من مبادرة «معًا في كل خطوة»: «بصوت الآخر»",
- "فريق المبادرة الطلابي يبدأ إعداد رسائل الإذاعة الصباحية للفئات العشر",
- "جدار الأصوات: لوحة لكل فئة في ساحة المدرسة",
+ "🎬 شاهد الفيلم التوثيقي «بصوت الآخر» على الصفحة الرئيسية",
+ "الفئات العشر على منبر الإذاعة الصباحية في إذاعتين: الأحد 29/11 والاثنين 30/11",
  "شارك برأيك في استبانة الوعي بالتعليم الدامج",
  "لقاء أولياء الأمور للتعريف بالمبادرة ودور الأسرة"
 ];
